@@ -1,0 +1,91 @@
+{
+  "approval_spec_hash": "d59e29acb3ddd94ca18e3736dad5481766517874a9965f865d093b7b1acac5ff",
+  "boundary": {
+    "call_evidence": "call@0x33c488c84e -> ret@0x33c488c853: call   0x33c486cc50 <MsgReceive@plt>",
+    "call_site": 222340630606,
+    "elapsed_ms": 5624,
+    "ev": "boundary",
+    "occurrence": 2,
+    "pulses_skipped": 1,
+    "rcvid": 4612811922629197825,
+    "rcvid_hex": "0x4004000100000001",
+    "ret_pc": 222340630611,
+    "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+  },
+  "client": "vault_client",
+  "client_verdict": {
+    "errno": null,
+    "exit": 0,
+    "line": "READ_OK path=/dev/vault_demo bytes=11",
+    "read_ok": true,
+    "wrapper_wait_exit": 0
+  },
+  "control": {
+    "client": "vault_client",
+    "exit": 0,
+    "rcvid": 4612248972675776513,
+    "read_ok": true
+  },
+  "detach": {
+    "detach_error": null,
+    "elapsed_ms": 10728,
+    "ev": "detached"
+  },
+  "elapsed_ms": 17467,
+  "fault_injection_valid": true,
+  "gate": "resmgr-stall",
+  "kev": "resmgr_stall1.kev",
+  "oracle_reasons": [
+    "the unmodified resource manager reached filtered MsgReplyv and the read completed or timed out"
+  ],
+  "oracle_verdict": "PASS",
+  "recorded_utc": "2026-12-10T15:47:21Z",
+  "reply_callsite": {
+    "breakpoints": [
+      {
+        "addr": 222340675648,
+        "condition": "(long long)$rdi == 4612811922629197825",
+        "function": "MsgReply",
+        "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      {
+        "addr": 222340675744,
+        "condition": "(long long)$rdi == 4612811922629197825",
+        "function": "MsgReplyv",
+        "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      }
+    ],
+    "captured_rcvid": 4612811922629197825,
+    "ev": "reply_callsite_armed",
+    "evidence": "libc MsgReply and MsgReplyv entry breakpoints; SysV AMD64 rcvid is (long long)$rdi"
+  },
+  "reply_entry": {
+    "ev": "reply_entry",
+    "function": "MsgReplyv",
+    "pc": 222340675744,
+    "rcvid": 4612811922629197825,
+    "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+  },
+  "ret_pc_in_libc": true,
+  "run": "resmgr_stall1",
+  "server_alive_after": true,
+  "server_pid": 2756628,
+  "spec": {
+    "actor": "vault_service",
+    "boundary": "dispatch_block",
+    "control_messages": 3,
+    "occurrence": 2,
+    "operation": "stall_before_reply",
+    "oracle_id": "resource-read-after-stall",
+    "pulse_count": 0,
+    "stall_ms": 5000,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/vault-resmgr"
+  },
+  "stall": {
+    "hold_ms": 5000
+  },
+  "target_pristine_source": true,
+  "verdict": "PASS"
+}

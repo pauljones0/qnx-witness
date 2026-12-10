@@ -1,0 +1,43 @@
+{
+  "capability_gate": {
+    "fail_closed": false,
+    "grants": {
+      "PROCMGR_AID_XPROCESS_DEBUG": false,
+      "PROCMGR_AID_XPROCESS_MEM_READ": false
+    },
+    "proof": null,
+    "required": {
+      "PROCMGR_AID_XPROCESS_DEBUG": {
+        "header": "sys/procmgr.h:172,269",
+        "value": 64
+      },
+      "PROCMGR_AID_XPROCESS_MEM_READ": {
+        "header": "sys/procmgr.h:173,270",
+        "value": 65
+      }
+    }
+  },
+  "mode": "SUPPORTED",
+  "reasons": [],
+  "receive_sites": [
+    {
+      "function": "dispatch_block",
+      "line": 82,
+      "path": "vault_service.c",
+      "source": "context = dispatch_block(context);"
+    }
+  ],
+  "reply_sites": [],
+  "runtime_attach_claimed": true,
+  "schema": "qnx-witness-index-v1",
+  "secpol": "no",
+  "timer_timeout_before_read": [
+    {
+      "flags": "_NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY",
+      "path": "vault_client.c",
+      "read_line": 51,
+      "timer_line": 44
+    }
+  ],
+  "workspace": "vault-resmgr"
+}

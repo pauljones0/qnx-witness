@@ -1,0 +1,46 @@
+{
+  "capability_gate": {
+    "fail_closed": true,
+    "grants": {
+      "PROCMGR_AID_XPROCESS_DEBUG": false,
+      "PROCMGR_AID_XPROCESS_MEM_READ": false
+    },
+    "proof": null,
+    "required": {
+      "PROCMGR_AID_XPROCESS_DEBUG": {
+        "header": "sys/procmgr.h:172,269",
+        "value": 64
+      },
+      "PROCMGR_AID_XPROCESS_MEM_READ": {
+        "header": "sys/procmgr.h:173,270",
+        "value": 65
+      }
+    }
+  },
+  "mode": "STRUCTURAL",
+  "reasons": [
+    "missing verified grant: PROCMGR_AID_XPROCESS_DEBUG=64u",
+    "missing verified grant: PROCMGR_AID_XPROCESS_MEM_READ=65u"
+  ],
+  "receive_sites": [
+    {
+      "function": "MsgReceivev",
+      "line": 37,
+      "path": "sensor_echo.c",
+      "source": "const int rcvid = MsgReceivev(attachment->chid, NULL, 0, &info);"
+    }
+  ],
+  "reply_sites": [
+    {
+      "function": "MsgReplyv",
+      "line": 50,
+      "path": "sensor_echo.c",
+      "source": "if (MsgReplyv(rcvid, EOK, &reply_iov, 1) == -1) {"
+    }
+  ],
+  "runtime_attach_claimed": false,
+  "schema": "qnx-witness-index-v1",
+  "secpol": "secure",
+  "timer_timeout_before_read": [],
+  "workspace": "sensor_echo"
+}

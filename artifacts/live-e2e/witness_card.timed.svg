@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1500" viewBox="0 0 1800 1500" font-family="DejaVu Sans Mono, monospace">
+<title>QNX Witness: kernel-verified IPC fault experiment</title>
+<rect width="1800" height="1500" fill="#0b1020"/>
+<rect x="0" y="0" width="1800" height="8" fill="#55d6be"/>
+<text x="42" y="52" font-size="30" fill="#f3f7ff" font-weight="bold">QNX WITNESS</text>
+<text x="42" y="82" font-size="16" fill="#9ba9bf" font-weight="normal">Receive-boundary fault injection  /  raw kernel proof  /  reviewed repair</text>
+<text x="1180" y="54" font-size="15" fill="#55d6be" font-weight="bold">LIVE CAPTURE  /  TIMING FINALIZED AFTER FIRST RENDER</text>
+<rect x="40" y="110" width="840" height="340" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<rect x="920" y="110" width="840" height="340" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<text x="66" y="148" font-size="19" fill="#55d6be" font-weight="bold">01  ATTACHED CONTROL</text>
+<text x="66" y="185" font-size="18" fill="#f3f7ff" font-weight="bold">Control rcvid  4611686022722355201</text>
+<text x="66" y="220" font-size="16" fill="#d7e0ee" font-weight="normal">watchdog_probe  seq=1001  exit=0</text>
+<text x="66" y="254" font-size="16" fill="#d7e0ee" font-weight="normal">Reply status=0x5a55  torque=42.0</text>
+<text x="66" y="296" font-size="15" fill="#9ba9bf" font-weight="normal">The control request completes under the debugger before the experiment phase.</text>
+<text x="66" y="370" font-size="17" fill="#55d6be" font-weight="bold">CONTROL SERVED  /  SAME RECEIVE PATH</text>
+<text x="66" y="410" font-size="14" fill="#9ba9bf" font-weight="normal">Captured return site  0x36ab5dabb7</text>
+<text x="946" y="148" font-size="19" fill="#ff7b72" font-weight="bold">02  SELECTED FAULT</text>
+<text x="946" y="185" font-size="18" fill="#f3f7ff" font-weight="bold">Fault rcvid  4611967497699065859  /  server PID 778260</text>
+<text x="946" y="222" font-size="15" fill="#d7e0ee" font-weight="normal">Pulse guard  codes=65, 66, 67  /  each rcvid=0 skipped</text>
+<text x="946" y="257" font-size="15" fill="#d7e0ee" font-weight="normal">After natural MsgReceive return, before reply: slay -9 + immediate detach.</text>
+<text x="946" y="326" font-size="16" fill="#ff7b72" font-weight="bold">CLIENT_UNBLOCKED  errno=3 (ESRCH)  seq=2001</text>
+<text x="946" y="382" font-size="15" fill="#9ba9bf" font-weight="normal">Server alive after fault: false  /  control exit: 0</text>
+<text x="946" y="418" font-size="14" fill="#9ba9bf" font-weight="normal">Message received. Selected generation exited. No reply was sent.</text>
+<rect x="40" y="470" width="1720" height="280" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<text x="66" y="508" font-size="19" fill="#f3f7ff" font-weight="bold">03  EXPERIMENT TIMELINE</text>
+<rect x="66" y="530" width="530" height="78" rx="12" fill="#0b1020" stroke="#303b52" stroke-width="2"/>
+<text x="82" y="557" font-size="15" fill="#e6b566" font-weight="bold">01  APPROVE</text>
+<text x="82" y="583" font-size="13" fill="#b8c4d8" font-weight="normal">Canonical spec hash and scoped receipt</text>
+<rect x="626" y="530" width="530" height="78" rx="12" fill="#0b1020" stroke="#303b52" stroke-width="2"/>
+<text x="642" y="557" font-size="15" fill="#e6b566" font-weight="bold">02  CONTROL</text>
+<text x="642" y="583" font-size="13" fill="#b8c4d8" font-weight="normal">rcvid 4611686022722355201 served normally</text>
+<rect x="1186" y="530" width="530" height="78" rx="12" fill="#0b1020" stroke="#303b52" stroke-width="2"/>
+<text x="1202" y="557" font-size="15" fill="#e6b566" font-weight="bold">03  PULSES</text>
+<text x="1202" y="583" font-size="13" fill="#b8c4d8" font-weight="normal">Codes 65, 66, 67 skipped by rcvid guard</text>
+<rect x="66" y="622" width="530" height="78" rx="12" fill="#0b1020" stroke="#303b52" stroke-width="2"/>
+<text x="82" y="649" font-size="15" fill="#e6b566" font-weight="bold">04  BOUNDARY</text>
+<text x="82" y="675" font-size="13" fill="#b8c4d8" font-weight="normal">Target rcvid 4611967497699065859 captured</text>
+<rect x="626" y="622" width="530" height="78" rx="12" fill="#0b1020" stroke="#303b52" stroke-width="2"/>
+<text x="642" y="649" font-size="15" fill="#e6b566" font-weight="bold">05  FAULT</text>
+<text x="642" y="675" font-size="13" fill="#b8c4d8" font-weight="normal">External kill followed by debugger detach</text>
+<rect x="1186" y="622" width="530" height="78" rx="12" fill="#0b1020" stroke="#303b52" stroke-width="2"/>
+<text x="1202" y="649" font-size="15" fill="#e6b566" font-weight="bold">06  EVIDENCE</text>
+<text x="1202" y="675" font-size="13" fill="#b8c4d8" font-weight="normal">Trace, core, card, PCAPNG and hashes locked</text>
+<text x="66" y="730" font-size="13" fill="#55d6be" font-weight="normal">The retained first render is hashed before the measured duration is added to this final view.</text>
+<rect x="40" y="770" width="840" height="210" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<rect x="920" y="770" width="840" height="210" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<text x="66" y="807" font-size="19" fill="#e6b566" font-weight="bold">04  RAW MsgReply STALL</text>
+<text x="66" y="843" font-size="15" fill="#d7e0ee" font-weight="normal">libc MsgReply entry  /  $rdi == 4611967497699065859</text>
+<text x="66" y="878" font-size="15" fill="#d7e0ee" font-weight="normal">Hold 5000 ms  /  client #2 ETIMEDOUT=260</text>
+<text x="66" y="913" font-size="14" fill="#9ba9bf" font-weight="normal">Client exits [0, 1]  /  server survived=true</text>
+<text x="66" y="951" font-size="13" fill="#9ba9bf" font-weight="normal">Reply entry is resolved through the attached libc object and filtered by rcvid.</text>
+<text x="946" y="807" font-size="19" fill="#e6b566" font-weight="bold">05  UNMODIFIED RESMGR MsgReplyv STALL</text>
+<text x="946" y="843" font-size="15" fill="#d7e0ee" font-weight="normal">libc MsgReplyv entry  /  $rdi == 4612811922629197825</text>
+<text x="946" y="878" font-size="15" fill="#d7e0ee" font-weight="normal">dispatch_block_chid + 147  /  hold 5000 ms</text>
+<text x="946" y="913" font-size="14" fill="#9ba9bf" font-weight="normal">READ_OK path=/dev/vault_demo bytes=11</text>
+<text x="946" y="951" font-size="13" fill="#9ba9bf" font-weight="normal">Target server PID 2756628  /  source unchanged=true</text>
+<rect x="40" y="1000" width="1720" height="270" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<text x="66" y="1038" font-size="19" fill="#f3f7ff" font-weight="bold">06  ORGANIC FAILURE  →  PATCH  →  FRESH BUILD  →  VERIFIED UPLOAD  →  SAFE STATE</text>
+<text x="66" y="1078" font-size="19" fill="#ff7b72" font-weight="bold">FAIL  crash1</text>
+<text x="66" y="1111" font-size="15" fill="#d7e0ee" font-weight="normal">MsgSend ESRCH=3  /  exit=139  /  Memory fault</text>
+<text x="66" y="1147" font-size="14" fill="#9ba9bf" font-weight="normal">cfg remains NULL; ordinary actuator apply reads cfg-&gt;torque.</text>
+<text x="66" y="1192" font-size="16" fill="#e6b566" font-weight="bold">Runtime PC  0x3abdf3dc11</text>
+<text x="66" y="1224" font-size="15" fill="#e6b566" font-weight="normal">PIE file VMA  0xc11  /  actuator_ctl.c:64</text>
+<text x="946" y="1078" font-size="19" fill="#55d6be" font-weight="bold">PASS  safe1</text>
+<text x="946" y="1111" font-size="15" fill="#d7e0ee" font-weight="normal">ACTUATOR_SAFE  torque=0.0  /  exit=0</text>
+<text x="946" y="1147" font-size="14" fill="#9ba9bf" font-weight="normal">Reviewed source patch returns through the safe state on ESRCH.</text>
+<text x="946" y="1192" font-size="15" fill="#55d6be" font-weight="bold">Same spec hash  29ecffa7f77ed13c8e4d…</text>
+<text x="946" y="1224" font-size="14" fill="#9ba9bf" font-weight="normal">Rebuilt ELF SHA-256  122c6d4eaf0851ba533d…  /  download match=true</text>
+<rect x="40" y="1290" width="1720" height="160" rx="12" fill="#141b2d" stroke="#303b52" stroke-width="2"/>
+<text x="66" y="1327" font-size="19" fill="#f3f7ff" font-weight="bold">07  RAW 16-BYTE KERNEL WITNESS</text>
+<text x="66" y="1362" font-size="15" fill="#55d6be" font-weight="bold">crash1.kev  /  decompressed offset 2324811  /  KER_CALL:SIGNAL_KILL</text>
+<text x="66" y="1394" font-size="13" fill="#d7e0ee" font-weight="normal">hex16  1a08000084cd8c7412702e0009000000  /  record SHA-256 c909551c16c623a9bdc5dbbb…</text>
+<text x="66" y="1426" font-size="13" fill="#9ba9bf" font-weight="normal">traceprinter=match  od=match  captures=12  _TRACE_CONTROL_DROPPED=0</text>
+<text x="42" y="1480" font-size="12" fill="#73819a" font-weight="normal">QNX 8.0 x86_64  /  QEMU TCG  /  one vCPU  /  deterministic runtime oracles</text>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "expires_unix": 1796919444,
+  "issued_unix": 1796917644,
+  "receipt_id": "fbc291bbb52be24fc6c59a2b24b31d64",
+  "scopes": [
+    "apply_patch",
+    "rebuild_upload",
+    "run:crash1",
+    "run:safe1"
+  ],
+  "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+  "token_packaged": false,
+  "used_scopes": [
+    "run:crash1",
+    "apply_patch",
+    "rebuild_upload",
+    "run:safe1"
+  ],
+  "version": 1
+}

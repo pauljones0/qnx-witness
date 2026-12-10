@@ -1,0 +1,13 @@
+{
+  "files": {
+    "logs/kev_verify_safe1.txt": "c0eea54d81360bb233bd0cf6c1b7956f7bb49da719910bca0b4b5897d0baeba8",
+    "safe1.gdb.log": "481d30627eb31731c28edb1c31fb2da9ed8c78de1f5c465f2e98fbe282cd597c",
+    "safe1.kev.gz": "f3b28c8d02a595661154f89ff6fe180b1be155db33188f842aae06d9cd51e882",
+    "safe1.witness.json": "359bd7576d13a5202a50a22c553cce6707c05fb67efa0e2344f6bcc5c823981c",
+    "witness_card.timed.png": "b0d8be8424be2f174d0fb9cf2638b90ca7303b1d658d99a58e0207eace006ff9",
+    "witness_card.timed.svg": "980c1d2a847104f20be6cf5eb7ffeefd3a0f803ae54277ca9e4e64982bfd5a96",
+    "witness_diff.json": "3c049fd65f3c4363f77e50bf8b4a5c868d4d88206e29d67e703deb4d7648a377"
+  },
+  "run": "safe1",
+  "schema": "qnx-witness-timed-files-v1"
+}

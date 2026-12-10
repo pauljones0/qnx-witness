@@ -1,0 +1,40 @@
+{
+  "choreography": [
+    "attach to the declared server PID through pdebug",
+    "capture ret_site = *(uint64_t *)$rsp at the blocked MsgReceive stub",
+    "verify a call instruction ending exactly at ret_site; never assume call width",
+    "return naturally and read the full signed 64-bit rcvid from $rax",
+    "serve the declared control budget before switching to the experiment phase",
+    "skip only pulse returns whose rcvid is zero",
+    "stop after message occurrence 2 and before any reply",
+    "resolve MsgReply and MsgReplyv through gdb.objfiles() in attached libc.so.6",
+    "filter both entry breakpoints with (long long)$rdi == captured_rcvid",
+    "hold for 5000 ms, release, and detach",
+    "require COMM:SND_PULSE_UN/7 with d2=server_pid; verify MsgReply or MsgReplyv"
+  ],
+  "execution_permitted": true,
+  "experiment_spec": {
+    "actor": "vault_service",
+    "boundary": "dispatch_block",
+    "control_messages": 3,
+    "occurrence": 2,
+    "operation": "stall_before_reply",
+    "oracle_id": "resource-read-after-stall",
+    "pulse_count": 0,
+    "stall_ms": 5000,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/vault-resmgr"
+  },
+  "fail_closed": false,
+  "index_mode": "SUPPORTED",
+  "mutated_or_executed": false,
+  "oracle": {
+    "generated_prose_used": false,
+    "id": "resource-read-after-stall",
+    "source": "runtime exit status, console markers, core, and kernel trace"
+  },
+  "run": "resmgr_stall1",
+  "schema": "qnx-witness-plan-v1",
+  "spec_hash": "d59e29acb3ddd94ca18e3736dad5481766517874a9965f865d093b7b1acac5ff"
+}

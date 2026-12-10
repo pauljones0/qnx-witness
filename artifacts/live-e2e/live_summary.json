@@ -1,0 +1,31 @@
+{
+  "bundle_seconds": 9.002138362,
+  "captures": 12,
+  "crash_exit": 139,
+  "mcp_successful_tool_calls": 35,
+  "mcp_tools": [
+    "witness_apply_patch",
+    "witness_diff",
+    "witness_export",
+    "witness_index",
+    "witness_observe",
+    "witness_plan",
+    "witness_probe",
+    "witness_rebuild_upload",
+    "witness_run"
+  ],
+  "offline_qemu_required": false,
+  "qemu": {
+    "accel": "tcg,thread=single",
+    "cpu": "max",
+    "ram_mb": 512,
+    "smp": 1
+  },
+  "safe_exit": 0,
+  "safe_marker": "ACTUATOR_SAFE torque=0.0",
+  "schema": "qnx-witness-live-e2e-v1",
+  "target": "QNX 8.0.0 x86_64",
+  "trace_dropped": 0,
+  "verdict": "PASS",
+  "witness_records": 12
+}

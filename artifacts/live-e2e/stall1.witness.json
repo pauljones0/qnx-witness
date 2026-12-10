@@ -1,0 +1,142 @@
+{
+  "approval_spec_hash": "e43e96d5e0b3aaa8e84cf5294237d5c515780a0bdb3f4449c2cbc45034667278",
+  "boundary": {
+    "call_evidence": "call@0x414d0dfbb2 -> ret@0x414d0dfbb7: call   0x414d0df940 <MsgReceive@plt>",
+    "call_site": 280465636274,
+    "elapsed_ms": 1573,
+    "ev": "boundary",
+    "occurrence": 1,
+    "pulses_skipped": 5,
+    "rcvid": 4611967497699065859,
+    "rcvid_hex": "0x4001000100000003",
+    "ret_pc": 280465636279,
+    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+  },
+  "client": "watchdog_probe",
+  "client_path": "/proc/boot/watchdog_probe",
+  "client_verdict": {
+    "client1": "CLIENT_OK",
+    "client1_line": "CLIENT_OK status=0x5a55 torque=42.0 seq=2006",
+    "client2_status_source": "subshell exit file",
+    "errno": 260,
+    "exits": [
+      0,
+      1
+    ],
+    "expected_errno": 260,
+    "seq": 2006,
+    "seq2": 2007,
+    "wrapper_wait_exits": [
+      0,
+      null
+    ]
+  },
+  "control": {
+    "client": "watchdog_probe",
+    "exit": 0,
+    "rcvid": 4611686022722355201,
+    "seq": 1006,
+    "status": "0x5a55",
+    "torque": 42.0
+  },
+  "detach": {
+    "detach_error": null,
+    "elapsed_ms": 6671,
+    "ev": "detached"
+  },
+  "elapsed_ms": 12979,
+  "expectation": "transport",
+  "fault_injection_valid": true,
+  "gate": "raw-receive",
+  "kev": "stall1.kev",
+  "kill_order": "slay-first",
+  "mode": "stall",
+  "oracle_reasons": [
+    "the second client observed send-phase ETIMEDOUT=260 during MsgReply entry hold"
+  ],
+  "oracle_verdict": "PASS",
+  "pulse_guard": [
+    {
+      "n": 1,
+      "rcvid": 0,
+      "ret_pc": 280465636279
+    },
+    {
+      "n": 2,
+      "rcvid": 0,
+      "ret_pc": 280465636279
+    },
+    {
+      "n": 3,
+      "rcvid": 0,
+      "ret_pc": 280465636279
+    }
+  ],
+  "pulse_guard_holds": true,
+  "pulse_skips_before_boundary": 5,
+  "pulses_expected": 3,
+  "pulses_injected": [
+    {
+      "code": 65,
+      "value": 4096
+    },
+    {
+      "code": 66,
+      "value": 4097
+    },
+    {
+      "code": 67,
+      "value": 4098
+    }
+  ],
+  "recorded_utc": "2026-12-10T15:46:23Z",
+  "reply_callsite": {
+    "breakpoints": [
+      {
+        "addr": 396760246336,
+        "condition": "(long long)$rdi == 4611967497699065859",
+        "function": "MsgReply",
+        "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      {
+        "addr": 396760246432,
+        "condition": "(long long)$rdi == 4611967497699065859",
+        "function": "MsgReplyv",
+        "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      }
+    ],
+    "captured_rcvid": 4611967497699065859,
+    "ev": "reply_callsite_armed",
+    "evidence": "libc MsgReply and MsgReplyv entry breakpoints; SysV AMD64 rcvid is (long long)$rdi"
+  },
+  "reply_entry": {
+    "ev": "reply_entry",
+    "function": "MsgReply",
+    "pc": 396760246336,
+    "rcvid": 4611967497699065859,
+    "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+  },
+  "run": "stall1",
+  "server_alive_after": true,
+  "server_alive_after_expected": true,
+  "server_chid": 1,
+  "server_pid": 1863698,
+  "spec": {
+    "actor": "planner_srv",
+    "boundary": "MsgReceive",
+    "control_messages": 1,
+    "occurrence": 1,
+    "operation": "stall_before_reply",
+    "oracle_id": "send-timeout",
+    "pulse_count": 3,
+    "stall_ms": 5000,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/robot-safe-stop"
+  },
+  "stall": {
+    "hold_ms": 5000
+  },
+  "started_utc": "2026-12-10T15:46:10Z",
+  "verdict": "PASS"
+}

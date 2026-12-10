@@ -1,0 +1,227 @@
+[CHOREO] gdb: set pagination off
+[CHOREO] gdb: set confirm off
+[CHOREO] gdb: set print thread-events off
+[CHOREO] gdb: set remotetimeout 120
+[CHOREO] gdb: handle SIGKILL nostop noprint pass
+[CHOREO] gdb: handle SIGTERM nostop noprint pass
+[CHOREO] gdb: file <build>/planner_srv
+Loading libc++ pretty-printers.
+[CHOREO] gdb: target qnx 127.0.0.1:48031
+Remote target is little-endian
+[CHOREO] gdb: attach 778260
+MsgReceive () at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReceive.S:12
+warning: 12	/builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReceive.S: No such file or directory
+[CHOREO] emit {"ev": "attached", "pid": 778260, "elapsed_ms": 504}
+
+[STOP] after_attach
+[CHOREO] gdb: x/i $pc
+=> 0x5a28c956fd <MsgReceive+13>:	ret
+[CHOREO] gdb: info symbol $pc
+MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
+[CHOREO] gdb: p (long long)$rax
+$1 = 14
+[CHOREO] emit {"ev": "attach_stop", "pc": 387231340285, "rsp": 88543075400, "ret_site": 234803276727, "pc_symbol": "MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "ret_site_symbol": "main + 278 in section .text of <build>/planner_srv"}
+[CHOREO] gdb: x/2i 387231340285
+=> 0x5a28c956fd <MsgReceive+13>:	ret
+   0x5a28c956fe <MsgReceive+14>:	mov    %rax,%rdi
+[CHOREO] gdb: x/2i 234803276722
+   0x36ab5dabb2 <main+273>:	call   0x36ab5da940 <MsgReceive@plt>
+   0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: break *234803276722
+Breakpoint 1 at 0x36ab5dabb2: file ./planner_srv.c, line 64.
+[CHOREO] emit {"ev": "callsite_armed", "call_site": 234803276722, "ret_site": 234803276727, "evidence": "call@0x36ab5dabb2 -> ret@0x36ab5dabb7: call   0x36ab5da940 <MsgReceive@plt>", "stub_symbol": "MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "ret_site_symbol": "main + 278 in section .text of <build>/planner_srv", "note": "ret_site comes from *(uint64_t *)$rsp at entry; every receive uses that captured address, independent of call encoding"}
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 2 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 2, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+warning: 64	./planner_srv.c: No such file or directory
+
+[STOP] inflight_receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$2 = 4611686022722355201
+[CHOREO] emit {"ev": "entry_hit", "phase": "control", "ret_site": 234803276727}
+[CHOREO] emit {"ev": "control_receive", "remaining": 0, "rcvid": 4611686022722355201}
+[CHOREO] gdb: continue
+
+Breakpoint 1, 0x00000036ab5dabb2 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+[CHOREO] emit {"ev": "phase_switched", "phase": "experiment"}
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 3 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 3, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+
+[STOP] receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$3 = 0
+
+[STOP] pulse_skip_1
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$4 = 0
+[CHOREO] emit {"ev": "pulse_skip", "n": 1, "rcvid": 0, "ret_pc": 234803276727}
+[CHOREO] gdb: continue
+
+Breakpoint 1, 0x00000036ab5dabb2 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 4 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 4, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+
+[STOP] receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$5 = 0
+
+[STOP] pulse_skip_2
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$6 = 0
+[CHOREO] emit {"ev": "pulse_skip", "n": 2, "rcvid": 0, "ret_pc": 234803276727}
+[CHOREO] gdb: continue
+
+Breakpoint 1, 0x00000036ab5dabb2 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 5 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 5, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+
+[STOP] receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$7 = 0
+
+[STOP] pulse_skip_3
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$8 = 0
+[CHOREO] emit {"ev": "pulse_skip", "n": 3, "rcvid": 0, "ret_pc": 234803276727}
+[CHOREO] gdb: continue
+
+Breakpoint 1, 0x00000036ab5dabb2 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 6 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 6, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+
+[STOP] receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$9 = 0
+
+[STOP] pulse_skip_4
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$10 = 0
+[CHOREO] emit {"ev": "pulse_skip", "n": 4, "rcvid": 0, "ret_pc": 234803276727}
+[CHOREO] gdb: continue
+
+Breakpoint 1, 0x00000036ab5dabb2 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 7 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 7, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+
+[STOP] receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$11 = 0
+
+[STOP] pulse_skip_5
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$12 = 0
+[CHOREO] emit {"ev": "pulse_skip", "n": 5, "rcvid": 0, "ret_pc": 234803276727}
+[CHOREO] gdb: continue
+
+Breakpoint 1, 0x00000036ab5dabb2 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+[CHOREO] gdb: tbreak *234803276727
+Temporary breakpoint 8 at 0x36ab5dabb7: file ./planner_srv.c, line 64.
+[CHOREO] gdb: continue
+
+Temporary breakpoint 8, 0x00000036ab5dabb7 in main () at ./planner_srv.c:64
+64	in ./planner_srv.c
+
+[STOP] receive_return
+[CHOREO] gdb: x/i $pc
+=> 0x36ab5dabb7 <main+278>:	mov    %rax,-0x58(%rbp)
+[CHOREO] gdb: info symbol $pc
+main + 278 in section .text of <build>/planner_srv
+[CHOREO] gdb: p (long long)$rax
+$13 = 4611967497699065859
+[CHOREO] emit {"ev": "receive_return", "occurrence": 1, "rcvid": 4611967497699065859, "ret_pc": 234803276727, "ret_symbol": "main + 278 in section .text of <build>/planner_srv"}
+
+===== WITNESS:receive-return rcvid=4611967497699065859 occurrence=1 =====
+[CHOREO] emit {"ev": "boundary", "occurrence": 1, "rcvid": 4611967497699065859, "ret_pc": 234803276727, "ret_symbol": "main + 278 in section .text of <build>/planner_srv", "call_site": 234803276722, "call_evidence": "call@0x36ab5dabb2 -> ret@0x36ab5dabb7: call   0x36ab5da940 <MsgReceive@plt>", "elapsed_ms": 1647, "pulses_skipped": 5}
+[CHOREO] emit {"ev": "slay_confirmed", "pid": 778260}
+[CHOREO] gdb: detach
+[Inferior 1 (pid 778260) detached]
+[CHOREO] emit {"ev": "detached", "detach_error": null, "elapsed_ms": 1917}
+[CHOREO] emit {"ev": "done", "pulses_skipped": 5, "occurrences": 1, "recv_errors": 0, "total_elapsed_ms": 1918}
+Exception ignored in: <_io.TextIOWrapper mode='rw' encoding='UTF-8'>
+Traceback (most recent call last):
+  File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
+AttributeError: 'NoneType' object has no attribute 'RawIOBase'
+Exception ignored in: <_io.BufferedReader name=10>
+Traceback (most recent call last):
+  File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
+AttributeError: 'NoneType' object has no attribute 'RawIOBase'
+Exception ignored in: <_io.BufferedWriter name=10>
+Traceback (most recent call last):
+  File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
+AttributeError: 'NoneType' object has no attribute 'RawIOBase'
+Exception ignored in: <socket.SocketIO object at 0x7f44044b4370>
+Traceback (most recent call last):
+  File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
+AttributeError: 'NoneType' object has no attribute 'RawIOBase'

@@ -1,0 +1,5 @@
+missing --spec-hash exit=2
+usage: qnx-witness approve [-h] --spec SPEC --spec-hash SPEC_HASH --out OUT
+                           [--ttl TTL] --scope SCOPE
+qnx-witness approve: error: the following arguments are required: --spec-hash
+{"error": {"code": -32602, "message": "REFUSED: approval receipt is unavailable"}, "id": 22, "jsonrpc": "2.0"}

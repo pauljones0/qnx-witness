@@ -1,0 +1,24 @@
+{
+  "manifest_version": 1,
+  "name": "sensor_echo",
+  "secpol": "secure",
+  "description": "Unfamiliar message-oriented sensor used to exercise generic indexing and fail-closed secure-policy planning.",
+  "experiments": {
+    "structural1": {
+      "client": "sensor_client",
+      "expectation": "structural",
+      "spec": {
+        "version": 1,
+        "workload": "examples/sensor_echo",
+        "actor": "sensor_echo",
+        "operation": "kill_after_receive",
+        "boundary": "MsgReceivev",
+        "occurrence": 1,
+        "oracle_id": "kernel-evidence-only",
+        "watchdog_reply_ms": 3000,
+        "control_messages": 0,
+        "pulse_count": 0
+      }
+    }
+  }
+}

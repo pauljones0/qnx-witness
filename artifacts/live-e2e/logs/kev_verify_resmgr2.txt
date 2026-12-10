@@ -1,0 +1,11 @@
+capture=resmgr2.kev
+decompressed_sha256=3116f5b337216249f6e68252aaa6374538208e3044d11b25df560e3d977cd1ae
+events_offset=2861
+records=171351
+_TRACE_CONTROL_DROPPED=0
+witness_offset=2212013
+label=KER_CALL:SIGNAL_KILL
+hex16=1a080000885c292614a0230009000000
+od_match=True
+traceprinter_match=True
+t:0x7026295c88 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2334740 signo:9

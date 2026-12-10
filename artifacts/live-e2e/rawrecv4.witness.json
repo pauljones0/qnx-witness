@@ -1,0 +1,102 @@
+{
+  "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
+  "boundary": {
+    "call_evidence": "call@0x54c2d3ebb2 -> ret@0x54c2d3ebb7: call   0x54c2d3e940 <MsgReceive@plt>",
+    "call_site": 364045921202,
+    "elapsed_ms": 1427,
+    "ev": "boundary",
+    "occurrence": 1,
+    "pulses_skipped": 5,
+    "rcvid": 4611967497699065859,
+    "rcvid_hex": "0x4001000100000003",
+    "ret_pc": 364045921207,
+    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+  },
+  "client": "watchdog_probe",
+  "client_path": "/proc/boot/watchdog_probe",
+  "client_verdict": {
+    "errno": 3,
+    "exit": 0,
+    "expected_errno": 3,
+    "extra": null,
+    "seq": 2004
+  },
+  "control": {
+    "client": "watchdog_probe",
+    "exit": 0,
+    "rcvid": 4611686022722355201,
+    "seq": 1004,
+    "status": "0x5a55",
+    "torque": 42.0
+  },
+  "detach": {
+    "detach_error": null,
+    "elapsed_ms": 1713,
+    "ev": "detached"
+  },
+  "elapsed_ms": 6629,
+  "expectation": "transport",
+  "fault_injection_valid": true,
+  "gate": "raw-receive",
+  "kev": "rawrecv4.kev",
+  "kill_order": "slay-first",
+  "mode": "kill",
+  "oracle_reasons": [
+    "MsgSend observed ESRCH=3 after the selected server generation exited"
+  ],
+  "oracle_verdict": "PASS",
+  "pulse_guard": [
+    {
+      "n": 1,
+      "rcvid": 0,
+      "ret_pc": 364045921207
+    },
+    {
+      "n": 2,
+      "rcvid": 0,
+      "ret_pc": 364045921207
+    },
+    {
+      "n": 3,
+      "rcvid": 0,
+      "ret_pc": 364045921207
+    }
+  ],
+  "pulse_guard_holds": true,
+  "pulse_skips_before_boundary": 5,
+  "pulses_expected": 3,
+  "pulses_injected": [
+    {
+      "code": 65,
+      "value": 4096
+    },
+    {
+      "code": 66,
+      "value": 4097
+    },
+    {
+      "code": 67,
+      "value": 4098
+    }
+  ],
+  "recorded_utc": "2026-12-10T15:45:59Z",
+  "run": "rawrecv4",
+  "server_alive_after": false,
+  "server_chid": 1,
+  "server_pid": 1429522,
+  "slay_rc": 1,
+  "spec": {
+    "actor": "planner_srv",
+    "boundary": "MsgReceive",
+    "control_messages": 1,
+    "occurrence": 1,
+    "operation": "kill_after_receive",
+    "oracle_id": "ipc-server-loss",
+    "pulse_count": 3,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/robot-safe-stop"
+  },
+  "started_utc": "2026-12-10T15:45:52Z",
+  "verdict": "PASS"
+}

@@ -1,0 +1,31 @@
+--- a/actuator_ctl.c
++++ b/actuator_ctl.c
+@@ -48,20 +48,19 @@
+ 
+     wrsp_t rsp;
+     memset(&rsp, 0, sizeof rsp);
+-    const wrsp_t *cfg = NULL;
+ 
+     const int rc = MsgSend(coid, &req, sizeof req, &rsp, sizeof rsp);
+     if (rc == -1) {
+-        printf("CLIENT_UNBLOCKED errno=%d seq=%u\n", errno, seq);
+-    } else {
+-        cfg = &rsp;
+-        printf("CLIENT_OK status=0x%x torque=%.1f seq=%u\n",
+-               rsp.status, rsp.torque, seq);
++        const int error = errno;
++        printf("CLIENT_UNBLOCKED errno=%d seq=%u\n", error, seq);
++        printf("ACTUATOR_SAFE torque=0.0 source=safe_state seq=%u\n", seq);
++        fflush(stdout);
++        return error == ESRCH ? EXIT_SUCCESS : EXIT_FAILURE;
+     }
+-    fflush(stdout);
+ 
+-    printf("ACTUATOR_APPLY torque=%.1f source=reply_config seq=%u\n",
+-           cfg->torque, seq);
++    const wrsp_t *cfg = &rsp;
++    printf("CLIENT_OK status=0x%x torque=%.1f seq=%u\n",
++           rsp.status, rsp.torque, seq);
+     fflush(stdout);
+     return cfg->status == 0x5a55u ? EXIT_SUCCESS : EXIT_FAILURE;
+ }

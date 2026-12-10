@@ -1,0 +1,60 @@
+{
+  "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
+  "boundary": {
+    "call_evidence": "call@0x4e5492284e -> ret@0x4e54922853: call   0x4e54902c50 <MsgReceive@plt>",
+    "call_site": 336426313806,
+    "elapsed_ms": 5238,
+    "ev": "boundary",
+    "occurrence": 1,
+    "pulses_skipped": 1,
+    "rcvid": 4612530447652487169,
+    "rcvid_hex": "0x4003000100000001",
+    "ret_pc": 336426313811,
+    "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+  },
+  "client": "vault_client",
+  "client_verdict": {
+    "errno": 3,
+    "exit": 1
+  },
+  "control": {
+    "client": "vault_client",
+    "exit": 0,
+    "rcvid": 4612248972675776513,
+    "read_ok": true
+  },
+  "detach": {
+    "detach_error": null,
+    "elapsed_ms": 5522,
+    "ev": "detached"
+  },
+  "elapsed_ms": 10395,
+  "fault_injection_valid": true,
+  "gate": "resmgr",
+  "kev": "resmgr2.kev",
+  "kill_order": "slay-first",
+  "oracle_reasons": [
+    "the unmodified resource manager died in libc and open observed ESRCH=3"
+  ],
+  "oracle_verdict": "PASS",
+  "recorded_utc": "2026-12-10T15:46:48Z",
+  "ret_pc_in_libc": true,
+  "run": "resmgr2",
+  "server_alive_after": false,
+  "server_pid": 2334740,
+  "slay_rc": 1,
+  "spec": {
+    "actor": "vault_service",
+    "boundary": "dispatch_block",
+    "control_messages": 3,
+    "occurrence": 1,
+    "operation": "kill_after_receive",
+    "oracle_id": "resource-open-loss",
+    "pulse_count": 0,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/vault-resmgr"
+  },
+  "target_pristine_source": true,
+  "verdict": "PASS"
+}

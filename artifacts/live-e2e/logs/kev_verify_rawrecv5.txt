@@ -1,0 +1,11 @@
+capture=rawrecv5.kev
+decompressed_sha256=64bf8b6ad736c631b7421caf152a7f586d200cc8c2596f6517738cd58c58f5e4
+events_offset=2863
+records=176650
+_TRACE_CONTROL_DROPPED=0
+witness_offset=2309151
+label=KER_CALL:SIGNAL_KILL
+hex16=1a080000812f14071220190009000000
+od_match=True
+traceprinter_match=True
+t:0x4807142f81 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1646610 signo:9

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "name": "robot-safe-stop",
+  "secpol": "no",
+  "actor_binary": "planner_srv",
+  "patch": "patches/safe_stop.patch",
+  "patch_source": "actuator_ctl.c",
+  "rebuild_output": "actuator_ctl_patched",
+  "guest_upload": "/data/var/tmp/actuator_ctl",
+  "experiments": {
+    "rawrecv1": {"client": "watchdog_probe", "expectation": "transport", "sequence": 1001, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "ipc-server-loss", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}},
+    "rawrecv2": {"client": "watchdog_probe", "expectation": "transport", "sequence": 1002, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "ipc-server-loss", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}},
+    "rawrecv3": {"client": "watchdog_probe", "expectation": "transport", "sequence": 1003, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "ipc-server-loss", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}},
+    "rawrecv4": {"client": "watchdog_probe", "expectation": "transport", "sequence": 1004, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "ipc-server-loss", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}},
+    "rawrecv5": {"client": "watchdog_probe", "expectation": "transport", "sequence": 1005, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "ipc-server-loss", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}},
+    "stall1": {"client": "watchdog_probe", "expectation": "transport", "sequence": 1006, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "stall_before_reply", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "send-timeout", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3, "stall_ms": 5000}},
+    "crash1": {"client": "actuator_ctl", "expectation": "defective", "sequence": 7001, "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "actuator-safe-state", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}},
+    "safe1": {"client": "actuator_ctl", "expectation": "repaired", "sequence": 7001, "client_location": "uploaded", "spec": {"version": 1, "workload": "workloads/robot-safe-stop", "actor": "planner_srv", "operation": "kill_after_receive", "boundary": "MsgReceive", "occurrence": 1, "oracle_id": "actuator-safe-state", "watchdog_reply_ms": 3000, "control_messages": 1, "pulse_count": 3}}
+  }
+}

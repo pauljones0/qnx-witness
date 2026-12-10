@@ -1,0 +1,164 @@
+{
+  "events": [
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2001
+      },
+      "run": "rawrecv1",
+      "verdict": "PASS",
+      "witness_offset": 2276591,
+      "witness_sha256": "e794f52005cf2a58addb57439135b5c5e82ed9dde40b87460aec5f1957c8d1a0"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2002
+      },
+      "run": "rawrecv2",
+      "verdict": "PASS",
+      "witness_offset": 2301919,
+      "witness_sha256": "ffb0991e93337e2dbd204c0c17944f59ea7f8c9e8549cb80f6c2b4472a084b1a"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2003
+      },
+      "run": "rawrecv3",
+      "verdict": "PASS",
+      "witness_offset": 2305183,
+      "witness_sha256": "5231d4a2e1c88820e74594fe2d2c112eb14b1a0b0501b5661a448a342c79319e"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2004
+      },
+      "run": "rawrecv4",
+      "verdict": "PASS",
+      "witness_offset": 2268031,
+      "witness_sha256": "4e6a7b9c078ebb3154599c943b8f0a7cc7c6e95dad063ddb66bd8b6653b6b6b7"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2005
+      },
+      "run": "rawrecv5",
+      "verdict": "PASS",
+      "witness_offset": 2309151,
+      "witness_sha256": "ed1bd6fc33b8041f693a96f503925f426622aa28f68b3e370e3f8358cff9670c"
+    },
+    {
+      "client_verdict": {
+        "client1": "CLIENT_OK",
+        "client1_line": "CLIENT_OK status=0x5a55 torque=42.0 seq=2006",
+        "client2_status_source": "subshell exit file",
+        "errno": 260,
+        "exits": [
+          0,
+          1
+        ],
+        "expected_errno": 260,
+        "seq": 2006,
+        "seq2": 2007,
+        "wrapper_wait_exits": [
+          0,
+          null
+        ]
+      },
+      "run": "stall1",
+      "verdict": "PASS",
+      "witness_offset": 2616107,
+      "witness_sha256": "a561fec31c3cec1924bf5ae552f1ec35c8f6b472899342fa77ed18a696e6d232"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 1
+      },
+      "run": "resmgr1",
+      "verdict": "PASS",
+      "witness_offset": 2210989,
+      "witness_sha256": "5f0eb1a85747e6076e75f780f81d915eda6ce6c399cb4d5b9d5580411d3a3fdf"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 1
+      },
+      "run": "resmgr2",
+      "verdict": "PASS",
+      "witness_offset": 2212013,
+      "witness_sha256": "0e68ec95f3c4e93532facb5e27749ace63cae836825d12e48a8924069cfe906b"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 1
+      },
+      "run": "resmgr3",
+      "verdict": "PASS",
+      "witness_offset": 2256637,
+      "witness_sha256": "74e9c4de3610f565fce979f73ca1bc82222852d02e8769850bb2ac36a6f9a043"
+    },
+    {
+      "client_verdict": {
+        "errno": null,
+        "exit": 0,
+        "line": "READ_OK path=/dev/vault_demo bytes=11",
+        "read_ok": true,
+        "wrapper_wait_exit": 0
+      },
+      "run": "resmgr_stall1",
+      "verdict": "PASS",
+      "witness_offset": 2605065,
+      "witness_sha256": "dcc67f2351cb69d40df27beed484ab07de42e84a721995969cb2cf1e45309c81"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 139,
+        "expected_errno": 3,
+        "extra": "Memory fault",
+        "seq": 8001
+      },
+      "run": "crash1",
+      "verdict": "FAIL",
+      "witness_offset": 2324811,
+      "witness_sha256": "c909551c16c623a9bdc5dbbbf79a5d061a176fed26afb7317cd01a936052249d"
+    },
+    {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": "ACTUATOR_SAFE",
+        "seq": 8001
+      },
+      "run": "safe1",
+      "verdict": "PASS",
+      "witness_offset": 2282697,
+      "witness_sha256": "f270c7ddf783a40b3cd2fe8b9dddcf5bbc46168b210d7520d8c22d2f86649998"
+    }
+  ],
+  "qemu_required": false,
+  "schema": "qnx-witness-replay-v1",
+  "verdict": "PASS"
+}

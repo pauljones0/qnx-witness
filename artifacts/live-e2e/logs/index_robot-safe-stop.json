@@ -1,0 +1,43 @@
+{
+  "capability_gate": {
+    "fail_closed": false,
+    "grants": {
+      "PROCMGR_AID_XPROCESS_DEBUG": false,
+      "PROCMGR_AID_XPROCESS_MEM_READ": false
+    },
+    "proof": null,
+    "required": {
+      "PROCMGR_AID_XPROCESS_DEBUG": {
+        "header": "sys/procmgr.h:172,269",
+        "value": 64
+      },
+      "PROCMGR_AID_XPROCESS_MEM_READ": {
+        "header": "sys/procmgr.h:173,270",
+        "value": 65
+      }
+    }
+  },
+  "mode": "SUPPORTED",
+  "reasons": [],
+  "receive_sites": [
+    {
+      "function": "MsgReceive",
+      "line": 64,
+      "path": "planner_srv.c",
+      "source": "const rcvid_t rcvid = MsgReceive(att->chid, &buf, sizeof buf, NULL);"
+    }
+  ],
+  "reply_sites": [
+    {
+      "function": "MsgReply",
+      "line": 85,
+      "path": "planner_srv.c",
+      "source": "const int rc = MsgReply(rcvid, rsp.status ? EOK : EINVAL, &rsp, sizeof rsp);"
+    }
+  ],
+  "runtime_attach_claimed": true,
+  "schema": "qnx-witness-index-v1",
+  "secpol": "no",
+  "timer_timeout_before_read": [],
+  "workspace": "robot-safe-stop"
+}

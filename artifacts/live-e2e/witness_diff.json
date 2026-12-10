@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "client_verdict": {
+      "errno": 3,
+      "exit": 139,
+      "expected_errno": 3,
+      "extra": "Memory fault",
+      "seq": 8001
+    },
+    "complete_crash_frame": {
+      "addr2line": {
+        "file_vma": "0xc11",
+        "function": "main",
+        "output": "main\n././actuator_ctl.c:64\n",
+        "source": "././actuator_ctl.c:64"
+      },
+      "citation_log": "logs/crash_frame.txt",
+      "file_main_vma": 2689,
+      "file_vma": 3089,
+      "gdb_log": "logs/crash1.core.gdb.txt",
+      "load_base": 252294975488,
+      "load_base_hex": "0x3abdf3d000",
+      "main_offset": 400,
+      "rax": 0,
+      "runtime_main": 252294978177,
+      "runtime_pc": 252294978577,
+      "runtime_pc_hex": "0x3abdf3dc11",
+      "signal": 11,
+      "source": "actuator_ctl.c:64",
+      "tools": {
+        "addr2line": "x86_64-pc-nto-qnx8.0.0-addr2line-2.43.0",
+        "gdb": "x86_64-nto-qnx8.0.0-gdb",
+        "nm": "nm"
+      },
+      "verified": true
+    },
+    "core": {
+      "bytes": 1658880,
+      "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+      "local": "crash1.core.gz",
+      "remote": "/data/var/dumper/actuator_ctl.core",
+      "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+    },
+    "verdict": "FAIL"
+  },
+  "baseline_run": "crash1",
+  "organic_bug": "MsgSend ESRCH leaves cfg=NULL; ordinary actuator apply dereferences cfg->torque",
+  "patched": {
+    "client_verdict": {
+      "errno": 3,
+      "exit": 0,
+      "expected_errno": 3,
+      "extra": "ACTUATOR_SAFE",
+      "seq": 8001
+    },
+    "verdict": "PASS"
+  },
+  "patched_run": "safe1",
+  "rebuild_upload": {
+    "compiler": "qcc -Vgcc_ntox86_64",
+    "flags": "-Wall -Wextra -Werror",
+    "output": "actuator_ctl_patched",
+    "remote": "/data/var/tmp/actuator_ctl",
+    "schema": "qnx-witness-rebuild-v1",
+    "scp_upload_verified_by_download": true,
+    "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+    "source": "actuator_ctl.c",
+    "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+    "verdict": "PASS"
+  },
+  "reviewed_patch": "safe_stop.patch returns ACTUATOR_SAFE torque=0.0 on ESRCH",
+  "same_spec": true,
+  "schema": "qnx-witness-diff-v1",
+  "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+  "verdict_flip": "FAIL -> PASS"
+}

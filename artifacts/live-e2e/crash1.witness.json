@@ -1,0 +1,136 @@
+{
+  "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+  "boundary": {
+    "call_evidence": "call@0x517d068bb2 -> ret@0x517d068bb7: call   0x517d068940 <MsgReceive@plt>",
+    "call_site": 349989931954,
+    "elapsed_ms": 1714,
+    "ev": "boundary",
+    "occurrence": 1,
+    "pulses_skipped": 5,
+    "rcvid": 4611967497699065859,
+    "rcvid_hex": "0x4001000100000003",
+    "ret_pc": 349989931959,
+    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+  },
+  "client": "actuator_ctl",
+  "client_path": "/proc/boot/actuator_ctl",
+  "client_verdict": {
+    "errno": 3,
+    "exit": 139,
+    "expected_errno": 3,
+    "extra": "Memory fault",
+    "seq": 8001
+  },
+  "control": {
+    "client": "actuator_ctl",
+    "exit": 0,
+    "rcvid": 4611686022722355201,
+    "seq": 7001,
+    "status": "0x5a55",
+    "torque": 42.0
+  },
+  "core": {
+    "bytes": 1658880,
+    "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+    "local": "crash1.core.gz",
+    "remote": "/data/var/dumper/actuator_ctl.core",
+    "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+  },
+  "crash_frame": {
+    "addr2line": {
+      "file_vma": "0xc11",
+      "function": "main",
+      "output": "main\n././actuator_ctl.c:64\n",
+      "source": "././actuator_ctl.c:64"
+    },
+    "citation_log": "logs/crash_frame.txt",
+    "file_main_vma": 2689,
+    "file_vma": 3089,
+    "gdb_log": "logs/crash1.core.gdb.txt",
+    "load_base": 252294975488,
+    "load_base_hex": "0x3abdf3d000",
+    "main_offset": 400,
+    "rax": 0,
+    "runtime_main": 252294978177,
+    "runtime_pc": 252294978577,
+    "runtime_pc_hex": "0x3abdf3dc11",
+    "signal": 11,
+    "source": "actuator_ctl.c:64",
+    "tools": {
+      "addr2line": "x86_64-pc-nto-qnx8.0.0-addr2line-2.43.0",
+      "gdb": "x86_64-nto-qnx8.0.0-gdb",
+      "nm": "nm"
+    },
+    "verified": true
+  },
+  "detach": {
+    "detach_error": null,
+    "elapsed_ms": 2035,
+    "ev": "detached"
+  },
+  "elapsed_ms": 6968,
+  "expectation": "defective",
+  "fault_injection_valid": true,
+  "gate": "raw-receive",
+  "kev": "crash1.kev",
+  "kill_order": "slay-first",
+  "mode": "kill",
+  "oracle_reasons": [
+    "the unrepaired client reached SIGSEGV after ESRCH with no reply configuration"
+  ],
+  "oracle_verdict": "FAIL",
+  "pulse_guard": [
+    {
+      "n": 1,
+      "rcvid": 0,
+      "ret_pc": 349989931959
+    },
+    {
+      "n": 2,
+      "rcvid": 0,
+      "ret_pc": 349989931959
+    },
+    {
+      "n": 3,
+      "rcvid": 0,
+      "ret_pc": 349989931959
+    }
+  ],
+  "pulse_guard_holds": true,
+  "pulse_skips_before_boundary": 5,
+  "pulses_expected": 3,
+  "pulses_injected": [
+    {
+      "code": 65,
+      "value": 4096
+    },
+    {
+      "code": 66,
+      "value": 4097
+    },
+    {
+      "code": 67,
+      "value": 4098
+    }
+  ],
+  "recorded_utc": "2026-12-10T15:47:32Z",
+  "run": "crash1",
+  "server_alive_after": false,
+  "server_chid": 1,
+  "server_pid": 3043346,
+  "slay_rc": 1,
+  "spec": {
+    "actor": "planner_srv",
+    "boundary": "MsgReceive",
+    "control_messages": 1,
+    "occurrence": 1,
+    "operation": "kill_after_receive",
+    "oracle_id": "actuator-safe-state",
+    "pulse_count": 3,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/robot-safe-stop"
+  },
+  "started_utc": "2026-12-10T15:47:25Z",
+  "verdict": "FAIL"
+}

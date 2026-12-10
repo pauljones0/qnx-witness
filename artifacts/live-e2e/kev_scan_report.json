@@ -1,0 +1,359 @@
+{
+  "all_witnesses_nonempty": true,
+  "control_dropped": {
+    "crash1": 0,
+    "rawrecv1": 0,
+    "rawrecv2": 0,
+    "rawrecv3": 0,
+    "rawrecv4": 0,
+    "rawrecv5": 0,
+    "resmgr1": 0,
+    "resmgr2": 0,
+    "resmgr3": 0,
+    "resmgr_stall1": 0,
+    "safe1": 0,
+    "stall1": 0
+  },
+  "files": [
+    {
+      "control_dropped": 0,
+      "file": "crash1.kev",
+      "records": 189575,
+      "run": "crash1",
+      "sha256": "38125f92423c67f1146ed376cc687970e47d5a1cb4be5a2888020b8c0ad1e9e3",
+      "size": 3036059
+    },
+    {
+      "control_dropped": 0,
+      "file": "rawrecv1.kev",
+      "records": 174874,
+      "run": "rawrecv1",
+      "sha256": "0a971b133950969856509b47cc4139e41d1f45339edd35662060d1c3a87208ff",
+      "size": 2800847
+    },
+    {
+      "control_dropped": 0,
+      "file": "rawrecv2.kev",
+      "records": 175868,
+      "run": "rawrecv2",
+      "sha256": "83bc29eae9d75c448c882fa2bd0c137aec001d392f1794f9f8897c93857252a2",
+      "size": 2816751
+    },
+    {
+      "control_dropped": 0,
+      "file": "rawrecv3.kev",
+      "records": 176058,
+      "run": "rawrecv3",
+      "sha256": "25cf556f9e21e7d6bb37d2df906fc7c90fe1745ab49f160708818ef19cd3eb14",
+      "size": 2819791
+    },
+    {
+      "control_dropped": 0,
+      "file": "rawrecv4.kev",
+      "records": 173813,
+      "run": "rawrecv4",
+      "sha256": "767204a5931add3d1cb320b198c50a144a5855774ed110610889a1e1b9c8a579",
+      "size": 2783871
+    },
+    {
+      "control_dropped": 0,
+      "file": "rawrecv5.kev",
+      "records": 176650,
+      "run": "rawrecv5",
+      "sha256": "64bf8b6ad736c631b7421caf152a7f586d200cc8c2596f6517738cd58c58f5e4",
+      "size": 2829263
+    },
+    {
+      "control_dropped": 0,
+      "file": "resmgr1.kev",
+      "records": 171355,
+      "run": "resmgr1",
+      "sha256": "0f556a41278a91073ebf5ac3b0a0d634b428e9a09d5e441aab3723ca1ed1c921",
+      "size": 2744541
+    },
+    {
+      "control_dropped": 0,
+      "file": "resmgr2.kev",
+      "records": 171351,
+      "run": "resmgr2",
+      "sha256": "3116f5b337216249f6e68252aaa6374538208e3044d11b25df560e3d977cd1ae",
+      "size": 2744477
+    },
+    {
+      "control_dropped": 0,
+      "file": "resmgr3.kev",
+      "records": 174156,
+      "run": "resmgr3",
+      "sha256": "c74b2563bc58d83bb6b4d682141380ee5b79b80e11c02d2f0ff8eaef3335fbb5",
+      "size": 2789357
+    },
+    {
+      "control_dropped": 0,
+      "file": "resmgr_stall1.kev",
+      "records": 297042,
+      "run": "resmgr_stall1",
+      "sha256": "a6ea767c90fcab670d42e9445e05136749076215c88ee45c5064fb8786a4f93a",
+      "size": 4755545
+    },
+    {
+      "control_dropped": 0,
+      "file": "safe1.kev",
+      "records": 175438,
+      "run": "safe1",
+      "sha256": "8640e8ff85eea6969297b55431d6b5e87a4441685c35ae4b59557642e87e015f",
+      "size": 2809865
+    },
+    {
+      "control_dropped": 0,
+      "file": "stall1.kev",
+      "records": 295180,
+      "run": "stall1",
+      "sha256": "49c0be9cf3b9b4af95f866f023e4dcb6efa13193a0538dc1c4fcd9442c575b3b",
+      "size": 4725739
+    }
+  ],
+  "finds": [
+    {
+      "capture_file": "crash1.kev.gz",
+      "control_dropped": 0,
+      "file": "crash1.kev",
+      "hex16": "1a08000084cd8c7412702e0009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2324811,
+      "record_sha256": "c909551c16c623a9bdc5dbbbf79a5d061a176fed26afb7317cd01a936052249d",
+      "records": 189575,
+      "run": "crash1",
+      "scoid": null,
+      "server_pid": 3043346,
+      "sha256": "38125f92423c67f1146ed376cc687970e47d5a1cb4be5a2888020b8c0ad1e9e3",
+      "size": 3036059,
+      "traceprinter_lines": [
+        "t:0x9a748ccd84 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043346 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "rawrecv1.kev.gz",
+      "control_dropped": 0,
+      "file": "rawrecv1.kev",
+      "hex16": "1a0800009c877e9314e00b0009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2276591,
+      "record_sha256": "e794f52005cf2a58addb57439135b5c5e82ed9dde40b87460aec5f1957c8d1a0",
+      "records": 174874,
+      "run": "rawrecv1",
+      "scoid": null,
+      "server_pid": 778260,
+      "sha256": "0a971b133950969856509b47cc4139e41d1f45339edd35662060d1c3a87208ff",
+      "size": 2800847,
+      "traceprinter_lines": [
+        "t:0x25937e879c CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:778260 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "rawrecv2.kev.gz",
+      "control_dropped": 0,
+      "file": "rawrecv2.kev",
+      "hex16": "1a080000c464a85112300f0009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2301919,
+      "record_sha256": "ffb0991e93337e2dbd204c0c17944f59ea7f8c9e8549cb80f6c2b4472a084b1a",
+      "records": 175868,
+      "run": "rawrecv2",
+      "scoid": null,
+      "server_pid": 995346,
+      "sha256": "83bc29eae9d75c448c882fa2bd0c137aec001d392f1794f9f8897c93857252a2",
+      "size": 2816751,
+      "traceprinter_lines": [
+        "t:0x2e51a864c4 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:995346 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "rawrecv3.kev.gz",
+      "control_dropped": 0,
+      "file": "rawrecv3.kev",
+      "hex16": "1a08000083016a081280120009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2305183,
+      "record_sha256": "5231d4a2e1c88820e74594fe2d2c112eb14b1a0b0501b5661a448a342c79319e",
+      "records": 176058,
+      "run": "rawrecv3",
+      "scoid": null,
+      "server_pid": 1212434,
+      "sha256": "25cf556f9e21e7d6bb37d2df906fc7c90fe1745ab49f160708818ef19cd3eb14",
+      "size": 2819791,
+      "traceprinter_lines": [
+        "t:0x37086a0183 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1212434 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "rawrecv4.kev.gz",
+      "control_dropped": 0,
+      "file": "rawrecv4.kev",
+      "hex16": "1a08000028404e9512d0150009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2268031,
+      "record_sha256": "4e6a7b9c078ebb3154599c943b8f0a7cc7c6e95dad063ddb66bd8b6653b6b6b7",
+      "records": 173813,
+      "run": "rawrecv4",
+      "scoid": null,
+      "server_pid": 1429522,
+      "sha256": "767204a5931add3d1cb320b198c50a144a5855774ed110610889a1e1b9c8a579",
+      "size": 2783871,
+      "traceprinter_lines": [
+        "t:0x3f954e4028 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1429522 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "rawrecv5.kev.gz",
+      "control_dropped": 0,
+      "file": "rawrecv5.kev",
+      "hex16": "1a080000812f14071220190009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2309151,
+      "record_sha256": "ed1bd6fc33b8041f693a96f503925f426622aa28f68b3e370e3f8358cff9670c",
+      "records": 176650,
+      "run": "rawrecv5",
+      "scoid": null,
+      "server_pid": 1646610,
+      "sha256": "64bf8b6ad736c631b7421caf152a7f586d200cc8c2596f6517738cd58c58f5e4",
+      "size": 2829263,
+      "traceprinter_lines": [
+        "t:0x4807142f81 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1646610 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "resmgr1.kev.gz",
+      "control_dropped": 0,
+      "file": "resmgr1.kev",
+      "hex16": "1a0800005894f7381470200009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2210989,
+      "record_sha256": "5f0eb1a85747e6076e75f780f81d915eda6ce6c399cb4d5b9d5580411d3a3fdf",
+      "records": 171355,
+      "run": "resmgr1",
+      "scoid": null,
+      "server_pid": 2125844,
+      "sha256": "0f556a41278a91073ebf5ac3b0a0d634b428e9a09d5e441aab3723ca1ed1c921",
+      "size": 2744541,
+      "traceprinter_lines": [
+        "t:0x6438f79458 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2125844 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "resmgr2.kev.gz",
+      "control_dropped": 0,
+      "file": "resmgr2.kev",
+      "hex16": "1a080000885c292614a0230009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2212013,
+      "record_sha256": "0e68ec95f3c4e93532facb5e27749ace63cae836825d12e48a8924069cfe906b",
+      "records": 171351,
+      "run": "resmgr2",
+      "scoid": null,
+      "server_pid": 2334740,
+      "sha256": "3116f5b337216249f6e68252aaa6374538208e3044d11b25df560e3d977cd1ae",
+      "size": 2744477,
+      "traceprinter_lines": [
+        "t:0x7026295c88 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2334740 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "resmgr3.kev.gz",
+      "control_dropped": 0,
+      "file": "resmgr3.kev",
+      "hex16": "1a080000734f208d14d0260009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2256637,
+      "record_sha256": "74e9c4de3610f565fce979f73ca1bc82222852d02e8769850bb2ac36a6f9a043",
+      "records": 174156,
+      "run": "resmgr3",
+      "scoid": null,
+      "server_pid": 2543636,
+      "sha256": "c74b2563bc58d83bb6b4d682141380ee5b79b80e11c02d2f0ff8eaef3335fbb5",
+      "size": 2789357,
+      "traceprinter_lines": [
+        "t:0x7c8d204f73 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2543636 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "resmgr_stall1.kev.gz",
+      "control_dropped": 0,
+      "file": "resmgr_stall1.kev",
+      "hex16": "071c0000d14301cc0100010014102a00",
+      "label": "COMM:SND_PULSE_UN",
+      "od_match": true,
+      "offset": 2605065,
+      "record_sha256": "dcc67f2351cb69d40df27beed484ab07de42e84a721995969cb2cf1e45309c81",
+      "records": 297042,
+      "run": "resmgr_stall1",
+      "scoid": 65537,
+      "server_pid": 2756628,
+      "sha256": "a6ea767c90fcab670d42e9445e05136749076215c88ee45c5064fb8786a4f93a",
+      "size": 4755545,
+      "traceprinter_lines": [
+        "t:0x8bcc0143d1 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010001 pid:2756628"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "safe1.kev.gz",
+      "control_dropped": 0,
+      "file": "safe1.kev",
+      "hex16": "1a0800003d717c8d1220350009000000",
+      "label": "KER_CALL:SIGNAL_KILL",
+      "od_match": true,
+      "offset": 2282697,
+      "record_sha256": "f270c7ddf783a40b3cd2fe8b9dddcf5bbc46168b210d7520d8c22d2f86649998",
+      "records": 175438,
+      "run": "safe1",
+      "scoid": null,
+      "server_pid": 3481618,
+      "sha256": "8640e8ff85eea6969297b55431d6b5e87a4441685c35ae4b59557642e87e015f",
+      "size": 2809865,
+      "traceprinter_lines": [
+        "t:0xa78d7c713d CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3481618 signo:9"
+      ],
+      "traceprinter_match": true
+    },
+    {
+      "capture_file": "stall1.kev.gz",
+      "control_dropped": 0,
+      "file": "stall1.kev",
+      "hex16": "071c000015feb5120300010012701c00",
+      "label": "COMM:SND_PULSE_UN",
+      "od_match": true,
+      "offset": 2616107,
+      "record_sha256": "a561fec31c3cec1924bf5ae552f1ec35c8f6b472899342fa77ed18a696e6d232",
+      "records": 295180,
+      "run": "stall1",
+      "scoid": 65539,
+      "server_pid": 1863698,
+      "sha256": "49c0be9cf3b9b4af95f866f023e4dcb6efa13193a0538dc1c4fcd9442c575b3b",
+      "size": 4725739,
+      "traceprinter_lines": [
+        "t:0x5412b5fe15 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010003 pid:1863698"
+      ],
+      "traceprinter_match": true
+    }
+  ],
+  "schema": "qnx-witness-kev-v1",
+  "total_control_dropped": 0
+}

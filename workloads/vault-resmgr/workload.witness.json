@@ -1,0 +1,13 @@
+{
+  "manifest_version": 1,
+  "name": "vault-resmgr",
+  "secpol": "no",
+  "actor_binary": "vault_service",
+  "client_binary": "vault_client",
+  "experiments": {
+    "resmgr1": {"client": "vault_client", "expectation": "transport", "spec": {"version": 1, "workload": "workloads/vault-resmgr", "actor": "vault_service", "operation": "kill_after_receive", "boundary": "dispatch_block", "occurrence": 1, "oracle_id": "resource-open-loss", "watchdog_reply_ms": 3000, "control_messages": 3, "pulse_count": 0}},
+    "resmgr2": {"client": "vault_client", "expectation": "transport", "spec": {"version": 1, "workload": "workloads/vault-resmgr", "actor": "vault_service", "operation": "kill_after_receive", "boundary": "dispatch_block", "occurrence": 1, "oracle_id": "resource-open-loss", "watchdog_reply_ms": 3000, "control_messages": 3, "pulse_count": 0}},
+    "resmgr3": {"client": "vault_client", "expectation": "transport", "spec": {"version": 1, "workload": "workloads/vault-resmgr", "actor": "vault_service", "operation": "kill_after_receive", "boundary": "dispatch_block", "occurrence": 1, "oracle_id": "resource-open-loss", "watchdog_reply_ms": 3000, "control_messages": 3, "pulse_count": 0}},
+    "resmgr_stall1": {"client": "vault_client", "expectation": "transport", "spec": {"version": 1, "workload": "workloads/vault-resmgr", "actor": "vault_service", "operation": "stall_before_reply", "boundary": "dispatch_block", "occurrence": 2, "oracle_id": "resource-read-after-stall", "watchdog_reply_ms": 3000, "control_messages": 3, "pulse_count": 0, "stall_ms": 5000}}
+  }
+}

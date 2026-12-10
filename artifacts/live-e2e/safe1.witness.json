@@ -1,0 +1,103 @@
+{
+  "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+  "boundary": {
+    "call_evidence": "call@0x36af9f8bb2 -> ret@0x36af9f8bb7: call   0x36af9f8940 <MsgReceive@plt>",
+    "call_site": 234874702770,
+    "elapsed_ms": 1418,
+    "ev": "boundary",
+    "occurrence": 1,
+    "pulses_skipped": 5,
+    "rcvid": 4611967497699065859,
+    "rcvid_hex": "0x4001000100000003",
+    "ret_pc": 234874702775,
+    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+  },
+  "client": "actuator_ctl",
+  "client_path": "/data/var/tmp/actuator_ctl",
+  "client_verdict": {
+    "errno": 3,
+    "exit": 0,
+    "expected_errno": 3,
+    "extra": "ACTUATOR_SAFE",
+    "seq": 8001
+  },
+  "control": {
+    "client": "actuator_ctl",
+    "exit": 0,
+    "rcvid": 4611686022722355201,
+    "seq": 7001,
+    "status": "0x5a55",
+    "torque": 42.0
+  },
+  "detach": {
+    "detach_error": null,
+    "elapsed_ms": 1719,
+    "ev": "detached"
+  },
+  "elapsed_ms": 6676,
+  "expectation": "repaired",
+  "fault_injection_valid": true,
+  "gate": "raw-receive",
+  "kev": "safe1.kev",
+  "kill_order": "slay-first",
+  "mode": "kill",
+  "oracle_reasons": [
+    "the repaired client entered ACTUATOR_SAFE torque=0.0 and exited zero"
+  ],
+  "oracle_verdict": "PASS",
+  "pulse_guard": [
+    {
+      "n": 1,
+      "rcvid": 0,
+      "ret_pc": 234874702775
+    },
+    {
+      "n": 2,
+      "rcvid": 0,
+      "ret_pc": 234874702775
+    },
+    {
+      "n": 3,
+      "rcvid": 0,
+      "ret_pc": 234874702775
+    }
+  ],
+  "pulse_guard_holds": true,
+  "pulse_skips_before_boundary": 5,
+  "pulses_expected": 3,
+  "pulses_injected": [
+    {
+      "code": 65,
+      "value": 4096
+    },
+    {
+      "code": 66,
+      "value": 4097
+    },
+    {
+      "code": 67,
+      "value": 4098
+    }
+  ],
+  "rebuild_sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+  "recorded_utc": "2026-12-10T15:47:45Z",
+  "run": "safe1",
+  "server_alive_after": false,
+  "server_chid": 1,
+  "server_pid": 3481618,
+  "slay_rc": 1,
+  "spec": {
+    "actor": "planner_srv",
+    "boundary": "MsgReceive",
+    "control_messages": 1,
+    "occurrence": 1,
+    "operation": "kill_after_receive",
+    "oracle_id": "actuator-safe-state",
+    "pulse_count": 3,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/robot-safe-stop"
+  },
+  "started_utc": "2026-12-10T15:47:38Z",
+  "verdict": "PASS"
+}

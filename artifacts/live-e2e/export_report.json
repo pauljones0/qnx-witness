@@ -1,0 +1,24 @@
+{
+  "lua_verified": true,
+  "pcapng": {
+    "byte_exact_records": 12,
+    "epbs": 12,
+    "failures": [],
+    "idb": 1,
+    "linktype": 147,
+    "sha256": "803a67b6bc5c617657c7c037afaa731cdaa05386629a45dc459b16a4025f37ec",
+    "shb": 1,
+    "snaplen": 16,
+    "verdict": "PASS",
+    "version": "1.0"
+  },
+  "png": {
+    "bit_identical_second_render": true,
+    "png": "witness_card.png",
+    "renderer": "/usr/bin/rsvg-convert",
+    "sha256": "9a66285a3f55c69bf44ac47a5fddf5160e1081fce54434c7127e8156eea13381"
+  },
+  "schema": "qnx-witness-export-v1",
+  "verdict": "PASS",
+  "wireshark_notice": "Wireshark\u00ae is a registered trademark of the Wireshark Foundation. QNX Witness is an independent project and is not affiliated with or endorsed by the Wireshark Foundation."
+}

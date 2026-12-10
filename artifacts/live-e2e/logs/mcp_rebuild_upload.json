@@ -1,0 +1,12 @@
+{
+  "compiler": "qcc -Vgcc_ntox86_64",
+  "flags": "-Wall -Wextra -Werror",
+  "output": "actuator_ctl_patched",
+  "remote": "/data/var/tmp/actuator_ctl",
+  "schema": "qnx-witness-rebuild-v1",
+  "scp_upload_verified_by_download": true,
+  "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+  "source": "actuator_ctl.c",
+  "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+  "verdict": "PASS"
+}

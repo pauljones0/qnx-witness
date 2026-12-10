@@ -1,0 +1,38 @@
+{
+  "choreography": [
+    "attach to the declared server PID through pdebug",
+    "capture ret_site = *(uint64_t *)$rsp at the blocked MsgReceive stub",
+    "verify a call instruction ending exactly at ret_site; never assume call width",
+    "return naturally and read the full signed 64-bit rcvid from $rax",
+    "serve the declared control budget before switching to the experiment phase",
+    "skip only pulse returns whose rcvid is zero",
+    "stop after message occurrence 1 and before any reply",
+    "issue slay -9 to the captured server PID sensor_echo",
+    "detach immediately; do not deliver a debugger-generated signal",
+    "require KER_CALL:SIGNAL_KILL/26 with d1=server_pid and d2=9"
+  ],
+  "execution_permitted": false,
+  "experiment_spec": {
+    "actor": "sensor_echo",
+    "boundary": "MsgReceivev",
+    "control_messages": 0,
+    "occurrence": 1,
+    "operation": "kill_after_receive",
+    "oracle_id": "kernel-evidence-only",
+    "pulse_count": 0,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "examples/sensor_echo"
+  },
+  "fail_closed": true,
+  "index_mode": "STRUCTURAL",
+  "mutated_or_executed": false,
+  "oracle": {
+    "generated_prose_used": false,
+    "id": "kernel-evidence-only",
+    "source": "runtime exit status, console markers, core, and kernel trace"
+  },
+  "run": "structural1",
+  "schema": "qnx-witness-plan-v1",
+  "spec_hash": "72b92dd92c6a2f3266ba96d4a92b2b52f036eea3e6e948ff9d2ba77f4f716f0c"
+}

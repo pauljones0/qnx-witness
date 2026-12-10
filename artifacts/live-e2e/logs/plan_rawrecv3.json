@@ -1,0 +1,38 @@
+{
+  "choreography": [
+    "attach to the declared server PID through pdebug",
+    "capture ret_site = *(uint64_t *)$rsp at the blocked MsgReceive stub",
+    "verify a call instruction ending exactly at ret_site; never assume call width",
+    "return naturally and read the full signed 64-bit rcvid from $rax",
+    "serve the declared control budget before switching to the experiment phase",
+    "skip only pulse returns whose rcvid is zero",
+    "stop after message occurrence 1 and before any reply",
+    "issue slay -9 to the captured server PID planner_srv",
+    "detach immediately; do not deliver a debugger-generated signal",
+    "require KER_CALL:SIGNAL_KILL/26 with d1=server_pid and d2=9"
+  ],
+  "execution_permitted": true,
+  "experiment_spec": {
+    "actor": "planner_srv",
+    "boundary": "MsgReceive",
+    "control_messages": 1,
+    "occurrence": 1,
+    "operation": "kill_after_receive",
+    "oracle_id": "ipc-server-loss",
+    "pulse_count": 3,
+    "version": 1,
+    "watchdog_reply_ms": 3000,
+    "workload": "workloads/robot-safe-stop"
+  },
+  "fail_closed": false,
+  "index_mode": "SUPPORTED",
+  "mutated_or_executed": false,
+  "oracle": {
+    "generated_prose_used": false,
+    "id": "ipc-server-loss",
+    "source": "runtime exit status, console markers, core, and kernel trace"
+  },
+  "run": "rawrecv3",
+  "schema": "qnx-witness-plan-v1",
+  "spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e"
+}

@@ -1,0 +1,1016 @@
+{
+  "diff": {
+    "baseline": {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 139,
+        "expected_errno": 3,
+        "extra": "Memory fault",
+        "seq": 8001
+      },
+      "complete_crash_frame": {
+        "addr2line": {
+          "file_vma": "0xc11",
+          "function": "main",
+          "output": "main\n././actuator_ctl.c:64\n",
+          "source": "././actuator_ctl.c:64"
+        },
+        "citation_log": "logs/crash_frame.txt",
+        "file_main_vma": 2689,
+        "file_vma": 3089,
+        "gdb_log": "logs/crash1.core.gdb.txt",
+        "load_base": 252294975488,
+        "load_base_hex": "0x3abdf3d000",
+        "main_offset": 400,
+        "rax": 0,
+        "runtime_main": 252294978177,
+        "runtime_pc": 252294978577,
+        "runtime_pc_hex": "0x3abdf3dc11",
+        "signal": 11,
+        "source": "actuator_ctl.c:64",
+        "tools": {
+          "addr2line": "x86_64-pc-nto-qnx8.0.0-addr2line-2.43.0",
+          "gdb": "x86_64-nto-qnx8.0.0-gdb",
+          "nm": "nm"
+        },
+        "verified": true
+      },
+      "core": {
+        "bytes": 1658880,
+        "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+        "local": "crash1.core.gz",
+        "remote": "/data/var/dumper/actuator_ctl.core",
+        "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+      },
+      "verdict": "FAIL"
+    },
+    "baseline_run": "crash1",
+    "organic_bug": "MsgSend ESRCH leaves cfg=NULL; ordinary actuator apply dereferences cfg->torque",
+    "patched": {
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": "ACTUATOR_SAFE",
+        "seq": 8001
+      },
+      "verdict": "PASS"
+    },
+    "patched_run": "safe1",
+    "rebuild_upload": {
+      "compiler": "qcc -Vgcc_ntox86_64",
+      "flags": "-Wall -Wextra -Werror",
+      "output": "actuator_ctl_patched",
+      "remote": "/data/var/tmp/actuator_ctl",
+      "schema": "qnx-witness-rebuild-v1",
+      "scp_upload_verified_by_download": true,
+      "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+      "source": "actuator_ctl.c",
+      "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+      "verdict": "PASS"
+    },
+    "reviewed_patch": "safe_stop.patch returns ACTUATOR_SAFE torque=0.0 on ESRCH",
+    "same_spec": true,
+    "schema": "qnx-witness-diff-v1",
+    "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+    "verdict_flip": "FAIL -> PASS"
+  },
+  "export": {
+    "lua_verified": true,
+    "pcapng": {
+      "byte_exact_records": 12,
+      "epbs": 12,
+      "failures": [],
+      "idb": 1,
+      "linktype": 147,
+      "sha256": "803a67b6bc5c617657c7c037afaa731cdaa05386629a45dc459b16a4025f37ec",
+      "shb": 1,
+      "snaplen": 16,
+      "verdict": "PASS",
+      "version": "1.0"
+    },
+    "png": {
+      "bit_identical_second_render": true,
+      "png": "witness_card.png",
+      "renderer": "/usr/bin/rsvg-convert",
+      "sha256": "9a66285a3f55c69bf44ac47a5fddf5160e1081fce54434c7127e8156eea13381"
+    },
+    "schema": "qnx-witness-export-v1",
+    "verdict": "PASS",
+    "wireshark_notice": "Wireshark\u00ae is a registered trademark of the Wireshark Foundation. QNX Witness is an independent project and is not affiliated with or endorsed by the Wireshark Foundation."
+  },
+  "initialize": {
+    "capabilities": {
+      "resources": {},
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "protocolVersion": "2025-03-26",
+    "serverInfo": {
+      "name": "qnx-witness",
+      "version": "1.0.0"
+    }
+  },
+  "observation": {
+    "count": 1,
+    "cursor": 0,
+    "next_cursor": null,
+    "records": [
+      {
+        "decompressed_byte_offset": 2324811,
+        "file": "crash1.kev",
+        "hex16": "1a08000084cd8c7412702e0009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offline_core_frame": {
+          "addr2line": {
+            "file_vma": "0xc11",
+            "function": "main",
+            "output": "main\n././actuator_ctl.c:64\n",
+            "source": "././actuator_ctl.c:64"
+          },
+          "citation_log": "logs/crash_frame.txt",
+          "file_main_vma": 2689,
+          "file_vma": 3089,
+          "gdb_log": "logs/crash1.core.gdb.txt",
+          "load_base": 252294975488,
+          "load_base_hex": "0x3abdf3d000",
+          "main_offset": 400,
+          "rax": 0,
+          "runtime_main": 252294978177,
+          "runtime_pc": 252294978577,
+          "runtime_pc_hex": "0x3abdf3dc11",
+          "signal": 11,
+          "source": "actuator_ctl.c:64",
+          "tools": {
+            "addr2line": "x86_64-pc-nto-qnx8.0.0-addr2line-2.43.0",
+            "gdb": "x86_64-nto-qnx8.0.0-gdb",
+            "nm": "nm"
+          },
+          "verified": true
+        },
+        "record_sha256": "c909551c16c623a9bdc5dbbbf79a5d061a176fed26afb7317cd01a936052249d",
+        "run": "crash1",
+        "traceprinter_lines": [
+          "t:0x9a748ccd84 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043346 signo:9"
+        ]
+      }
+    ],
+    "total": 1
+  },
+  "patch": {
+    "dry_run_verified": true,
+    "patch": "patches/safe_stop.patch",
+    "patched_sha256": "f4326f78402ffa046307160d4fcf247552e106bed51b7a66164c12d054b598cd",
+    "sandbox": "work/repair",
+    "schema": "qnx-witness-patch-v1",
+    "source": "29ecffa7f77e:actuator_ctl.c",
+    "source_unmodified": true,
+    "verdict": "PASS"
+  },
+  "probe": {
+    "identity": "QNX 8.0.0\nMCP_PROBE_OK",
+    "pdebug": {
+      "host": "127.0.0.1",
+      "port": 48031,
+      "ready": true
+    },
+    "qconn_bytes": 5279,
+    "qconn_process_lines": 2,
+    "qconn_transcript": "logs/qconn_mcp_probe.txt",
+    "secpol_query": {
+      "disabled_for_disposable_guest": true,
+      "mode": "no",
+      "secure_attach_requires": {
+        "PROCMGR_AID_XPROCESS_DEBUG": {
+          "header": "sys/procmgr.h:172,269",
+          "value": 64
+        },
+        "PROCMGR_AID_XPROCESS_MEM_READ": {
+          "header": "sys/procmgr.h:173,270",
+          "value": 65
+        }
+      }
+    },
+    "verdict": "PASS"
+  },
+  "rebuild": {
+    "compiler": "qcc -Vgcc_ntox86_64",
+    "flags": "-Wall -Wextra -Werror",
+    "output": "actuator_ctl_patched",
+    "remote": "/data/var/tmp/actuator_ctl",
+    "schema": "qnx-witness-rebuild-v1",
+    "scp_upload_verified_by_download": true,
+    "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+    "source": "actuator_ctl.c",
+    "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+    "verdict": "PASS"
+  },
+  "resources": {
+    "resources": [
+      {
+        "mimeType": "application/json",
+        "name": "Current experiment plan",
+        "uri": "witness://experiments/current"
+      },
+      {
+        "mimeType": "application/json",
+        "name": "Evidence bundle index",
+        "uri": "witness://evidence/index"
+      }
+    ]
+  },
+  "runs": {
+    "crash1": {
+      "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+      "boundary": {
+        "call_evidence": "call@0x517d068bb2 -> ret@0x517d068bb7: call   0x517d068940 <MsgReceive@plt>",
+        "call_site": 349989931954,
+        "elapsed_ms": 1714,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 349989931959,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 139,
+        "expected_errno": 3,
+        "extra": "Memory fault",
+        "seq": 8001
+      },
+      "control": {
+        "client": "actuator_ctl",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 7001,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": {
+        "bytes": 1658880,
+        "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+        "local": "crash1.core.gz",
+        "remote": "/data/var/dumper/actuator_ctl.core",
+        "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+      },
+      "crash_frame": {
+        "addr2line": {
+          "file_vma": "0xc11",
+          "function": "main",
+          "output": "main\n././actuator_ctl.c:64\n",
+          "source": "././actuator_ctl.c:64"
+        },
+        "citation_log": "logs/crash_frame.txt",
+        "file_main_vma": 2689,
+        "file_vma": 3089,
+        "gdb_log": "logs/crash1.core.gdb.txt",
+        "load_base": 252294975488,
+        "load_base_hex": "0x3abdf3d000",
+        "main_offset": 400,
+        "rax": 0,
+        "runtime_main": 252294978177,
+        "runtime_pc": 252294978577,
+        "runtime_pc_hex": "0x3abdf3dc11",
+        "signal": 11,
+        "source": "actuator_ctl.c:64",
+        "tools": {
+          "addr2line": "x86_64-pc-nto-qnx8.0.0-addr2line-2.43.0",
+          "gdb": "x86_64-nto-qnx8.0.0-gdb",
+          "nm": "nm"
+        },
+        "verified": true
+      },
+      "reply_entry": null,
+      "run": "crash1",
+      "server_pid": 3043346,
+      "verdict": "FAIL",
+      "witness": {
+        "capture_file": "crash1.kev.gz",
+        "control_dropped": 0,
+        "file": "crash1.kev",
+        "hex16": "1a08000084cd8c7412702e0009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2324811,
+        "record_sha256": "c909551c16c623a9bdc5dbbbf79a5d061a176fed26afb7317cd01a936052249d",
+        "records": 189575,
+        "run": "crash1",
+        "scoid": null,
+        "server_pid": 3043346,
+        "sha256": "38125f92423c67f1146ed376cc687970e47d5a1cb4be5a2888020b8c0ad1e9e3",
+        "size": 3036059,
+        "traceprinter_lines": [
+          "t:0x9a748ccd84 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043346 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "rawrecv1": {
+      "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
+      "boundary": {
+        "call_evidence": "call@0x36ab5dabb2 -> ret@0x36ab5dabb7: call   0x36ab5da940 <MsgReceive@plt>",
+        "call_site": 234803276722,
+        "elapsed_ms": 1647,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 234803276727,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2001
+      },
+      "control": {
+        "client": "watchdog_probe",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 1001,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "rawrecv1",
+      "server_pid": 778260,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "rawrecv1.kev.gz",
+        "control_dropped": 0,
+        "file": "rawrecv1.kev",
+        "hex16": "1a0800009c877e9314e00b0009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2276591,
+        "record_sha256": "e794f52005cf2a58addb57439135b5c5e82ed9dde40b87460aec5f1957c8d1a0",
+        "records": 174874,
+        "run": "rawrecv1",
+        "scoid": null,
+        "server_pid": 778260,
+        "sha256": "0a971b133950969856509b47cc4139e41d1f45339edd35662060d1c3a87208ff",
+        "size": 2800847,
+        "traceprinter_lines": [
+          "t:0x25937e879c CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:778260 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "rawrecv2": {
+      "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
+      "boundary": {
+        "call_evidence": "call@0x20debeebb2 -> ret@0x20debeebb7: call   0x20debee940 <MsgReceive@plt>",
+        "call_site": 141176007602,
+        "elapsed_ms": 1578,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 141176007607,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2002
+      },
+      "control": {
+        "client": "watchdog_probe",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 1002,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "rawrecv2",
+      "server_pid": 995346,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "rawrecv2.kev.gz",
+        "control_dropped": 0,
+        "file": "rawrecv2.kev",
+        "hex16": "1a080000c464a85112300f0009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2301919,
+        "record_sha256": "ffb0991e93337e2dbd204c0c17944f59ea7f8c9e8549cb80f6c2b4472a084b1a",
+        "records": 175868,
+        "run": "rawrecv2",
+        "scoid": null,
+        "server_pid": 995346,
+        "sha256": "83bc29eae9d75c448c882fa2bd0c137aec001d392f1794f9f8897c93857252a2",
+        "size": 2816751,
+        "traceprinter_lines": [
+          "t:0x2e51a864c4 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:995346 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "rawrecv3": {
+      "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
+      "boundary": {
+        "call_evidence": "call@0x58316d8bb2 -> ret@0x58316d8bb7: call   0x58316d8940 <MsgReceive@plt>",
+        "call_site": 378786384818,
+        "elapsed_ms": 1600,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 378786384823,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2003
+      },
+      "control": {
+        "client": "watchdog_probe",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 1003,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "rawrecv3",
+      "server_pid": 1212434,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "rawrecv3.kev.gz",
+        "control_dropped": 0,
+        "file": "rawrecv3.kev",
+        "hex16": "1a08000083016a081280120009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2305183,
+        "record_sha256": "5231d4a2e1c88820e74594fe2d2c112eb14b1a0b0501b5661a448a342c79319e",
+        "records": 176058,
+        "run": "rawrecv3",
+        "scoid": null,
+        "server_pid": 1212434,
+        "sha256": "25cf556f9e21e7d6bb37d2df906fc7c90fe1745ab49f160708818ef19cd3eb14",
+        "size": 2819791,
+        "traceprinter_lines": [
+          "t:0x37086a0183 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1212434 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "rawrecv4": {
+      "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
+      "boundary": {
+        "call_evidence": "call@0x54c2d3ebb2 -> ret@0x54c2d3ebb7: call   0x54c2d3e940 <MsgReceive@plt>",
+        "call_site": 364045921202,
+        "elapsed_ms": 1427,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 364045921207,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2004
+      },
+      "control": {
+        "client": "watchdog_probe",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 1004,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "rawrecv4",
+      "server_pid": 1429522,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "rawrecv4.kev.gz",
+        "control_dropped": 0,
+        "file": "rawrecv4.kev",
+        "hex16": "1a08000028404e9512d0150009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2268031,
+        "record_sha256": "4e6a7b9c078ebb3154599c943b8f0a7cc7c6e95dad063ddb66bd8b6653b6b6b7",
+        "records": 173813,
+        "run": "rawrecv4",
+        "scoid": null,
+        "server_pid": 1429522,
+        "sha256": "767204a5931add3d1cb320b198c50a144a5855774ed110610889a1e1b9c8a579",
+        "size": 2783871,
+        "traceprinter_lines": [
+          "t:0x3f954e4028 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1429522 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "rawrecv5": {
+      "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
+      "boundary": {
+        "call_evidence": "call@0x45dfc29bb2 -> ret@0x45dfc29bb7: call   0x45dfc29940 <MsgReceive@plt>",
+        "call_site": 300106816434,
+        "elapsed_ms": 1614,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 300106816439,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": null,
+        "seq": 2005
+      },
+      "control": {
+        "client": "watchdog_probe",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 1005,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "rawrecv5",
+      "server_pid": 1646610,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "rawrecv5.kev.gz",
+        "control_dropped": 0,
+        "file": "rawrecv5.kev",
+        "hex16": "1a080000812f14071220190009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2309151,
+        "record_sha256": "ed1bd6fc33b8041f693a96f503925f426622aa28f68b3e370e3f8358cff9670c",
+        "records": 176650,
+        "run": "rawrecv5",
+        "scoid": null,
+        "server_pid": 1646610,
+        "sha256": "64bf8b6ad736c631b7421caf152a7f586d200cc8c2596f6517738cd58c58f5e4",
+        "size": 2829263,
+        "traceprinter_lines": [
+          "t:0x4807142f81 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1646610 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "resmgr1": {
+      "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
+      "boundary": {
+        "call_evidence": "call@0x2e7febb84e -> ret@0x2e7febb853: call   0x2e7fe9bc50 <MsgReceive@plt>",
+        "call_site": 199714650190,
+        "elapsed_ms": 5145,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 1,
+        "rcvid": 4612530447652487169,
+        "rcvid_hex": "0x4003000100000001",
+        "ret_pc": 199714650195,
+        "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 1
+      },
+      "control": {
+        "client": "vault_client",
+        "exit": 0,
+        "rcvid": 4612248972675776513,
+        "read_ok": true
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "resmgr1",
+      "server_pid": 2125844,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "resmgr1.kev.gz",
+        "control_dropped": 0,
+        "file": "resmgr1.kev",
+        "hex16": "1a0800005894f7381470200009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2210989,
+        "record_sha256": "5f0eb1a85747e6076e75f780f81d915eda6ce6c399cb4d5b9d5580411d3a3fdf",
+        "records": 171355,
+        "run": "resmgr1",
+        "scoid": null,
+        "server_pid": 2125844,
+        "sha256": "0f556a41278a91073ebf5ac3b0a0d634b428e9a09d5e441aab3723ca1ed1c921",
+        "size": 2744541,
+        "traceprinter_lines": [
+          "t:0x6438f79458 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2125844 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "resmgr2": {
+      "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
+      "boundary": {
+        "call_evidence": "call@0x4e5492284e -> ret@0x4e54922853: call   0x4e54902c50 <MsgReceive@plt>",
+        "call_site": 336426313806,
+        "elapsed_ms": 5238,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 1,
+        "rcvid": 4612530447652487169,
+        "rcvid_hex": "0x4003000100000001",
+        "ret_pc": 336426313811,
+        "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 1
+      },
+      "control": {
+        "client": "vault_client",
+        "exit": 0,
+        "rcvid": 4612248972675776513,
+        "read_ok": true
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "resmgr2",
+      "server_pid": 2334740,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "resmgr2.kev.gz",
+        "control_dropped": 0,
+        "file": "resmgr2.kev",
+        "hex16": "1a080000885c292614a0230009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2212013,
+        "record_sha256": "0e68ec95f3c4e93532facb5e27749ace63cae836825d12e48a8924069cfe906b",
+        "records": 171351,
+        "run": "resmgr2",
+        "scoid": null,
+        "server_pid": 2334740,
+        "sha256": "3116f5b337216249f6e68252aaa6374538208e3044d11b25df560e3d977cd1ae",
+        "size": 2744477,
+        "traceprinter_lines": [
+          "t:0x7026295c88 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2334740 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "resmgr3": {
+      "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
+      "boundary": {
+        "call_evidence": "call@0x5b9f4b584e -> ret@0x5b9f4b5853: call   0x5b9f495c50 <MsgReceive@plt>",
+        "call_site": 393514539086,
+        "elapsed_ms": 5510,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 1,
+        "rcvid": 4612530447652487169,
+        "rcvid_hex": "0x4003000100000001",
+        "ret_pc": 393514539091,
+        "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": 3,
+        "exit": 1
+      },
+      "control": {
+        "client": "vault_client",
+        "exit": 0,
+        "rcvid": 4612248972675776513,
+        "read_ok": true
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "resmgr3",
+      "server_pid": 2543636,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "resmgr3.kev.gz",
+        "control_dropped": 0,
+        "file": "resmgr3.kev",
+        "hex16": "1a080000734f208d14d0260009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2256637,
+        "record_sha256": "74e9c4de3610f565fce979f73ca1bc82222852d02e8769850bb2ac36a6f9a043",
+        "records": 174156,
+        "run": "resmgr3",
+        "scoid": null,
+        "server_pid": 2543636,
+        "sha256": "c74b2563bc58d83bb6b4d682141380ee5b79b80e11c02d2f0ff8eaef3335fbb5",
+        "size": 2789357,
+        "traceprinter_lines": [
+          "t:0x7c8d204f73 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2543636 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "resmgr_stall1": {
+      "approval_spec_hash": "d59e29acb3ddd94ca18e3736dad5481766517874a9965f865d093b7b1acac5ff",
+      "boundary": {
+        "call_evidence": "call@0x33c488c84e -> ret@0x33c488c853: call   0x33c486cc50 <MsgReceive@plt>",
+        "call_site": 222340630606,
+        "elapsed_ms": 5624,
+        "ev": "boundary",
+        "occurrence": 2,
+        "pulses_skipped": 1,
+        "rcvid": 4612811922629197825,
+        "rcvid_hex": "0x4004000100000001",
+        "ret_pc": 222340630611,
+        "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "errno": null,
+        "exit": 0,
+        "line": "READ_OK path=/dev/vault_demo bytes=11",
+        "read_ok": true,
+        "wrapper_wait_exit": 0
+      },
+      "control": {
+        "client": "vault_client",
+        "exit": 0,
+        "rcvid": 4612248972675776513,
+        "read_ok": true
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": {
+        "ev": "reply_entry",
+        "function": "MsgReplyv",
+        "pc": 222340675744,
+        "rcvid": 4612811922629197825,
+        "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      "run": "resmgr_stall1",
+      "server_pid": 2756628,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "resmgr_stall1.kev.gz",
+        "control_dropped": 0,
+        "file": "resmgr_stall1.kev",
+        "hex16": "071c0000d14301cc0100010014102a00",
+        "label": "COMM:SND_PULSE_UN",
+        "od_match": true,
+        "offset": 2605065,
+        "record_sha256": "dcc67f2351cb69d40df27beed484ab07de42e84a721995969cb2cf1e45309c81",
+        "records": 297042,
+        "run": "resmgr_stall1",
+        "scoid": 65537,
+        "server_pid": 2756628,
+        "sha256": "a6ea767c90fcab670d42e9445e05136749076215c88ee45c5064fb8786a4f93a",
+        "size": 4755545,
+        "traceprinter_lines": [
+          "t:0x8bcc0143d1 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010001 pid:2756628"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "safe1": {
+      "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
+      "boundary": {
+        "call_evidence": "call@0x36af9f8bb2 -> ret@0x36af9f8bb7: call   0x36af9f8940 <MsgReceive@plt>",
+        "call_site": 234874702770,
+        "elapsed_ms": 1418,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 234874702775,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": {
+        "budget_seconds": 15.0,
+        "bundle_manifest_sha256": "2695662f8fcb460a841abf1b8bbbfa27137d09dabdb6d473fd57aa37177365bc",
+        "dropped_events": 0,
+        "end_to_end_seconds": 9.002138362,
+        "experiment_start_utc": "2026-12-10T15:47:38.919090+00:00",
+        "experiment_to_trace_pull_ms": 6676,
+        "schema": "qnx-witness-timing-v1",
+        "timed_card_retained_as": "witness_card.timed.png",
+        "verify_render_hash_ms": 2326.138362
+      },
+      "client_verdict": {
+        "errno": 3,
+        "exit": 0,
+        "expected_errno": 3,
+        "extra": "ACTUATOR_SAFE",
+        "seq": 8001
+      },
+      "control": {
+        "client": "actuator_ctl",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 7001,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": null,
+      "run": "safe1",
+      "server_pid": 3481618,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "safe1.kev.gz",
+        "control_dropped": 0,
+        "file": "safe1.kev",
+        "hex16": "1a0800003d717c8d1220350009000000",
+        "label": "KER_CALL:SIGNAL_KILL",
+        "od_match": true,
+        "offset": 2282697,
+        "record_sha256": "f270c7ddf783a40b3cd2fe8b9dddcf5bbc46168b210d7520d8c22d2f86649998",
+        "records": 175438,
+        "run": "safe1",
+        "scoid": null,
+        "server_pid": 3481618,
+        "sha256": "8640e8ff85eea6969297b55431d6b5e87a4441685c35ae4b59557642e87e015f",
+        "size": 2809865,
+        "traceprinter_lines": [
+          "t:0xa78d7c713d CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3481618 signo:9"
+        ],
+        "traceprinter_match": true
+      }
+    },
+    "stall1": {
+      "approval_spec_hash": "e43e96d5e0b3aaa8e84cf5294237d5c515780a0bdb3f4449c2cbc45034667278",
+      "boundary": {
+        "call_evidence": "call@0x414d0dfbb2 -> ret@0x414d0dfbb7: call   0x414d0df940 <MsgReceive@plt>",
+        "call_site": 280465636274,
+        "elapsed_ms": 1573,
+        "ev": "boundary",
+        "occurrence": 1,
+        "pulses_skipped": 5,
+        "rcvid": 4611967497699065859,
+        "rcvid_hex": "0x4001000100000003",
+        "ret_pc": 280465636279,
+        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+      },
+      "bundle_timing": null,
+      "client_verdict": {
+        "client1": "CLIENT_OK",
+        "client1_line": "CLIENT_OK status=0x5a55 torque=42.0 seq=2006",
+        "client2_status_source": "subshell exit file",
+        "errno": 260,
+        "exits": [
+          0,
+          1
+        ],
+        "expected_errno": 260,
+        "seq": 2006,
+        "seq2": 2007,
+        "wrapper_wait_exits": [
+          0,
+          null
+        ]
+      },
+      "control": {
+        "client": "watchdog_probe",
+        "exit": 0,
+        "rcvid": 4611686022722355201,
+        "seq": 1006,
+        "status": "0x5a55",
+        "torque": 42.0
+      },
+      "core": null,
+      "crash_frame": null,
+      "reply_entry": {
+        "ev": "reply_entry",
+        "function": "MsgReply",
+        "pc": 396760246336,
+        "rcvid": 4611967497699065859,
+        "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
+      },
+      "run": "stall1",
+      "server_pid": 1863698,
+      "verdict": "PASS",
+      "witness": {
+        "capture_file": "stall1.kev.gz",
+        "control_dropped": 0,
+        "file": "stall1.kev",
+        "hex16": "071c000015feb5120300010012701c00",
+        "label": "COMM:SND_PULSE_UN",
+        "od_match": true,
+        "offset": 2616107,
+        "record_sha256": "a561fec31c3cec1924bf5ae552f1ec35c8f6b472899342fa77ed18a696e6d232",
+        "records": 295180,
+        "run": "stall1",
+        "scoid": 65539,
+        "server_pid": 1863698,
+        "sha256": "49c0be9cf3b9b4af95f866f023e4dcb6efa13193a0538dc1c4fcd9442c575b3b",
+        "size": 4725739,
+        "traceprinter_lines": [
+          "t:0x5412b5fe15 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010003 pid:1863698"
+        ],
+        "traceprinter_match": true
+      }
+    }
+  },
+  "schema": "qnx-witness-mcp-client-v1",
+  "sensor_structural": {
+    "capability_gate": {
+      "fail_closed": true,
+      "grants": {
+        "PROCMGR_AID_XPROCESS_DEBUG": false,
+        "PROCMGR_AID_XPROCESS_MEM_READ": false
+      },
+      "proof": null,
+      "required": {
+        "PROCMGR_AID_XPROCESS_DEBUG": {
+          "header": "sys/procmgr.h:172,269",
+          "value": 64
+        },
+        "PROCMGR_AID_XPROCESS_MEM_READ": {
+          "header": "sys/procmgr.h:173,270",
+          "value": 65
+        }
+      }
+    },
+    "mode": "STRUCTURAL",
+    "reasons": [
+      "missing verified grant: PROCMGR_AID_XPROCESS_DEBUG=64u",
+      "missing verified grant: PROCMGR_AID_XPROCESS_MEM_READ=65u"
+    ],
+    "receive_sites": [
+      {
+        "function": "MsgReceivev",
+        "line": 37,
+        "path": "sensor_echo.c",
+        "source": "const int rcvid = MsgReceivev(attachment->chid, NULL, 0, &info);"
+      }
+    ],
+    "reply_sites": [
+      {
+        "function": "MsgReplyv",
+        "line": 50,
+        "path": "sensor_echo.c",
+        "source": "if (MsgReplyv(rcvid, EOK, &reply_iov, 1) == -1) {"
+      }
+    ],
+    "runtime_attach_claimed": false,
+    "schema": "qnx-witness-index-v1",
+    "secpol": "secure",
+    "timer_timeout_before_read": [],
+    "workspace": "sensor_echo"
+  },
+  "tools": [
+    "witness_probe",
+    "witness_index",
+    "witness_plan",
+    "witness_run",
+    "witness_observe",
+    "witness_apply_patch",
+    "witness_rebuild_upload",
+    "witness_diff",
+    "witness_export"
+  ],
+  "verdict": "PASS"
+}

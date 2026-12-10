@@ -1,0 +1,149 @@
+# QNX Witness hands-on codelab
+
+This lab builds the workloads, boots a disposable QNX 8.0 guest under TCG, drives the nine MCP tools, repairs the organic defect, and verifies the resulting bundle offline.
+
+## 1. Prerequisites
+
+Provide a licensed QNX SDP 8.0 at `$HOME/qnx800`, or set `QNX_ROOT` to its location. Install the host commands `qemu-system-x86_64`, `ssh`, `scp`, `ssh-keygen`, `make`, `patch`, `od`, and `/usr/bin/rsvg-convert`. Use `/usr/bin/python3` 3.10 or newer. No Python package installation is needed.
+
+Choose a private runtime directory outside the repository:
+
+```bash
+cd /path/to/qnx-witness
+scratch="${XDG_CACHE_HOME:-$HOME/.cache}/qnx-witness-codelab"
+mkdir -p "$scratch/ssh" "$scratch/logs"
+```
+
+Ports 2231, 8031, and 48031 are used for SSH, qconn, and pdebug. Change all three command options if those local ports are occupied.
+
+## 2. Inspect a manifest and index unfamiliar C
+
+The experiment definitions live in `workload.witness.json`; the MCP server does not infer a plan from a binary filename.
+
+```bash
+bin/qnx-witness index --workspace workloads/robot-safe-stop
+bin/qnx-witness index --workspace workloads/vault-resmgr
+bin/qnx-witness index --workspace examples/sensor_echo --secpol=secure
+```
+
+The first two indexes report `SUPPORTED`. The sensor reports `STRUCTURAL`: its `MsgReceivev` and `MsgReplyv` sites are real, but no proof of `PROCMGR_AID_XPROCESS_DEBUG = 64u` or `PROCMGR_AID_XPROCESS_MEM_READ = 65u` was supplied. Confirm that its plan is non-executable:
+
+```bash
+bin/qnx-witness plan \
+  --manifest examples/sensor_echo/workload.witness.json \
+  --run structural1
+```
+
+Look for `"execution_permitted": false` and `"fail_closed": true`. The cited ability definitions are at `sys/procmgr.h:172-173`, with mappings at lines 269-270.
+
+## 3. Build both target architectures
+
+```bash
+scripts/build_targets.sh "$scratch"
+```
+
+The log at `$scratch/logs/build_dualarch.txt` contains both `qcc -Vgcc_ntox86_64` and `qcc -Vgcc_ntoaarch64le`, always with `-std=c11 -Wall -Wextra -Werror`. `planner_srv.c` statically asserts that `sizeof(struct _pulse) == 24` and checks `SCHED_SPORADIC` at runtime. ARM execution is not part of this lab.
+
+Review the organic defect in `actuator_ctl.c`: `cfg` starts as `NULL`; an unreplied `MsgSend` leaves it unchanged, and the ordinary apply path reads `cfg->torque`. Review `patches/safe_stop.patch` separately. There is no prebuilt repaired client.
+
+The resource manager retains its ordinary `dispatch_block` loop. In `vault_client.c`, `TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, ...)` is armed immediately before the `read` boundary.
+
+## 4. Build the disposable guest image
+
+```bash
+ssh-keygen -q -t ed25519 -N '' -f "$scratch/ssh/id_ed25519"
+scripts/build_qemu_image.sh "$scratch" "$scratch/ssh/id_ed25519.pub"
+```
+
+The builder uses `mkqnximage --clean --secpol=no` for this disposable debugging guest. That setting makes the experiment setup visible rather than hiding a policy denial. The private key and images remain in the runtime directory.
+
+## 5. Run the complete live MCP session
+
+```bash
+/usr/bin/python3 scripts/run_live_e2e.py \
+  --scratch "$scratch" \
+  --ssh-port 2231 --qconn-port 8031 --pdebug-port 48031
+```
+
+QEMU runs with single-threaded TCG, `-cpu max`, one vCPU, and 512 MB. The driver launches `qnx-witness-mcp` on stdio and performs these operations:
+
+1. `initialize`, `tools/list`, and resource discovery.
+2. `witness_probe`: SSH identity, native qconn requests, pdebug readiness, and policy mode.
+3. `witness_index` for both workloads and the secure sensor fallback.
+4. `witness_plan` for every experiment, producing canonical spec hashes without executing.
+5. A missing-hash CLI refusal and an invalid-token MCP refusal.
+6. `witness_run` for `rawrecv1` through `rawrecv5`, `stall1`, `resmgr1` through `resmgr3`, and `resmgr_stall1`.
+7. `witness_run` for `crash1`, the stock dumper core pull, offline GDB, and versioned `addr2line` citation.
+8. `witness_observe`, approved `witness_apply_patch`, and approved `witness_rebuild_upload`.
+9. `witness_run` for `safe1`, followed by `witness_diff` and `witness_export`.
+
+The session transcript is `artifacts/live-e2e/logs/mcp_session.jsonl`. Token fields contain `[redacted]`; the receipt stored in the bundle contains no token or token digest.
+
+## 6. Inspect the debugger and kernel evidence
+
+For a raw server, GDB captures the in-flight caller return address from `*(uint64_t *)$rsp`, verifies a call ending at that address, and uses the captured return site for each receive. The receive returns naturally. Pulses return `rcvid=0` and are skipped; message occurrences use positive 64-bit receive IDs.
+
+For a kill, the console issues `slay -9 <server-pid>` and GDB detaches immediately. `KER_CALL:SIGNAL_KILL/26` must contain the selected server PID and signal 9.
+
+For a stall, `MsgReply` and `MsgReplyv` are resolved through `gdb.objfiles()` in the attached `libc.so.6`. Both breakpoints carry `(long long)$rdi == captured_rcvid`. The resource-manager stall must reach `MsgReplyv` from `dispatch_block_chid + 147`, and its `COMM:SND_PULSE_UN/7` record must target `vault_service`.
+
+Inspect the records:
+
+```bash
+bin/qnx-witness observe --run-dir artifacts/live-e2e --run crash1 --limit 1
+bin/qnx-witness observe --run-dir artifacts/live-e2e --limit 5
+```
+
+Each record includes the decompressed `.kev` byte offset, exact 16-byte hexadecimal value, record SHA-256, non-empty `traceprinter` line, and independent `od` match. Every capture has zero `_TRACE_CONTROL_DROPPED` events.
+
+## 7. Verify the repair and core citation
+
+`crash1` is an application **FAIL**: `ESRCH=3`, SIGSEGV, and exit 139. The core frame preserves runtime PC, `$rax`, `$_siginfo`, PIE load base, true file VMA, and source line. File VMA is computed as:
+
+```text
+runtime_main = runtime_pc - main_symbol_offset
+load_base = runtime_main - file_main_vma
+crash_file_vma = runtime_pc - load_base
+```
+
+`safe1` is an application **PASS** only after the reviewed patch, fresh `qcc` compilation, SCP upload, downloaded-file SHA-256 match, and the observed `ACTUATOR_SAFE torque=0.0` marker with exit 0. Both runs share one canonical spec hash.
+
+```bash
+bin/qnx-witness diff --run-dir artifacts/live-e2e
+```
+
+## 8. Inspect the timed card and packets
+
+`demo_timing.json` measures experiment start through the fault, fast trace stop/SCP pull, byte verification, first Witness Card SVG/PNG, and timed-file hashing. The measured value must be greater than zero and less than 15.0 seconds. `witness_card.timed.png` retains that first render. The final `witness_card.png` displays the measured value afterward; it does not retroactively change the timed pass.
+
+The SVG has separate control/fault lanes, distinct receive IDs, both populated stall panels, the complete crash PC/file-VMA/source citation, and the exact capture filename and byte offset. The PNG renderer is run twice and compared byte-for-byte.
+
+`witness.pcapng` contains one SHB 1.0, one IDB with `LINKTYPE_USER0=147` and snaplen 16, and one 16-byte EPB per verified witness. To use the Lua dissector, install `tools/wireshark/qnx_witness.lua` in your personal Wireshark plugins directory and open the PCAPNG. It registers `wtap.USER0` (`45`) and decodes fields little-endian with `subtree:add_le(...)`.
+
+Wireshark® is a registered trademark of the Wireshark Foundation. QNX Witness is an independent project and is not affiliated with or endorsed by the Wireshark Foundation.
+
+## 9. Verify and replay offline
+
+Shut down the live guest before this step; neither command uses it.
+
+```bash
+bin/qnx-witness verify artifacts/live-e2e
+bin/qnx-witness replay artifacts/live-e2e
+(cd artifacts/live-e2e && sha256sum -c SHA256SUMS)
+/usr/bin/python3 -m unittest discover -s tests -v
+scripts/preflight_check.py
+```
+
+Verification checks the complete manifest, raw compressed captures, offsets and record hashes, PCAPNG byte equality, application outcomes, core frame, timing, and PNG identity. Replay reevaluates each deterministic oracle without generating a replacement verdict.
+
+All results are scoped to this QNX 8.0 x86_64 QEMU TCG configuration, consistent with QNX §4.6(i). No cross-operating-system comparison or benchmark is made.
+
+## 10. Clean up
+
+The E2E server terminates only its own QEMU process. After confirming that it has exited, remove the private runtime directory:
+
+```bash
+rm -rf -- "$scratch"
+```
+
+The repository's `.gitignore` excludes runtime images, private keys, builds, raw approvals, sockets, PID files, and Python cache files.

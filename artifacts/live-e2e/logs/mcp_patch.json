@@ -1,0 +1,10 @@
+{
+  "dry_run_verified": true,
+  "patch": "patches/safe_stop.patch",
+  "patched_sha256": "f4326f78402ffa046307160d4fcf247552e106bed51b7a66164c12d054b598cd",
+  "sandbox": "work/repair",
+  "schema": "qnx-witness-patch-v1",
+  "source": "29ecffa7f77e:actuator_ctl.c",
+  "source_unmodified": true,
+  "verdict": "PASS"
+}

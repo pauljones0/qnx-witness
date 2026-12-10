@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx-witness"
+version = "1.0.0"
+description = "Human-approved QNX IPC fault experiments with kernel-verified replay"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Paul Jones"}]
+dependencies = []
+
+[project.scripts]
+qnx-witness = "qnx_witness.cli:main"
+qnx-witness-mcp = "qnx_witness.mcp_server:main"
+
+[tool.setuptools]
+packages = ["qnx_witness"]

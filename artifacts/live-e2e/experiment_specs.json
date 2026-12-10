@@ -1,0 +1,184 @@
+{
+  "crash1": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "actuator-safe-state",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54"
+  },
+  "rawrecv1": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "ipc-server-loss",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e"
+  },
+  "rawrecv2": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "ipc-server-loss",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e"
+  },
+  "rawrecv3": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "ipc-server-loss",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e"
+  },
+  "rawrecv4": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "ipc-server-loss",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e"
+  },
+  "rawrecv5": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "ipc-server-loss",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e"
+  },
+  "resmgr1": {
+    "spec": {
+      "actor": "vault_service",
+      "boundary": "dispatch_block",
+      "control_messages": 3,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "resource-open-loss",
+      "pulse_count": 0,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/vault-resmgr"
+    },
+    "spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e"
+  },
+  "resmgr2": {
+    "spec": {
+      "actor": "vault_service",
+      "boundary": "dispatch_block",
+      "control_messages": 3,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "resource-open-loss",
+      "pulse_count": 0,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/vault-resmgr"
+    },
+    "spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e"
+  },
+  "resmgr3": {
+    "spec": {
+      "actor": "vault_service",
+      "boundary": "dispatch_block",
+      "control_messages": 3,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "resource-open-loss",
+      "pulse_count": 0,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/vault-resmgr"
+    },
+    "spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e"
+  },
+  "resmgr_stall1": {
+    "spec": {
+      "actor": "vault_service",
+      "boundary": "dispatch_block",
+      "control_messages": 3,
+      "occurrence": 2,
+      "operation": "stall_before_reply",
+      "oracle_id": "resource-read-after-stall",
+      "pulse_count": 0,
+      "stall_ms": 5000,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/vault-resmgr"
+    },
+    "spec_hash": "d59e29acb3ddd94ca18e3736dad5481766517874a9965f865d093b7b1acac5ff"
+  },
+  "safe1": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "kill_after_receive",
+      "oracle_id": "actuator-safe-state",
+      "pulse_count": 3,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54"
+  },
+  "stall1": {
+    "spec": {
+      "actor": "planner_srv",
+      "boundary": "MsgReceive",
+      "control_messages": 1,
+      "occurrence": 1,
+      "operation": "stall_before_reply",
+      "oracle_id": "send-timeout",
+      "pulse_count": 3,
+      "stall_ms": 5000,
+      "version": 1,
+      "watchdog_reply_ms": 3000,
+      "workload": "workloads/robot-safe-stop"
+    },
+    "spec_hash": "e43e96d5e0b3aaa8e84cf5294237d5c515780a0bdb3f4449c2cbc45034667278"
+  }
+}

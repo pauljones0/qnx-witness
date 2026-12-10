@@ -1,0 +1,35 @@
+WORKLOAD workloads/robot-safe-stop
+make: Entering directory '<repository>/workloads/robot-safe-stop'
+mkdir -p "<scratch>/build"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -o "<scratch>/build/planner_srv" "planner_srv.c"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -o "<scratch>/build/watchdog_probe" "watchdog_probe.c"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -o "<scratch>/build/actuator_ctl" "actuator_ctl.c"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -o "<scratch>/build/pulse_gen" "pulse_gen.c"
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -c -o /dev/null planner_srv.c
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -c -o /dev/null watchdog_probe.c
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -c -o /dev/null actuator_ctl.c
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/workloads/robot-safe-stop=. -c -o /dev/null pulse_gen.c
+ARM_COMPILE_CHECK_OK
+make: Leaving directory '<repository>/workloads/robot-safe-stop'
+DUAL_ARCH_OK workloads/robot-safe-stop x86_64 aarch64le
+WORKLOAD workloads/vault-resmgr
+make: Entering directory '<repository>/workloads/vault-resmgr'
+mkdir -p "<scratch>/build"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/workloads/vault-resmgr=. -o "<scratch>/build/vault_service" "vault_service.c" -lsecpol
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/workloads/vault-resmgr=. -o "<scratch>/build/vault_client" "vault_client.c"
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/workloads/vault-resmgr=. -c -o /dev/null vault_service.c
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/workloads/vault-resmgr=. -c -o /dev/null vault_client.c
+ARM_COMPILE_CHECK_OK
+make: Leaving directory '<repository>/workloads/vault-resmgr'
+DUAL_ARCH_OK workloads/vault-resmgr x86_64 aarch64le
+WORKLOAD examples/sensor_echo
+make: Entering directory '<repository>/examples/sensor_echo'
+mkdir -p "<scratch>/build"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/examples/sensor_echo=. -o "<scratch>/build/sensor_echo" "sensor_echo.c"
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -g -O0 -fdebug-prefix-map=<repository>/examples/sensor_echo=. -o "<scratch>/build/sensor_client" "sensor_client.c"
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/examples/sensor_echo=. -c -o /dev/null sensor_echo.c
+qcc -Vgcc_ntoaarch64le -std=c11 -D_QNX_SOURCE -Wall -Wextra -Werror -fdebug-prefix-map=<repository>/examples/sensor_echo=. -c -o /dev/null sensor_client.c
+ARM_COMPILE_CHECK_OK
+make: Leaving directory '<repository>/examples/sensor_echo'
+DUAL_ARCH_OK examples/sensor_echo x86_64 aarch64le
+DUAL_ARCH_BUILD_OK flags=-Wall,-Wextra,-Werror pulse_size=24

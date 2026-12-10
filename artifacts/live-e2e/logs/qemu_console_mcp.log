@@ -1,0 +1,807 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX qnx-witness 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+slay -9 pdebug 2>/dev/null; echo WITM1=$?
+
+WITM1=0
+# pdebug 48031 &
+
+[1] 679938
+# pidin -p pdebug 2>&1 | head -3; echo WITM2=$?
+
+     pid tid name                         prio STATE          Blocked                     
+  684050   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM2=0
+[1] + Done                 pdebug 48031 
+# slay -9 planner_srv 2>/dev/null; echo WITM3=$?
+
+WITM3=0
+# rm -f /dev/shmem/rawrecv1.kev; echo WITM4=$?
+
+WITM4=0
+# tracelogger -s 60 -f /dev/shmem/rawrecv1.kev &
+
+[1] 757762
+# pidin -p tracelogger | head -1; echo WITM5=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM5=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 778260
+WS_BG=778260
+# WREADY name=witness/robot_safe_stop pid=778260 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM6=$?
+
+WITM6=1
+# pdebug 48031 &
+
+[3] 794642
+# pidin -p pdebug 2>&1 | head -3; echo WITM7=$?
+
+     pid tid name                         prio STATE          Blocked                     
+  798741   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM7=0
+[3] + Done                 pdebug 48031 
+# /proc/boot/watchdog_probe 1001; echo WITM8=$?
+
+WMSG magic=0x5a55 seq=1001 rcvid=4611686022722355201
+WREPLY seq=1001 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=1001
+WITM8=0
+# WPULSE code=-33 value=0 scoid=65537
+/proc/boot/pulse_gen 3; echo WITM9=$?
+
+WPULSE_SENT count=3
+WITM9=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+/proc/boot/watchdoWPULSE code=-33 value=0 scoid=65538
+g_probe 2001 & echo TGT_BG=$!
+
+[3] 835602
+TGT_BG=835602
+# slay -9 778260; echo WITM10=$?
+
+WITM10=1
+# CLIENT_UNBLOCKED errno=3 seq=2001
+wait 835602; echo WITM11=$?
+
+WITM11=0
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM12=$?
+
+0
+WITM12=1
+# slay -s INT tracelogger; echo WITM13=$?
+
+WITM13=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/rawrecv1.kev 
+# slay -9 planner_srv 2>/dev/null; echo WITM14=$?
+
+WITM14=0
+# rm -f /dev/shmem/rawrecv2.kev; echo WITM15=$?
+
+WITM15=0
+# tracelogger -s 60 -f /dev/shmem/rawrecv2.kev &
+
+[1] 974850
+# pidin -p tracelogger | head -1; echo WITM16=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM16=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 995346
+WS_BG=995346
+# WREADY name=witness/robot_safe_stop pid=995346 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM17=$?
+
+WITM17=1
+# pdebug 48031 &
+
+[3] 1011732
+# pidin -p pdebug 2>&1 | head -3; echo WITM18=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 1015829   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM18=0
+[3] + Done                 pdebug 48031 
+# /proc/boot/watchdog_probe 1002; echo WITM19=$?
+
+WMSG magic=0x5a55 seq=1002 rcvid=4611686022722355201
+WREPLY seq=1002 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=1002
+WITM19=0
+# WPULSE code=-33 value=0 scoid=65537
+/proc/boot/pulse_gen 3; echo WITM20=$?
+
+WPULSE_SENT count=3
+WITM20=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+/proc/boot/watcWPULSE code=-33 value=0 scoid=65538
+hdog_probe 2002 & echo TGT_BG=$!
+
+[3] 1052692
+TGT_BG=1052692
+# slay -9 995346; echo WITM21=$?
+
+WITM21=1
+# CLIENT_UNBLOCKED errno=3 seq=2002
+wait 1052692; echo WITM22=$?
+
+WITM22=0
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM23=$?
+
+0
+WITM23=1
+# slay -s INT tracelogger; echo WITM24=$?
+
+WITM24=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/rawrecv2.kev 
+# slay -9 planner_srv 2>/dev/null; echo WITM25=$?
+
+WITM25=0
+# rm -f /dev/shmem/rawrecv3.kev; echo WITM26=$?
+
+WITM26=0
+# tracelogger -s 60 -f /dev/shmem/rawrecv3.kev &
+
+[1] 1191938
+# pidin -p tracelogger | head -1; echo WITM27=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM27=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 1212434
+WS_BG=1212434
+# WREADY name=witness/robot_safe_stop pid=1212434 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM28=$?
+
+WITM28=1
+# pdebug 48031 &
+
+[3] 1228820
+# pidin -p pdebug 2>&1 | head -3; echo WITM29=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 1232917   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM29=0
+[3] + Done                 pdebug 48031 
+# /proc/boot/watchdog_probe 1003; echo WITM30=$?
+
+WMSG magic=0x5a55 seq=1003 rcvid=4611686022722355201
+WREPLY seq=1003 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=1003
+WITM30=0
+# WPULSE code=-33 value=0 scoid=65537
+/proc/boot/pulse_gen 3; echo WITM31=$?
+
+WPULSE_SENT count=3
+WITM31=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+/proc/boot/watchdog_probe 200WPULSE code=-33 value=0 scoid=65538
+3 & echo TGT_BG=$!
+
+[3] 1269780
+TGT_BG=1269780
+# slay -9 1212434; echo WITM32=$?
+
+WITM32=1
+# CLIENT_UNBLOCKED errno=3 seq=2003
+wait 1269780; echo WITM33=$?
+
+WITM33=0
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM34=$?
+
+0
+WITM34=1
+# slay -s INT tracelogger; echo WITM35=$?
+
+WITM35=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/rawrecv3.kev 
+# slay -9 planner_srv 2>/dev/null; echo WITM36=$?
+
+WITM36=0
+# rm -f /dev/shmem/rawrecv4.kev; echo WITM37=$?
+
+WITM37=0
+# tracelogger -s 60 -f /dev/shmem/rawrecv4.kev &
+
+[1] 1409026
+# pidin -p tracelogger | head -1; echo WITM38=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM38=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 1429522
+WS_BG=1429522
+# WREADY name=witness/robot_safe_stop pid=1429522 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM39=$?
+
+WITM39=1
+# pdebug 48031 &
+
+[3] 1445908
+# pidin -p pdebug 2>&1 | head -3; echo WITM40=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 1450005   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM40=0
+[3] + Done                 pdebug 48031 
+# /proc/boot/watchdog_probe 1004; echo WITM41=$?
+
+WMSG magic=0x5a55 seq=1004 rcvid=4611686022722355201
+WREPLY seq=1004 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=1004
+WITM41=0
+# WPULSE code=-33 value=0 scoid=65537
+/proc/boot/pulse_gen 3; echo WITM42=$?
+
+WPULSE_SENT count=3
+WITM42=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+WPULSE code=-33 value=0 scoid=65538
+/proc/boot/watchdog_probe 2004 & echo TGT_BG=$!
+
+[3] 1486868
+TGT_BG=1486868
+# slay -9 1429522; echo WITM43=$?
+
+WITM43=1
+# CLIENT_UNBLOCKED errno=3 seq=2004
+wait 1486868; echo WITM44=$?
+
+WITM44=0
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM45=$?
+
+0
+WITM45=1
+# slay -s INT tracelogger; echo WITM46=$?
+
+WITM46=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/rawrecv4.kev 
+# slay -9 planner_srv 2>/dev/null; echo WITM47=$?
+
+WITM47=0
+# rm -f /dev/shmem/rawrecv5.kev; echo WITM48=$?
+
+WITM48=0
+# tracelogger -s 60 -f /dev/shmem/rawrecv5.kev &
+
+[1] 1626114
+# pidin -p tracelogger | head -1; echo WITM49=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM49=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 1646610
+WS_BG=1646610
+# WREADY name=witness/robot_safe_stop pid=1646610 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM50=$?
+
+WITM50=1
+# pdebug 48031 &
+
+[3] 1662996
+# pidin -p pdebug 2>&1 | head -3; echo WITM51=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 1667093   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM51=0
+[3] + Done                 pdebug 48031 
+# /proc/boot/watchdog_probe 1005; echo WITM52=$?
+
+WMSG magic=0x5a55 seq=1005 rcvid=4611686022722355201
+WREPLY seq=1005 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=1005
+WITM52=0
+# WPULSE code=-33 value=0 scoid=65537
+/proc/boot/pulse_gen 3; echo WITM53=$?
+
+WPULSE_SENT count=3
+WITM53=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+/proc/boot/watchdog_probe 2005 & ecWPULSE code=-33 value=0 scoid=65538
+ho TGT_BG=$!
+
+[3] 1703956
+TGT_BG=1703956
+# slay -9 1646610; echo WITM54=$?
+
+WITM54=1
+# CLIENT_UNBLOCKED errno=3 seq=2005
+wait 1703956; echo WITM55=$?
+
+WITM55=0
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM56=$?
+
+0
+WITM56=1
+# slay -s INT tracelogger; echo WITM57=$?
+
+WITM57=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/rawrecv5.kev 
+# slay -9 planner_srv 2>/dev/null; echo WITM58=$?
+
+WITM58=0
+# rm -f /dev/shmem/stall1.kev; echo WITM59=$?
+
+WITM59=0
+# tracelogger -s 60 -f /dev/shmem/stall1.kev &
+
+[1] 1843202
+# pidin -p tracelogger | head -1; echo WITM60=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM60=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 1863698
+WS_BG=1863698
+# WREADY name=witness/robot_safe_stop pid=1863698 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM61=$?
+
+WITM61=1
+# pdebug 48031 &
+
+[3] 1880084
+# pidin -p pdebug 2>&1 | head -3; echo WITM62=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 1884181   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM62=0
+[3] + Done                 pdebug 48031 
+# /proc/boot/watchdog_probe 1006; echo WITM63=$?
+
+WMSG magic=0x5a55 seq=1006 rcvid=4611686022722355201
+WREPLY seq=1006 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=1006
+WITM63=0
+# /proc/boot/pulse_genWPULSE code=-33 value=0 scoid=65537
+ 3; echo WITM64=$?
+
+WPULSE_SENT count=3
+WITM64=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+WPULSE code=-33 value=0 scoid=65538
+/proc/boot/watchdog_probe 2006 & echo TGT_BG=$!
+
+[3] 1921044
+TGT_BG=1921044
+# WMSG magic=0x5a55 seq=2006 rcvid=4611967497699065859
+rm -f /dev/shmem/stall1.client2.exit; echo WITM65=$?
+
+WITM65=0
+# ( /proc/boot/watchdog_probe 2007; echo $? > /dev/shmem/stall1.client2.exit ) & echo TGT2_BG=$!
+
+[4] 1933334
+TGT2_BG=1933334
+# CLIENT_UNBLOCKED errno=260 seq=2007
+WREPLY seq=2006 status=0x5a55 torque=42.0
+WPULSE code=-32 value=3 scoid=65539
+CLIENT_OK status=0x5a55 torque=42.0 seq=2006
+WPULSE code=-33 value=0 scoid=65540
+WPULSE code=-33 value=0 scoid=65539
+wait 1921044; echo WITM66=$?
+
+WITM66=0
+[4] + Done                 ( /proc/boot/watchdog_probe 2007 ; echo $? > /d
+# pidin 2>&1 | grep -c planner_srv; echo WITM67=$?
+
+1
+WITM67=0
+# slay -s INT tracelogger; echo WITM68=$?
+
+WITM68=1
+[1] - Done                 tracelogger -s 60 -f /dev/shmem/stall1.kev 
+# slay -9 vault_service 2>/dev/null; echo WITM69=$?
+
+WITM69=0
+# rm -f /dev/shmem/resmgr1.kev; echo WITM70=$?
+
+WITM70=0
+# tracelogger -s 60 -f /dev/shmem/resmgr1.kev &
+
+[1] 2105346
+# pidin -p tracelogger | head -1; echo WITM71=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM71=0
+# /proc/boot/vault_service --plain-attach & echo VS_BG=$!
+
+[3] 2125844
+VS_BG=2125844
+# VAULT_READY path=/dev/vault_demo attach=resmgr_attach
+slay -9 pdebug 2>/dev/null; echo WITM72=$?
+
+WITM72=1
+# pdebug 48031 &
+
+[4] 2142229
+# pidin -p pdebug 2>&1 | head -3; echo WITM73=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 2146326   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM73=0
+[4] + Done                 pdebug 48031 
+# /proc/boot/vault_client; echo WITM74=$?
+
+CLIENT pid=2166805 uid=0 gid=0
+READ_OK path=/dev/vault_demo bytes=11 payload=vault-demo
+WITM74=0
+# /proc/boot/vault_client & echo VT_BG=$!
+
+[4] 2174997
+VT_BG=2174997
+# CLIENT pid=2174997 uid=0 gid=0
+slay -9 2125844; echo WITM75=$?
+
+WITM75=1
+# OPEN_FAILED path=/dev/vault_demo errno=3 message=No such process
+wait 2174997; echo WITM76=$?
+
+WITM76=1
+[3] + Killed               /proc/boot/vault_service --plain-attach 
+# pidin 2>&1 | grep -c vault_service; echo WITM77=$?
+
+0
+WITM77=1
+# slay -s INT tracelogger; echo WITM78=$?
+
+WITM78=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/resmgr1.kev 
+# slay -9 vault_service 2>/dev/null; echo WITM79=$?
+
+WITM79=0
+# rm -f /dev/shmem/resmgr2.kev; echo WITM80=$?
+
+WITM80=0
+# tracelogger -s 60 -f /dev/shmem/resmgr2.kev &
+
+[1] 2314242
+# pidin -p tracelogger | head -1; echo WITM81=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM81=0
+# /proc/boot/vault_service --plain-attach & echo VS_BG=$!
+
+[3] 2334740
+VS_BG=2334740
+# VAULT_READY path=/dev/vault_demo attach=resmgr_attach
+slay -9 pdebug 2>/dev/null; echo WITM82=$?
+
+WITM82=1
+# pdebug 48031 &
+
+[4] 2351125
+# pidin -p pdebug 2>&1 | head -3; echo WITM83=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 2355222   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM83=0
+[4] + Done                 pdebug 48031 
+# /proc/boot/vault_client; echo WITM84=$?
+
+CLIENT pid=2375701 uid=0 gid=0
+READ_OK path=/dev/vault_demo bytes=11 payload=vault-demo
+WITM84=0
+# /proc/boot/vault_client & echo VT_BG=$!
+
+[4] 2383893
+VT_BG=2383893
+# CLIENT pid=2383893 uid=0 gid=0
+slay -9 2334740; echo WITM85=$?
+
+WITM85=1
+# OPEN_FAILED path=/dev/vault_demo errno=3 message=No such process
+wait 2383893; echo WITM86=$?
+
+WITM86=1
+[3] + Killed               /proc/boot/vault_service --plain-attach 
+# pidin 2>&1 | grep -c vault_service; echo WITM87=$?
+
+0
+WITM87=1
+# slay -s INT tracelogger; echo WITM88=$?
+
+WITM88=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/resmgr2.kev 
+# slay -9 vault_service 2>/dev/null; echo WITM89=$?
+
+WITM89=0
+# rm -f /dev/shmem/resmgr3.kev; echo WITM90=$?
+
+WITM90=0
+# tracelogger -s 60 -f /dev/shmem/resmgr3.kev &
+
+[1] 2523138
+# pidin -p tracelogger | head -1; echo WITM91=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM91=0
+# /proc/boot/vault_service --plain-attach & echo VS_BG=$!
+
+[3] 2543636
+VS_BG=2543636
+# VAULT_READY path=/dev/vault_demo attach=resmgr_attach
+slay -9 pdebug 2>/dev/null; echo WITM92=$?
+
+WITM92=1
+# pdebug 48031 &
+
+[4] 2560021
+# pidin -p pdebug 2>&1 | head -3; echo WITM93=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 2564118   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM93=0
+[4] + Done                 pdebug 48031 
+# /proc/boot/vault_client; echo WITM94=$?
+
+CLIENT pid=2584597 uid=0 gid=0
+READ_OK path=/dev/vault_demo bytes=11 payload=vault-demo
+WITM94=0
+# /proc/boot/vault_client & echo VT_BG=$!
+
+[4] 2592789
+VT_BG=2592789
+# CLIENT pid=2592789 uid=0 gid=0
+slay -9 2543636; echo WITM95=$?
+
+WITM95=1
+# OPEN_FAILED path=/dev/vault_demo errno=3 message=No such process
+wait 2592789; echo WITM96=$?
+
+WITM96=1
+[3] + Killed               /proc/boot/vault_service --plain-attach 
+# pidin 2>&1 | grep -c vault_service; echo WITM97=$?
+
+0
+WITM97=1
+# slay -s INT tracelogger; echo WITM98=$?
+
+WITM98=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/resmgr3.kev 
+# slay -9 vault_service 2>/dev/null; echo WITM99=$?
+
+WITM99=0
+# rm -f /dev/shmem/resmgr_stall1.kev; echo WITM100=$?
+
+WITM100=0
+# tracelogger -s 60 -f /dev/shmem/resmgr_stall1.kev &
+
+[1] 2736130
+# pidin -p tracelogger | head -1; echo WITM101=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM101=0
+# /proc/boot/vault_service --plain-attach & echo VS_BG=$!
+
+[3] 2756628
+VS_BG=2756628
+# VAULT_READY path=/dev/vault_demo attach=resmgr_attach
+slay -9 pdebug 2>/dev/null; echo WITM102=$?
+
+WITM102=1
+# pdebug 48031 &
+
+[4] 2773013
+# pidin -p pdebug 2>&1 | head -3; echo WITM103=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 2777110   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM103=0
+[4] + Done                 pdebug 48031 
+# /proc/boot/vault_client; echo WITM104=$?
+
+CLIENT pid=2797589 uid=0 gid=0
+READ_OK path=/dev/vault_demo bytes=11 payload=vault-demo
+WITM104=0
+# rm -f /dev/shmem/resmgr_stall1.client.exit; echo WITM105=$?
+
+WITM105=0
+# ( /proc/boot/vault_client --reply-timeout; echo $? > /dev/shmem/resmgr_stall1.client.exit ) & echo VT_BG=$!
+
+[4] 2813973
+VT_BG=2813973
+# CLIENT pid=2813975 uid=0 gid=0
+VAULT_TIMEOUT_ARMED ms=3000 phase=read
+READ_OK path=/dev/vault_demo bytes=11 payload=vault-demo
+wait 2813973; echo WITM106=$?
+
+WITM106=0
+# pidin 2>&1 | grep -c vault_service; echo WITM107=$?
+
+1
+WITM107=0
+# slay -s INT tracelogger; echo WITM108=$?
+
+WITM108=1
+[1] - Done                 tracelogger -s 60 -f /dev/shmem/resmgr_stall1.k
+# slay -9 planner_srv 2>/dev/null; echo WITM109=$?
+
+WITM109=1
+[2] - Killed               /proc/boot/planner_srv 
+# rm -f /dev/shmem/crash1.kev; echo WITM110=$?
+
+WITM110=0
+# tracelogger -s 60 -f /dev/shmem/crash1.kev &
+
+[1] 3022850
+# pidin -p tracelogger | head -1; echo WITM111=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM111=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 3043346
+WS_BG=3043346
+# WREADY name=witness/robot_safe_stop pid=3043346 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM112=$?
+
+WITM112=1
+# pdebug 48031 &
+
+[4] 3059733
+# pidin -p pdebug 2>&1 | head -3; echo WITM113=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 3063830   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM113=0
+[4] + Done                 pdebug 48031 
+# /proc/boot/actuator_ctl 7001; echo WITM114=$?
+
+WMSG magic=0x5a55 seq=7001 rcvid=4611686022722355201
+WREPLY seq=7001 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=7001
+ACTUATOR_APPLY torque=42.0 source=reply_config seq=7001
+WITM114=0
+# /proc/boWPULSE code=-33 value=0 scoid=65537
+ot/pulse_gen 3; echo WITM115=$?
+
+WPULSE_SENT count=3
+WITM115=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+/proc/boot/actuator_ctl 8001 & echo TGT_BG=$!
+
+[4] 3100693
+TGT_BG=3100693
+# WPULSE code=-33 value=0 scoid=65538
+slay -9 3043346; echo WITM116=$?
+
+WITM116=1
+# CLIENT_UNBLOCKED errno=3 seq=8001
+wait 3100693; echo WITM117=$?
+
+Memory fault (core dumped) 
+WITM117=139
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM118=$?
+
+0
+WITM118=1
+# slay -s INT tracelogger; echo WITM119=$?
+
+WITM119=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/crash1.kev 
+# slay -9 planner_srv 2>/dev/null; echo WITM120=$?
+
+WITM120=0
+# rm -f /dev/shmem/safe1.kev; echo WITM121=$?
+
+WITM121=0
+# tracelogger -s 60 -f /dev/shmem/safe1.kev &
+
+[1] 3461122
+# pidin -p tracelogger | head -1; echo WITM122=$?
+
+     pid tid name                         prio STATE          Blocked                     
+WITM122=0
+# /proc/boot/planner_srv & echo WS_BG=$!
+
+[2] 3481618
+WS_BG=3481618
+# WREADY name=witness/robot_safe_stop pid=3481618 chid=1
+PLANNER_SCHED policy=2 sporadic=0
+slay -9 pdebug 2>/dev/null; echo WITM123=$?
+
+WITM123=1
+# pdebug 48031 &
+
+[4] 3498005
+# pidin -p pdebug 2>&1 | head -3; echo WITM124=$?
+
+     pid tid name                         prio STATE          Blocked                     
+ 3502102   1 system/bin/pdebug             10r SIGWAITINFO                                
+WITM124=0
+[4] + Done                 pdebug 48031 
+# /data/var/tmp/actuator_ctl 7001; echo WITM125=$?
+
+WMSG magic=0x5a55 seq=7001 rcvid=4611686022722355201
+WREPLY seq=7001 status=0x5a55 torque=42.0
+CLIENT_OK status=0x5a55 torque=42.0 seq=7001
+WITM125=0
+# WPULSE code=-33 value=0 scoid=65537
+/proc/boot/pulse_gen 3; echo WITM126=$?
+
+WPULSE_SENT count=3
+WITM126=0
+# WPULSE code=65 value=4096 scoid=65538
+WPULSE code=66 value=4097 scoid=65538
+WPULSE code=67 value=4098 scoid=65538
+/data/var/tmp/actuator_ctl 8001 & echo TGT_BG=$!
+
+WPULSE code=-33 value=0 scoid=65538
+[4] 3538965
+TGT_BG=3538965
+# slay -9 3481618; echo WITM127=$?
+
+WITM127=1
+# CLIENT_UNBLOCKED errno=3 seq=8001
+ACTUATOR_SAFE torque=0.0 source=safe_state seq=8001
+wait 3538965; echo WITM128=$?
+
+WITM128=0
+[2] + Killed               /proc/boot/planner_srv 
+# pidin 2>&1 | grep -c planner_srv; echo WITM129=$?
+
+0
+WITM129=1
+# slay -s INT tracelogger; echo WITM130=$?
+
+WITM130=1
+[1] + Done                 tracelogger -s 60 -f /dev/shmem/safe1.kev 
+# slay -9 planner_srv 2>/dev/null; slay -9 vault_service 2>/dev/null; echo WITM131=$?
+
+WITM131=1
+[3] + Killed               /proc/boot/vault_service --plain-attach 
+# qemu-system-x86_64: terminating on signal 15 from pid 1232628 (/usr/bin/python3)
