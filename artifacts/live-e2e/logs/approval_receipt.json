@@ -1,7 +1,7 @@
 {
-  "expires_unix": 1796919444,
-  "issued_unix": 1796917644,
-  "receipt_id": "fbc291bbb52be24fc6c59a2b24b31d64",
+  "expires_unix": 1796928629,
+  "issued_unix": 1796926829,
+  "receipt_id": "dc498a3abe774b494fff8a27782db6e3",
   "scopes": [
     "apply_patch",
     "rebuild_upload",

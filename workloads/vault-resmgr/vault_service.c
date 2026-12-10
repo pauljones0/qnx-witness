@@ -4,7 +4,11 @@
 #include <string.h>
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
+#include <sys/neutrino.h>
 #include <secpol/secpol.h>
+
+_Static_assert(sizeof(struct _pulse) == 24,
+               "QNX 8.0 struct _pulse must be 24 bytes");
 
 static const char vault_path[] = "/dev/vault_demo";
 static const char vault_payload[] = "vault-demo\n";

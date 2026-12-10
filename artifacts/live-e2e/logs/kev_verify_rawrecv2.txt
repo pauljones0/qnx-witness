@@ -1,11 +1,11 @@
 capture=rawrecv2.kev
-decompressed_sha256=83bc29eae9d75c448c882fa2bd0c137aec001d392f1794f9f8897c93857252a2
+decompressed_sha256=5e1c3d3627eb303fdf469a1d19c5f8d212a13c279478ed802563ecf59e0c72c3
 events_offset=2863
-records=175868
+records=175141
 _TRACE_CONTROL_DROPPED=0
-witness_offset=2301919
+witness_offset=2282063
 label=KER_CALL:SIGNAL_KILL
-hex16=1a080000c464a85112300f0009000000
+hex16=1a080000af6aa82610300f0009000000
 od_match=True
 traceprinter_match=True
-t:0x2e51a864c4 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:995346 signo:9
+t:0x2626a86aaf CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:995344 signo:9

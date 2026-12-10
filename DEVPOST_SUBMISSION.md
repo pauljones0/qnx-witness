@@ -24,16 +24,17 @@ The packaged run used QNX 8.0.0 x86_64 on QEMU with `-accel tcg,thread=single -c
 | Live compressed kernel captures | 12 |
 | `_TRACE_CONTROL_DROPPED` events across all captures | 0 |
 | Verified 16-byte witness records | 12/12 |
-| Successful MCP tool calls | 35 |
+| MCP tool calls | 35 total: 34 succeeded + 1 intentional `-32602` approval refusal |
 | Distinct MCP tools exercised | 9/9 |
 | `crash1` application result | FAIL, ESRCH=3, SIGSEGV, exit 139 |
 | `safe1` application result | PASS, `ACTUATOR_SAFE torque=0.0`, exit 0 |
-| Timed experiment-to-trace-pull stage | 6.676 s |
-| Verify/render/hash stage | 2.326138362 s |
-| Complete timed bundle | **9.002138362 s** |
+| Timed experiment-to-trace-pull stage | 8.019 s |
+| Verify/render/hash stage | 3.1093824 s |
+| Complete timed bundle | **11.1283824 s** |
 | Required timing budget | **< 15.0 s** |
 | SHA256SUMS coverage | **92/92 files, 0 failed, 0 uncovered** |
-| Offline replay | PASS, 12 events, no QEMU |
+| Offline replay | PASS, 12 events, fresh PNG byte identity, no QEMU |
+| Unit + fuzz tests | 106 passed, 0 skipped |
 
 The ten boundary experiments pass their transport oracles. The application verdicts intentionally differ for the crash/repair pair: the original client fails, while the reviewed source repair reaches its safe state.
 
@@ -46,7 +47,7 @@ The two workloads are genuine multi-binary C11 programs:
 - `robot-safe-stop`: planner server, pulse generator, watchdog client, and actuator controller. The controller has an organic NULL-pointer defect: `MsgSend` logs ESRCH without writing a reply, `cfg` remains NULL, and the ordinary apply path reads `cfg->torque`. The patch adds a fail-closed ESRCH return and safe-state marker. The MCP loop dry-runs the patch, applies it to a sandbox, runs `qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror`, uploads the new ELF, downloads it, and requires identical SHA-256 digests.
 - `vault-resmgr`: an unmodified `dispatch_block` resource manager. Its client arms `_NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY` immediately before `read`. The reply stall reaches libc `MsgReplyv` at the selected `rcvid`, and `COMM:SND_PULSE_UN/7` targets `vault_service` rather than `procnto`.
 
-Both workloads and the unfamiliar `sensor_echo` example compile for x86_64 and aarch64le with warnings as errors. The 24-byte `struct _pulse` assertion passes for both target architectures. The sensor's secure-policy plan is `STRUCTURAL` until grants for `PROCMGR_AID_XPROCESS_DEBUG = 64u` and `PROCMGR_AID_XPROCESS_MEM_READ = 65u` are proven.
+Both workloads and the unfamiliar `sensor_echo` example compile for x86_64 and aarch64le with warnings as errors. The 24-byte `struct _pulse` assertion passes for both target architectures. The planner configures `SCHED_SPORADIC` with an explicit budget and replenishment policy, then fails closed unless the effective policy is confirmed. The sensor's secure-policy plan is `STRUCTURAL` until grants for `PROCMGR_AID_XPROCESS_DEBUG = 64u` and `PROCMGR_AID_XPROCESS_MEM_READ = 65u` are proven.
 
 ## Debugging the boundary correctly
 
@@ -54,11 +55,11 @@ The initial blocked receive stops in the leaf `MsgReceive` stub. GDB reads the a
 
 The resource-manager evidence preserves `dispatch_block_chid + 147` inside libc. Both stall records include actual libc entry PCs and matching `$rdi` values. Every selected kernel record has a decompressed byte offset, exact hexadecimal bytes, record SHA-256, non-empty official `traceprinter` output, and independent `od` agreement.
 
-The organic crash is captured by the stock dumper. Offline GDB observes SIGSEGV, `$rax=0`, runtime PC `0x3abdf3dc11`, and `main+400`. PIE arithmetic derives load base `0x3abdf3d000`; versioned `addr2line-2.43.0` resolves true file VMA `0xc11` to `actuator_ctl.c:64`. The complete frame is retained in `witness_diff.json` and printed on the card.
+The organic crash is captured by the stock dumper. Offline GDB observes SIGSEGV, `$rax=0`, runtime PC `0x1a2d2d2c11`, and `main+400`. PIE arithmetic derives load base `0x1a2d2d2000`; versioned `addr2line-2.43.0` resolves true file VMA `0xc11` to `actuator_ctl.c:64`. The complete frame is retained in `witness_diff.json` and printed on the card.
 
 ## Evidence and interoperability
 
-The 1800×1500 Witness Card has separate control/fault lanes, distinct control and fault receive IDs, populated `MsgReply` and `MsgReplyv` panels, exact PC/file-VMA/source details, and the real capture filename and offset. The `/usr/bin/rsvg-convert` PNG was rendered twice with byte-identical output and visually inspected for clipping, overlap, and border overflow.
+The 1800×1500 Witness Card has separate control/fault lanes, distinct control and fault receive IDs, symbolic and hexadecimal `ret_site` details, populated `MsgReply` and `MsgReplyv` panels, explicit `COMM:SND_PULSE_UN/7` evidence targeting `vault_service`, exact PC/file-VMA/source details, and the real capture filename and offset. The `/usr/bin/rsvg-convert` PNG was rendered twice with byte-identical output and visually inspected for clipping, overlap, and border overflow; offline replay independently renders the retained SVG and requires the same PNG bytes.
 
 `witness.pcapng` uses SHB version 1.0, IDB `LINKTYPE_USER0=147`, snaplen 16, and twelve byte-exact 16-byte EPBs. The Lua dissector registers `wtap.USER0` (`45`) and uses `subtree:add_le(...)` for little-endian fields.
 
@@ -70,7 +71,7 @@ Wireshark® is a registered trademark of the Wireshark Foundation. QNX Witness i
 bin/qnx-witness verify artifacts/live-e2e
 bin/qnx-witness replay artifacts/live-e2e
 (cd artifacts/live-e2e && sha256sum -c SHA256SUMS)
-/usr/bin/python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -m unittest discover -s tests -v
 scripts/preflight_check.py
 ```
 

@@ -22,7 +22,7 @@
   "receive_sites": [
     {
       "function": "MsgReceive",
-      "line": 64,
+      "line": 82,
       "path": "planner_srv.c",
       "source": "const rcvid_t rcvid = MsgReceive(att->chid, &buf, sizeof buf, NULL);"
     }
@@ -30,7 +30,7 @@
   "reply_sites": [
     {
       "function": "MsgReply",
-      "line": 85,
+      "line": 103,
       "path": "planner_srv.c",
       "source": "const int rc = MsgReply(rcvid, rsp.status ? EOK : EINVAL, &rsp, sizeof rsp);"
     }

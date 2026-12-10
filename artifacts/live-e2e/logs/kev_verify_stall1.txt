@@ -1,11 +1,11 @@
 capture=stall1.kev
-decompressed_sha256=49c0be9cf3b9b4af95f866f023e4dcb6efa13193a0538dc1c4fcd9442c575b3b
+decompressed_sha256=b9c4fdab10024e1123e8763b97174c28a95574583925133ae2e565fc871e7668
 events_offset=2859
-records=295180
+records=300339
 _TRACE_CONTROL_DROPPED=0
-witness_offset=2616107
+witness_offset=2601467
 label=COMM:SND_PULSE_UN
-hex16=071c000015feb5120300010012701c00
+hex16=071c00004184d0650300010010701c00
 od_match=True
 traceprinter_match=True
-t:0x5412b5fe15 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010003 pid:1863698
+t:0x4b65d08441 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010003 pid:1863696

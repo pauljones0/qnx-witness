@@ -18,13 +18,13 @@
       "file_main_vma": 2689,
       "file_vma": 3089,
       "gdb_log": "logs/crash1.core.gdb.txt",
-      "load_base": 252294975488,
-      "load_base_hex": "0x3abdf3d000",
+      "load_base": 112427081728,
+      "load_base_hex": "0x1a2d2d2000",
       "main_offset": 400,
       "rax": 0,
-      "runtime_main": 252294978177,
-      "runtime_pc": 252294978577,
-      "runtime_pc_hex": "0x3abdf3dc11",
+      "runtime_main": 112427084417,
+      "runtime_pc": 112427084817,
+      "runtime_pc_hex": "0x1a2d2d2c11",
       "signal": 11,
       "source": "actuator_ctl.c:64",
       "tools": {
@@ -36,10 +36,10 @@
     },
     "core": {
       "bytes": 1658880,
-      "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+      "gzip_sha256": "46a835ea27bc0d6f29450803be16b006807efa850f89416920805bad665afe34",
       "local": "crash1.core.gz",
       "remote": "/data/var/dumper/actuator_ctl.core",
-      "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+      "sha256": "4cb946a9df1565da5cfe70491f1b29fe2c963a3889f561d4d5deabdff9f698a2"
     },
     "verdict": "FAIL"
   },
@@ -63,7 +63,7 @@
     "remote": "/data/var/tmp/actuator_ctl",
     "schema": "qnx-witness-rebuild-v1",
     "scp_upload_verified_by_download": true,
-    "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+    "sha256": "76d2c312321ae556768e8ce1911cb57092de2d8758d8213b773b8dbd9fb7b8cc",
     "source": "actuator_ctl.c",
     "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
     "verdict": "PASS"

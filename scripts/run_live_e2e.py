@@ -47,6 +47,8 @@ class McpClient:
                                      stderr=None, text=True, bufsize=1)
         self.next_id = 1
         self.calls = []
+        self.successful_calls = []
+        self.refused_calls = []
 
     def send(self, message: dict) -> None:
         assert self.proc.stdin is not None
@@ -80,7 +82,9 @@ class McpClient:
                            expect_error=expect_error)
         self.calls.append(name)
         if expect_error:
+            self.refused_calls.append(name)
             return result
+        self.successful_calls.append(name)
         return result["structuredContent"]
 
     def close(self) -> None:
@@ -141,7 +145,9 @@ def sanitize_file(path: Path, scratch: Path) -> None:
     if path.suffix not in (".txt", ".json", ".jsonl", ".log", ".svg"):
         return
     text = path.read_text(encoding="utf-8", errors="strict")
-    text = text.replace(str(scratch), "<scratch>").replace(str(REPO), "<repository>")
+    scratch_marker = "&lt;scratch&gt;" if path.suffix == ".svg" else "<scratch>"
+    repository_marker = "&lt;repository&gt;" if path.suffix == ".svg" else "<repository>"
+    text = text.replace(str(scratch), scratch_marker).replace(str(REPO), repository_marker)
     path.write_text(text, encoding="utf-8")
 
 
@@ -185,7 +191,8 @@ def package_evidence(scratch: Path, destination: Path, client: McpClient,
         "target": "QNX 8.0.0 x86_64", "qemu": {"accel": "tcg,thread=single", "cpu": "max", "smp": 1, "ram_mb": 512},
         "captures": len(report["files"]), "witness_records": len(report["finds"]),
         "trace_dropped": report["total_control_dropped"], "mcp_tools": sorted(TOOLS),
-        "mcp_successful_tool_calls": len(client.calls),
+        "mcp_tool_calls": len(client.calls), "mcp_successful_tool_calls": len(client.successful_calls),
+        "mcp_intentional_refusals": len(client.refused_calls),
         "crash_exit": 139, "safe_exit": 0, "safe_marker": "ACTUATOR_SAFE torque=0.0",
         "bundle_seconds": timing["end_to_end_seconds"], "offline_qemu_required": False,
     }

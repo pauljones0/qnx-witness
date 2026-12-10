@@ -5,6 +5,10 @@
   "actor_binary": "planner_srv",
   "patch": "patches/safe_stop.patch",
   "patch_source": "actuator_ctl.c",
+  "patch_target": "actuator_ctl.c",
+  "patch_oracle": "ACTUATOR_SAFE",
+  "organic_bug": "MsgSend ESRCH leaves cfg=NULL; ordinary actuator apply dereferences cfg->torque",
+  "reviewed_patch": "safe_stop.patch returns ACTUATOR_SAFE torque=0.0 on ESRCH",
   "rebuild_output": "actuator_ctl_patched",
   "guest_upload": "/data/var/tmp/actuator_ctl",
   "experiments": {

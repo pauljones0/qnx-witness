@@ -19,13 +19,13 @@
         "file_main_vma": 2689,
         "file_vma": 3089,
         "gdb_log": "logs/crash1.core.gdb.txt",
-        "load_base": 252294975488,
-        "load_base_hex": "0x3abdf3d000",
+        "load_base": 112427081728,
+        "load_base_hex": "0x1a2d2d2000",
         "main_offset": 400,
         "rax": 0,
-        "runtime_main": 252294978177,
-        "runtime_pc": 252294978577,
-        "runtime_pc_hex": "0x3abdf3dc11",
+        "runtime_main": 112427084417,
+        "runtime_pc": 112427084817,
+        "runtime_pc_hex": "0x1a2d2d2c11",
         "signal": 11,
         "source": "actuator_ctl.c:64",
         "tools": {
@@ -37,10 +37,10 @@
       },
       "core": {
         "bytes": 1658880,
-        "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+        "gzip_sha256": "46a835ea27bc0d6f29450803be16b006807efa850f89416920805bad665afe34",
         "local": "crash1.core.gz",
         "remote": "/data/var/dumper/actuator_ctl.core",
-        "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+        "sha256": "4cb946a9df1565da5cfe70491f1b29fe2c963a3889f561d4d5deabdff9f698a2"
       },
       "verdict": "FAIL"
     },
@@ -64,7 +64,7 @@
       "remote": "/data/var/tmp/actuator_ctl",
       "schema": "qnx-witness-rebuild-v1",
       "scp_upload_verified_by_download": true,
-      "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+      "sha256": "76d2c312321ae556768e8ce1911cb57092de2d8758d8213b773b8dbd9fb7b8cc",
       "source": "actuator_ctl.c",
       "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
       "verdict": "PASS"
@@ -83,7 +83,7 @@
       "failures": [],
       "idb": 1,
       "linktype": 147,
-      "sha256": "803a67b6bc5c617657c7c037afaa731cdaa05386629a45dc459b16a4025f37ec",
+      "sha256": "44d1e356999c2dfb3d03baa6751505003516078a4e49290c0848429b733d6b1a",
       "shb": 1,
       "snaplen": 16,
       "verdict": "PASS",
@@ -93,7 +93,7 @@
       "bit_identical_second_render": true,
       "png": "witness_card.png",
       "renderer": "/usr/bin/rsvg-convert",
-      "sha256": "9a66285a3f55c69bf44ac47a5fddf5160e1081fce54434c7127e8156eea13381"
+      "sha256": "8ca05d4c4f2705dc3a515dda0f161950d75d2e011e19816b11cc8fc8ea2ec622"
     },
     "schema": "qnx-witness-export-v1",
     "verdict": "PASS",
@@ -118,9 +118,9 @@
     "next_cursor": null,
     "records": [
       {
-        "decompressed_byte_offset": 2324811,
+        "decompressed_byte_offset": 2337995,
         "file": "crash1.kev",
-        "hex16": "1a08000084cd8c7412702e0009000000",
+        "hex16": "1a08000056069fc310702e0009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
         "offline_core_frame": {
@@ -134,13 +134,13 @@
           "file_main_vma": 2689,
           "file_vma": 3089,
           "gdb_log": "logs/crash1.core.gdb.txt",
-          "load_base": 252294975488,
-          "load_base_hex": "0x3abdf3d000",
+          "load_base": 112427081728,
+          "load_base_hex": "0x1a2d2d2000",
           "main_offset": 400,
           "rax": 0,
-          "runtime_main": 252294978177,
-          "runtime_pc": 252294978577,
-          "runtime_pc_hex": "0x3abdf3dc11",
+          "runtime_main": 112427084417,
+          "runtime_pc": 112427084817,
+          "runtime_pc_hex": "0x1a2d2d2c11",
           "signal": 11,
           "source": "actuator_ctl.c:64",
           "tools": {
@@ -150,10 +150,10 @@
           },
           "verified": true
         },
-        "record_sha256": "c909551c16c623a9bdc5dbbbf79a5d061a176fed26afb7317cd01a936052249d",
+        "record_sha256": "59d2a9b71d8bb49ea25f8e400c9648a370b1c90663099a233032d1c493167097",
         "run": "crash1",
         "traceprinter_lines": [
-          "t:0x9a748ccd84 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043346 signo:9"
+          "t:0x94c39f0656 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043344 signo:9"
         ]
       }
     ],
@@ -173,7 +173,7 @@
     "identity": "QNX 8.0.0\nMCP_PROBE_OK",
     "pdebug": {
       "host": "127.0.0.1",
-      "port": 48031,
+      "port": 48041,
       "ready": true
     },
     "qconn_bytes": 5279,
@@ -202,7 +202,7 @@
     "remote": "/data/var/tmp/actuator_ctl",
     "schema": "qnx-witness-rebuild-v1",
     "scp_upload_verified_by_download": true,
-    "sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
+    "sha256": "76d2c312321ae556768e8ce1911cb57092de2d8758d8213b773b8dbd9fb7b8cc",
     "source": "actuator_ctl.c",
     "spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
     "verdict": "PASS"
@@ -225,16 +225,16 @@
     "crash1": {
       "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
       "boundary": {
-        "call_evidence": "call@0x517d068bb2 -> ret@0x517d068bb7: call   0x517d068940 <MsgReceive@plt>",
-        "call_site": 349989931954,
-        "elapsed_ms": 1714,
+        "call_evidence": "call@0x3ef0cf3d43 -> ret@0x3ef0cf3d48: call   0x3ef0cf3a10 <MsgReceive@plt>",
+        "call_site": 270328085827,
+        "elapsed_ms": 1729,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 349989931959,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 270328085832,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -254,10 +254,10 @@
       },
       "core": {
         "bytes": 1658880,
-        "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+        "gzip_sha256": "46a835ea27bc0d6f29450803be16b006807efa850f89416920805bad665afe34",
         "local": "crash1.core.gz",
         "remote": "/data/var/dumper/actuator_ctl.core",
-        "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+        "sha256": "4cb946a9df1565da5cfe70491f1b29fe2c963a3889f561d4d5deabdff9f698a2"
       },
       "crash_frame": {
         "addr2line": {
@@ -270,13 +270,13 @@
         "file_main_vma": 2689,
         "file_vma": 3089,
         "gdb_log": "logs/crash1.core.gdb.txt",
-        "load_base": 252294975488,
-        "load_base_hex": "0x3abdf3d000",
+        "load_base": 112427081728,
+        "load_base_hex": "0x1a2d2d2000",
         "main_offset": 400,
         "rax": 0,
-        "runtime_main": 252294978177,
-        "runtime_pc": 252294978577,
-        "runtime_pc_hex": "0x3abdf3dc11",
+        "runtime_main": 112427084417,
+        "runtime_pc": 112427084817,
+        "runtime_pc_hex": "0x1a2d2d2c11",
         "signal": 11,
         "source": "actuator_ctl.c:64",
         "tools": {
@@ -288,25 +288,25 @@
       },
       "reply_entry": null,
       "run": "crash1",
-      "server_pid": 3043346,
+      "server_pid": 3043344,
       "verdict": "FAIL",
       "witness": {
         "capture_file": "crash1.kev.gz",
         "control_dropped": 0,
         "file": "crash1.kev",
-        "hex16": "1a08000084cd8c7412702e0009000000",
+        "hex16": "1a08000056069fc310702e0009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2324811,
-        "record_sha256": "c909551c16c623a9bdc5dbbbf79a5d061a176fed26afb7317cd01a936052249d",
-        "records": 189575,
+        "offset": 2337995,
+        "record_sha256": "59d2a9b71d8bb49ea25f8e400c9648a370b1c90663099a233032d1c493167097",
+        "records": 191279,
         "run": "crash1",
         "scoid": null,
-        "server_pid": 3043346,
-        "sha256": "38125f92423c67f1146ed376cc687970e47d5a1cb4be5a2888020b8c0ad1e9e3",
-        "size": 3036059,
+        "server_pid": 3043344,
+        "sha256": "ed8a52e9757da4aadbc3baab4af55f5ad2b7c9497d843ddc06ee0458cf019339",
+        "size": 3063323,
         "traceprinter_lines": [
-          "t:0x9a748ccd84 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043346 signo:9"
+          "t:0x94c39f0656 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043344 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -314,16 +314,16 @@
     "rawrecv1": {
       "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
       "boundary": {
-        "call_evidence": "call@0x36ab5dabb2 -> ret@0x36ab5dabb7: call   0x36ab5da940 <MsgReceive@plt>",
-        "call_site": 234803276722,
-        "elapsed_ms": 1647,
+        "call_evidence": "call@0x25d9a2cd43 -> ret@0x25d9a2cd48: call   0x25d9a2ca10 <MsgReceive@plt>",
+        "call_site": 162565115203,
+        "elapsed_ms": 1334,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 234803276727,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 162565115208,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -351,19 +351,19 @@
         "capture_file": "rawrecv1.kev.gz",
         "control_dropped": 0,
         "file": "rawrecv1.kev",
-        "hex16": "1a0800009c877e9314e00b0009000000",
+        "hex16": "1a0800005e32b25d14e00b0009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2276591,
-        "record_sha256": "e794f52005cf2a58addb57439135b5c5e82ed9dde40b87460aec5f1957c8d1a0",
-        "records": 174874,
+        "offset": 2253487,
+        "record_sha256": "30d90a1ddcb180644e979e1d2bbb36865b35565959f40c844d0afec3ca545ab2",
+        "records": 173555,
         "run": "rawrecv1",
         "scoid": null,
         "server_pid": 778260,
-        "sha256": "0a971b133950969856509b47cc4139e41d1f45339edd35662060d1c3a87208ff",
-        "size": 2800847,
+        "sha256": "dbe4ba38f8b6fb9a41029af6438d0404703209765130ff5a207e1c3f164bfdf9",
+        "size": 2779743,
         "traceprinter_lines": [
-          "t:0x25937e879c CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:778260 signo:9"
+          "t:0x1d5db2325e CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:778260 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -371,16 +371,16 @@
     "rawrecv2": {
       "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
       "boundary": {
-        "call_evidence": "call@0x20debeebb2 -> ret@0x20debeebb7: call   0x20debee940 <MsgReceive@plt>",
-        "call_site": 141176007602,
-        "elapsed_ms": 1578,
+        "call_evidence": "call@0x3814381d43 -> ret@0x3814381d48: call   0x3814381a10 <MsgReceive@plt>",
+        "call_site": 240857390403,
+        "elapsed_ms": 1227,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 141176007607,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 240857390408,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -402,25 +402,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "rawrecv2",
-      "server_pid": 995346,
+      "server_pid": 995344,
       "verdict": "PASS",
       "witness": {
         "capture_file": "rawrecv2.kev.gz",
         "control_dropped": 0,
         "file": "rawrecv2.kev",
-        "hex16": "1a080000c464a85112300f0009000000",
+        "hex16": "1a080000af6aa82610300f0009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2301919,
-        "record_sha256": "ffb0991e93337e2dbd204c0c17944f59ea7f8c9e8549cb80f6c2b4472a084b1a",
-        "records": 175868,
+        "offset": 2282063,
+        "record_sha256": "796565cee4f700684f0fc111c6ef01a50ceb1a82e0cd651dac39c223625adc84",
+        "records": 175141,
         "run": "rawrecv2",
         "scoid": null,
-        "server_pid": 995346,
-        "sha256": "83bc29eae9d75c448c882fa2bd0c137aec001d392f1794f9f8897c93857252a2",
-        "size": 2816751,
+        "server_pid": 995344,
+        "sha256": "5e1c3d3627eb303fdf469a1d19c5f8d212a13c279478ed802563ecf59e0c72c3",
+        "size": 2805119,
         "traceprinter_lines": [
-          "t:0x2e51a864c4 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:995346 signo:9"
+          "t:0x2626a86aaf CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:995344 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -428,16 +428,16 @@
     "rawrecv3": {
       "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
       "boundary": {
-        "call_evidence": "call@0x58316d8bb2 -> ret@0x58316d8bb7: call   0x58316d8940 <MsgReceive@plt>",
-        "call_site": 378786384818,
-        "elapsed_ms": 1600,
+        "call_evidence": "call@0x5a43a91d43 -> ret@0x5a43a91d48: call   0x5a43a91a10 <MsgReceive@plt>",
+        "call_site": 387682213187,
+        "elapsed_ms": 1202,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 378786384823,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 387682213192,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -459,25 +459,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "rawrecv3",
-      "server_pid": 1212434,
+      "server_pid": 1212432,
       "verdict": "PASS",
       "witness": {
         "capture_file": "rawrecv3.kev.gz",
         "control_dropped": 0,
         "file": "rawrecv3.kev",
-        "hex16": "1a08000083016a081280120009000000",
+        "hex16": "1a080000f47c9a5d1080120009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2305183,
-        "record_sha256": "5231d4a2e1c88820e74594fe2d2c112eb14b1a0b0501b5661a448a342c79319e",
-        "records": 176058,
+        "offset": 2258047,
+        "record_sha256": "8cc0f4dddbd3e1cfa58d73f0aa3f69dccdb6bcdc4f80de0e6b4c22f623f8cbe1",
+        "records": 173650,
         "run": "rawrecv3",
         "scoid": null,
-        "server_pid": 1212434,
-        "sha256": "25cf556f9e21e7d6bb37d2df906fc7c90fe1745ab49f160708818ef19cd3eb14",
-        "size": 2819791,
+        "server_pid": 1212432,
+        "sha256": "22d284900630bf5a6fac2570ea58727e372e53af79ecfa16e2f697a759af59a2",
+        "size": 2781263,
         "traceprinter_lines": [
-          "t:0x37086a0183 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1212434 signo:9"
+          "t:0x2e5d9a7cf4 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1212432 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -485,16 +485,16 @@
     "rawrecv4": {
       "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
       "boundary": {
-        "call_evidence": "call@0x54c2d3ebb2 -> ret@0x54c2d3ebb7: call   0x54c2d3e940 <MsgReceive@plt>",
-        "call_site": 364045921202,
-        "elapsed_ms": 1427,
+        "call_evidence": "call@0x58699c1d43 -> ret@0x58699c1d48: call   0x58699c1a10 <MsgReceive@plt>",
+        "call_site": 379728960835,
+        "elapsed_ms": 1329,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 364045921207,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 379728960840,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -516,25 +516,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "rawrecv4",
-      "server_pid": 1429522,
+      "server_pid": 1429520,
       "verdict": "PASS",
       "witness": {
         "capture_file": "rawrecv4.kev.gz",
         "control_dropped": 0,
         "file": "rawrecv4.kev",
-        "hex16": "1a08000028404e9512d0150009000000",
+        "hex16": "1a080000d00d4f0810d0150009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2268031,
-        "record_sha256": "4e6a7b9c078ebb3154599c943b8f0a7cc7c6e95dad063ddb66bd8b6653b6b6b7",
-        "records": 173813,
+        "offset": 2276735,
+        "record_sha256": "d528e88a0e9e4fe8bb4eb3a3200d97a61ba87e87a2da242d2d8a7dea48bc8860",
+        "records": 175069,
         "run": "rawrecv4",
         "scoid": null,
-        "server_pid": 1429522,
-        "sha256": "767204a5931add3d1cb320b198c50a144a5855774ed110610889a1e1b9c8a579",
-        "size": 2783871,
+        "server_pid": 1429520,
+        "sha256": "87120745b5543820047e0b779b57d0b244560787cf6c0a0437ec0304f1743800",
+        "size": 2803967,
         "traceprinter_lines": [
-          "t:0x3f954e4028 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1429522 signo:9"
+          "t:0x37084f0dd0 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1429520 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -542,16 +542,16 @@
     "rawrecv5": {
       "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
       "boundary": {
-        "call_evidence": "call@0x45dfc29bb2 -> ret@0x45dfc29bb7: call   0x45dfc29940 <MsgReceive@plt>",
-        "call_site": 300106816434,
-        "elapsed_ms": 1614,
+        "call_evidence": "call@0x2840e22d43 -> ret@0x2840e22d48: call   0x2840e22a10 <MsgReceive@plt>",
+        "call_site": 172887256387,
+        "elapsed_ms": 1297,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 300106816439,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 172887256392,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -573,25 +573,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "rawrecv5",
-      "server_pid": 1646610,
+      "server_pid": 1646608,
       "verdict": "PASS",
       "witness": {
         "capture_file": "rawrecv5.kev.gz",
         "control_dropped": 0,
         "file": "rawrecv5.kev",
-        "hex16": "1a080000812f14071220190009000000",
+        "hex16": "1a080000b0a1657c1020190009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2309151,
-        "record_sha256": "ed1bd6fc33b8041f693a96f503925f426622aa28f68b3e370e3f8358cff9670c",
-        "records": 176650,
+        "offset": 2249967,
+        "record_sha256": "240a48b720e6ce3c3b5f48f00e7da4e9a6de0c3f0ebe0f933691fb15540c249e",
+        "records": 173565,
         "run": "rawrecv5",
         "scoid": null,
-        "server_pid": 1646610,
-        "sha256": "64bf8b6ad736c631b7421caf152a7f586d200cc8c2596f6517738cd58c58f5e4",
-        "size": 2829263,
+        "server_pid": 1646608,
+        "sha256": "ec4821b00e4c455beb457cdc770b0ee0be3e1f412abda4d1e5fc0e9a7c0062ef",
+        "size": 2779903,
         "traceprinter_lines": [
-          "t:0x4807142f81 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1646610 signo:9"
+          "t:0x3f7c65a1b0 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:1646608 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -599,15 +599,15 @@
     "resmgr1": {
       "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
       "boundary": {
-        "call_evidence": "call@0x2e7febb84e -> ret@0x2e7febb853: call   0x2e7fe9bc50 <MsgReceive@plt>",
-        "call_site": 199714650190,
-        "elapsed_ms": 5145,
+        "call_evidence": "call@0x56b97bb84e -> ret@0x56b97bb853: call   0x56b979bc50 <MsgReceive@plt>",
+        "call_site": 372479080526,
+        "elapsed_ms": 5611,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 1,
         "rcvid": 4612530447652487169,
         "rcvid_hex": "0x4003000100000001",
-        "ret_pc": 199714650195,
+        "ret_pc": 372479080531,
         "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
       "bundle_timing": null,
@@ -631,19 +631,19 @@
         "capture_file": "resmgr1.kev.gz",
         "control_dropped": 0,
         "file": "resmgr1.kev",
-        "hex16": "1a0800005894f7381470200009000000",
+        "hex16": "1a080000e4b750401470200009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2210989,
-        "record_sha256": "5f0eb1a85747e6076e75f780f81d915eda6ce6c399cb4d5b9d5580411d3a3fdf",
-        "records": 171355,
+        "offset": 2249213,
+        "record_sha256": "2fee0b95c6394d8396b20143ec1f5077c289eba831c42e1ed389811788dd91e8",
+        "records": 174278,
         "run": "resmgr1",
         "scoid": null,
         "server_pid": 2125844,
-        "sha256": "0f556a41278a91073ebf5ac3b0a0d634b428e9a09d5e441aab3723ca1ed1c921",
-        "size": 2744541,
+        "sha256": "e10417bc352f70f97c1c9386e5e6ea715924aa0916331737ed16708d4b54dacf",
+        "size": 2791309,
         "traceprinter_lines": [
-          "t:0x6438f79458 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2125844 signo:9"
+          "t:0x5e4050b7e4 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2125844 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -651,15 +651,15 @@
     "resmgr2": {
       "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
       "boundary": {
-        "call_evidence": "call@0x4e5492284e -> ret@0x4e54922853: call   0x4e54902c50 <MsgReceive@plt>",
-        "call_site": 336426313806,
-        "elapsed_ms": 5238,
+        "call_evidence": "call@0x1f7dc9d84e -> ret@0x1f7dc9d853: call   0x1f7dc7dc50 <MsgReceive@plt>",
+        "call_site": 135254366286,
+        "elapsed_ms": 5440,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 1,
         "rcvid": 4612530447652487169,
         "rcvid_hex": "0x4003000100000001",
-        "ret_pc": 336426313811,
+        "ret_pc": 135254366291,
         "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
       "bundle_timing": null,
@@ -677,25 +677,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "resmgr2",
-      "server_pid": 2334740,
+      "server_pid": 2338836,
       "verdict": "PASS",
       "witness": {
         "capture_file": "resmgr2.kev.gz",
         "control_dropped": 0,
         "file": "resmgr2.kev",
-        "hex16": "1a080000885c292614a0230009000000",
+        "hex16": "1a0800003b51ea5d14b0230009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2212013,
-        "record_sha256": "0e68ec95f3c4e93532facb5e27749ace63cae836825d12e48a8924069cfe906b",
-        "records": 171351,
+        "offset": 2253853,
+        "record_sha256": "3230c126f17a77879b770894b3b00caa7210ec9d7f078f1eeeedf8a361189ddf",
+        "records": 173144,
         "run": "resmgr2",
         "scoid": null,
-        "server_pid": 2334740,
-        "sha256": "3116f5b337216249f6e68252aaa6374538208e3044d11b25df560e3d977cd1ae",
-        "size": 2744477,
+        "server_pid": 2338836,
+        "sha256": "119c9f42fe57b3db4f8af948baf7eaf32c847dba6bd53ebeacb758b5c1cffb55",
+        "size": 2773165,
         "traceprinter_lines": [
-          "t:0x7026295c88 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2334740 signo:9"
+          "t:0x6b5dea513b CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2338836 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -703,15 +703,15 @@
     "resmgr3": {
       "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
       "boundary": {
-        "call_evidence": "call@0x5b9f4b584e -> ret@0x5b9f4b5853: call   0x5b9f495c50 <MsgReceive@plt>",
-        "call_site": 393514539086,
-        "elapsed_ms": 5510,
+        "call_evidence": "call@0x463f10a84e -> ret@0x463f10a853: call   0x463f0eac50 <MsgReceive@plt>",
+        "call_site": 301705766990,
+        "elapsed_ms": 5158,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 1,
         "rcvid": 4612530447652487169,
         "rcvid_hex": "0x4003000100000001",
-        "ret_pc": 393514539091,
+        "ret_pc": 301705766995,
         "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
       "bundle_timing": null,
@@ -729,25 +729,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "resmgr3",
-      "server_pid": 2543636,
+      "server_pid": 2547732,
       "verdict": "PASS",
       "witness": {
         "capture_file": "resmgr3.kev.gz",
         "control_dropped": 0,
         "file": "resmgr3.kev",
-        "hex16": "1a080000734f208d14d0260009000000",
+        "hex16": "1a0800008f429afb14e0260009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2256637,
-        "record_sha256": "74e9c4de3610f565fce979f73ca1bc82222852d02e8769850bb2ac36a6f9a043",
-        "records": 174156,
+        "offset": 2230013,
+        "record_sha256": "8060ac3828b040c8f0ae27ade09a77be7a4676771c9448b90ea8d5d10266f754",
+        "records": 173353,
         "run": "resmgr3",
         "scoid": null,
-        "server_pid": 2543636,
-        "sha256": "c74b2563bc58d83bb6b4d682141380ee5b79b80e11c02d2f0ff8eaef3335fbb5",
-        "size": 2789357,
+        "server_pid": 2547732,
+        "sha256": "a1298e18f5da821ee04212e1b96cd8ff18062900d4c0f2af27b7b6655353ff7d",
+        "size": 2776509,
         "traceprinter_lines": [
-          "t:0x7c8d204f73 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2543636 signo:9"
+          "t:0x77fb9a428f CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2547732 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -755,15 +755,15 @@
     "resmgr_stall1": {
       "approval_spec_hash": "d59e29acb3ddd94ca18e3736dad5481766517874a9965f865d093b7b1acac5ff",
       "boundary": {
-        "call_evidence": "call@0x33c488c84e -> ret@0x33c488c853: call   0x33c486cc50 <MsgReceive@plt>",
-        "call_site": 222340630606,
-        "elapsed_ms": 5624,
+        "call_evidence": "call@0x5ede63184e -> ret@0x5ede631853: call   0x5ede611c50 <MsgReceive@plt>",
+        "call_site": 407457962062,
+        "elapsed_ms": 5201,
         "ev": "boundary",
         "occurrence": 2,
         "pulses_skipped": 1,
         "rcvid": 4612811922629197825,
         "rcvid_hex": "0x4004000100000001",
-        "ret_pc": 222340630611,
+        "ret_pc": 407457962067,
         "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
       "bundle_timing": null,
@@ -785,7 +785,7 @@
       "reply_entry": {
         "ev": "reply_entry",
         "function": "MsgReplyv",
-        "pc": 222340675744,
+        "pc": 407458007200,
         "rcvid": 4612811922629197825,
         "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
@@ -796,19 +796,19 @@
         "capture_file": "resmgr_stall1.kev.gz",
         "control_dropped": 0,
         "file": "resmgr_stall1.kev",
-        "hex16": "071c0000d14301cc0100010014102a00",
+        "hex16": "071c0000631ea7050100010014102a00",
         "label": "COMM:SND_PULSE_UN",
         "od_match": true,
-        "offset": 2605065,
-        "record_sha256": "dcc67f2351cb69d40df27beed484ab07de42e84a721995969cb2cf1e45309c81",
-        "records": 297042,
+        "offset": 2603641,
+        "record_sha256": "d84c8183dfa970619ad7e829c347fd3c0e1cb33385a65d4f4f7b616c81c5d7f9",
+        "records": 292991,
         "run": "resmgr_stall1",
         "scoid": 65537,
         "server_pid": 2756628,
-        "sha256": "a6ea767c90fcab670d42e9445e05136749076215c88ee45c5064fb8786a4f93a",
-        "size": 4755545,
+        "sha256": "fc437b9b57652b16d3e45e7901fcbef0ceeae41e1a30730d9b8e660674670969",
+        "size": 4690729,
         "traceprinter_lines": [
-          "t:0x8bcc0143d1 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010001 pid:2756628"
+          "t:0x8705a71e63 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010001 pid:2756628"
         ],
         "traceprinter_match": true
       }
@@ -816,27 +816,27 @@
     "safe1": {
       "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
       "boundary": {
-        "call_evidence": "call@0x36af9f8bb2 -> ret@0x36af9f8bb7: call   0x36af9f8940 <MsgReceive@plt>",
-        "call_site": 234874702770,
-        "elapsed_ms": 1418,
+        "call_evidence": "call@0x354394fd43 -> ret@0x354394fd48: call   0x354394fa10 <MsgReceive@plt>",
+        "call_site": 228767104323,
+        "elapsed_ms": 1624,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 234874702775,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 228767104328,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": {
         "budget_seconds": 15.0,
-        "bundle_manifest_sha256": "2695662f8fcb460a841abf1b8bbbfa27137d09dabdb6d473fd57aa37177365bc",
+        "bundle_manifest_sha256": "9d4f670f5ea9265abbef3f989490bb285c592b27db650ffb844e94b72a1b63df",
         "dropped_events": 0,
-        "end_to_end_seconds": 9.002138362,
-        "experiment_start_utc": "2026-12-10T15:47:38.919090+00:00",
-        "experiment_to_trace_pull_ms": 6676,
+        "end_to_end_seconds": 11.1283824,
+        "experiment_start_utc": "2026-12-10T18:20:46.805491+00:00",
+        "experiment_to_trace_pull_ms": 8019,
         "schema": "qnx-witness-timing-v1",
         "timed_card_retained_as": "witness_card.timed.png",
-        "verify_render_hash_ms": 2326.138362
+        "verify_render_hash_ms": 3109.3824
       },
       "client_verdict": {
         "errno": 3,
@@ -857,25 +857,25 @@
       "crash_frame": null,
       "reply_entry": null,
       "run": "safe1",
-      "server_pid": 3481618,
+      "server_pid": 3489808,
       "verdict": "PASS",
       "witness": {
         "capture_file": "safe1.kev.gz",
         "control_dropped": 0,
         "file": "safe1.kev",
-        "hex16": "1a0800003d717c8d1220350009000000",
+        "hex16": "1a0800009354bbb71040350009000000",
         "label": "KER_CALL:SIGNAL_KILL",
         "od_match": true,
-        "offset": 2282697,
-        "record_sha256": "f270c7ddf783a40b3cd2fe8b9dddcf5bbc46168b210d7520d8c22d2f86649998",
-        "records": 175438,
+        "offset": 2338745,
+        "record_sha256": "6135c9849bc3362617a2e2dc35aa7ca0d109ecf5be29a1b2e8d97a3a189292e7",
+        "records": 179376,
         "run": "safe1",
         "scoid": null,
-        "server_pid": 3481618,
-        "sha256": "8640e8ff85eea6969297b55431d6b5e87a4441685c35ae4b59557642e87e015f",
-        "size": 2809865,
+        "server_pid": 3489808,
+        "sha256": "5279fe9295145d001b47a74619bd4dec99d3edbe600146bbf2ea1223e073edbe",
+        "size": 2872873,
         "traceprinter_lines": [
-          "t:0xa78d7c713d CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3481618 signo:9"
+          "t:0xa4b7bb5493 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3489808 signo:9"
         ],
         "traceprinter_match": true
       }
@@ -883,16 +883,16 @@
     "stall1": {
       "approval_spec_hash": "e43e96d5e0b3aaa8e84cf5294237d5c515780a0bdb3f4449c2cbc45034667278",
       "boundary": {
-        "call_evidence": "call@0x414d0dfbb2 -> ret@0x414d0dfbb7: call   0x414d0df940 <MsgReceive@plt>",
-        "call_site": 280465636274,
-        "elapsed_ms": 1573,
+        "call_evidence": "call@0x101be14d43 -> ret@0x101be14d48: call   0x101be14a10 <MsgReceive@plt>",
+        "call_site": 69187226947,
+        "elapsed_ms": 1510,
         "ev": "boundary",
         "occurrence": 1,
         "pulses_skipped": 5,
         "rcvid": 4611967497699065859,
         "rcvid_hex": "0x4001000100000003",
-        "ret_pc": 280465636279,
-        "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+        "ret_pc": 69187226952,
+        "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
       },
       "bundle_timing": null,
       "client_verdict": {
@@ -925,30 +925,30 @@
       "reply_entry": {
         "ev": "reply_entry",
         "function": "MsgReply",
-        "pc": 396760246336,
+        "pc": 310852417600,
         "rcvid": 4611967497699065859,
         "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
       "run": "stall1",
-      "server_pid": 1863698,
+      "server_pid": 1863696,
       "verdict": "PASS",
       "witness": {
         "capture_file": "stall1.kev.gz",
         "control_dropped": 0,
         "file": "stall1.kev",
-        "hex16": "071c000015feb5120300010012701c00",
+        "hex16": "071c00004184d0650300010010701c00",
         "label": "COMM:SND_PULSE_UN",
         "od_match": true,
-        "offset": 2616107,
-        "record_sha256": "a561fec31c3cec1924bf5ae552f1ec35c8f6b472899342fa77ed18a696e6d232",
-        "records": 295180,
+        "offset": 2601467,
+        "record_sha256": "f337c713ca6c7f63111eacd6305e688594dedc30c8aadec9855e9c755d284291",
+        "records": 300339,
         "run": "stall1",
         "scoid": 65539,
-        "server_pid": 1863698,
-        "sha256": "49c0be9cf3b9b4af95f866f023e4dcb6efa13193a0538dc1c4fcd9442c575b3b",
-        "size": 4725739,
+        "server_pid": 1863696,
+        "sha256": "b9c4fdab10024e1123e8763b97174c28a95574583925133ae2e565fc871e7668",
+        "size": 4808283,
         "traceprinter_lines": [
-          "t:0x5412b5fe15 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010003 pid:1863698"
+          "t:0x4b65d08441 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010003 pid:1863696"
         ],
         "traceprinter_match": true
       }
@@ -982,7 +982,7 @@
     "receive_sites": [
       {
         "function": "MsgReceivev",
-        "line": 37,
+        "line": 40,
         "path": "sensor_echo.c",
         "source": "const int rcvid = MsgReceivev(attachment->chid, NULL, 0, &info);"
       }
@@ -990,7 +990,7 @@
     "reply_sites": [
       {
         "function": "MsgReplyv",
-        "line": 50,
+        "line": 53,
         "path": "sensor_echo.c",
         "source": "if (MsgReplyv(rcvid, EOK, &reply_iov, 1) == -1) {"
       }

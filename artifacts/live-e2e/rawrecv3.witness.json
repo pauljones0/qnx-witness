@@ -1,16 +1,16 @@
 {
   "approval_spec_hash": "6da0821bbfc4c1f742e6ebdbd9991b25be6de9fcc933a1f62b052bb0bee2de8e",
   "boundary": {
-    "call_evidence": "call@0x58316d8bb2 -> ret@0x58316d8bb7: call   0x58316d8940 <MsgReceive@plt>",
-    "call_site": 378786384818,
-    "elapsed_ms": 1600,
+    "call_evidence": "call@0x5a43a91d43 -> ret@0x5a43a91d48: call   0x5a43a91a10 <MsgReceive@plt>",
+    "call_site": 387682213187,
+    "elapsed_ms": 1202,
     "ev": "boundary",
     "occurrence": 1,
     "pulses_skipped": 5,
     "rcvid": 4611967497699065859,
     "rcvid_hex": "0x4001000100000003",
-    "ret_pc": 378786384823,
-    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+    "ret_pc": 387682213192,
+    "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
   },
   "client": "watchdog_probe",
   "client_path": "/proc/boot/watchdog_probe",
@@ -31,10 +31,10 @@
   },
   "detach": {
     "detach_error": null,
-    "elapsed_ms": 1813,
+    "elapsed_ms": 1413,
     "ev": "detached"
   },
-  "elapsed_ms": 7089,
+  "elapsed_ms": 6572,
   "expectation": "transport",
   "fault_injection_valid": true,
   "gate": "raw-receive",
@@ -49,17 +49,17 @@
     {
       "n": 1,
       "rcvid": 0,
-      "ret_pc": 378786384823
+      "ret_pc": 387682213192
     },
     {
       "n": 2,
       "rcvid": 0,
-      "ret_pc": 378786384823
+      "ret_pc": 387682213192
     },
     {
       "n": 3,
       "rcvid": 0,
-      "ret_pc": 378786384823
+      "ret_pc": 387682213192
     }
   ],
   "pulse_guard_holds": true,
@@ -79,11 +79,11 @@
       "value": 4098
     }
   ],
-  "recorded_utc": "2026-12-10T15:45:50Z",
+  "recorded_utc": "2026-12-10T18:18:53Z",
   "run": "rawrecv3",
   "server_alive_after": false,
   "server_chid": 1,
-  "server_pid": 1212434,
+  "server_pid": 1212432,
   "slay_rc": 1,
   "spec": {
     "actor": "planner_srv",
@@ -97,6 +97,6 @@
     "watchdog_reply_ms": 3000,
     "workload": "workloads/robot-safe-stop"
   },
-  "started_utc": "2026-12-10T15:45:43Z",
+  "started_utc": "2026-12-10T18:18:46Z",
   "verdict": "PASS"
 }

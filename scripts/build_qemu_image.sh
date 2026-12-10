@@ -7,6 +7,7 @@ qnx_root=${QNX_ROOT:-$HOME/qnx800}
 unset LD_LIBRARY_PATH
 # shellcheck disable=SC1091
 source "$qnx_root/qnxsdp-env.sh"
+export PATH="$qnx_root/host/common/bin:$qnx_root/host/linux/x86_64/usr/bin:/usr/bin:/bin"
 name=qnx-witness
 image="$scratch/image/$name"
 mkdir -p "$image/local/snippets"

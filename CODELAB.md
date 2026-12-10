@@ -23,6 +23,7 @@ The experiment definitions live in `workload.witness.json`; the MCP server does 
 ```bash
 bin/qnx-witness index --workspace workloads/robot-safe-stop
 bin/qnx-witness index --workspace workloads/vault-resmgr
+bin/qnx-witness index examples/sensor_echo --secpol=secure
 bin/qnx-witness index --workspace examples/sensor_echo --secpol=secure
 ```
 
@@ -42,7 +43,7 @@ Look for `"execution_permitted": false` and `"fail_closed": true`. The cited abi
 scripts/build_targets.sh "$scratch"
 ```
 
-The log at `$scratch/logs/build_dualarch.txt` contains both `qcc -Vgcc_ntox86_64` and `qcc -Vgcc_ntoaarch64le`, always with `-std=c11 -Wall -Wextra -Werror`. `planner_srv.c` statically asserts that `sizeof(struct _pulse) == 24` and checks `SCHED_SPORADIC` at runtime. ARM execution is not part of this lab.
+The log at `$scratch/logs/build_dualarch.txt` contains both `qcc -Vgcc_ntox86_64` and `qcc -Vgcc_ntoaarch64le`, always with `-std=c11 -Wall -Wextra -Werror`. The planner, vault service, and both sensor sources statically assert that `sizeof(struct _pulse) == 24`. Before attaching its name, the planner calls `sched_setscheduler(0, SCHED_SPORADIC, &param)` with priority 20, low priority 10, eight replenishments, a one-second period, and a 100 ms initial budget. It exits unless `sched_getscheduler(0)` confirms `SCHED_SPORADIC`; a live server logs `PLANNER_SCHED policy=4 sporadic=1`. ARM execution is not part of this lab.
 
 Review the organic defect in `actuator_ctl.c`: `cfg` starts as `NULL`; an unreplied `MsgSend` leaves it unchanged, and the ordinary apply path reads `cfg->torque`. Review `patches/safe_stop.patch` separately. There is no prebuilt repaired client.
 
@@ -55,7 +56,7 @@ ssh-keygen -q -t ed25519 -N '' -f "$scratch/ssh/id_ed25519"
 scripts/build_qemu_image.sh "$scratch" "$scratch/ssh/id_ed25519.pub"
 ```
 
-The builder uses `mkqnximage --clean --secpol=no` for this disposable debugging guest. That setting makes the experiment setup visible rather than hiding a policy denial. The private key and images remain in the runtime directory.
+The builder uses `mkqnximage --clean --secpol=no` for this disposable debugging guest with `PATH` restricted to the QNX host tools and `/usr/bin:/bin`, so unrelated host tool directories do not enter the build transcript. That policy setting makes the experiment setup visible rather than hiding a policy denial. The private key and images remain in the runtime directory.
 
 ## 5. Run the complete live MCP session
 
@@ -116,7 +117,7 @@ bin/qnx-witness diff --run-dir artifacts/live-e2e
 
 `demo_timing.json` measures experiment start through the fault, fast trace stop/SCP pull, byte verification, first Witness Card SVG/PNG, and timed-file hashing. The measured value must be greater than zero and less than 15.0 seconds. `witness_card.timed.png` retains that first render. The final `witness_card.png` displays the measured value afterward; it does not retroactively change the timed pass.
 
-The SVG has separate control/fault lanes, distinct receive IDs, both populated stall panels, the complete crash PC/file-VMA/source citation, and the exact capture filename and byte offset. The PNG renderer is run twice and compared byte-for-byte.
+The SVG has separate control/fault lanes, distinct receive IDs, the symbolic and hexadecimal `ret_site`, both populated stall panels, explicit `COMM:SND_PULSE_UN/7` resource-manager evidence, the complete crash PC/file-VMA/source citation, and the exact capture filename and byte offset. The PNG renderer is run twice and compared byte-for-byte.
 
 `witness.pcapng` contains one SHB 1.0, one IDB with `LINKTYPE_USER0=147` and snaplen 16, and one 16-byte EPB per verified witness. To use the Lua dissector, install `tools/wireshark/qnx_witness.lua` in your personal Wireshark plugins directory and open the PCAPNG. It registers `wtap.USER0` (`45`) and decodes fields little-endian with `subtree:add_le(...)`.
 
@@ -130,11 +131,11 @@ Shut down the live guest before this step; neither command uses it.
 bin/qnx-witness verify artifacts/live-e2e
 bin/qnx-witness replay artifacts/live-e2e
 (cd artifacts/live-e2e && sha256sum -c SHA256SUMS)
-/usr/bin/python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -m unittest discover -s tests -v
 scripts/preflight_check.py
 ```
 
-Verification checks the complete manifest, raw compressed captures, offsets and record hashes, PCAPNG byte equality, application outcomes, core frame, timing, and PNG identity. Replay reevaluates each deterministic oracle without generating a replacement verdict.
+Verification checks the complete manifest, raw compressed captures, offsets and record hashes, PCAPNG byte equality, application outcomes, core frame, timing, and PNG identity. Replay reevaluates each deterministic oracle without generating a replacement verdict, renders `witness_card.svg` to a temporary PNG through `env -u LD_LIBRARY_PATH /usr/bin/rsvg-convert`, and requires exact equality with `witness_card.png`.
 
 All results are scoped to this QNX 8.0 x86_64 QEMU TCG configuration, consistent with QNX §4.6(i). No cross-operating-system comparison or benchmark is made.
 

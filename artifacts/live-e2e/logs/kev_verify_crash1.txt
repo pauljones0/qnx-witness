@@ -1,11 +1,11 @@
 capture=crash1.kev
-decompressed_sha256=38125f92423c67f1146ed376cc687970e47d5a1cb4be5a2888020b8c0ad1e9e3
+decompressed_sha256=ed8a52e9757da4aadbc3baab4af55f5ad2b7c9497d843ddc06ee0458cf019339
 events_offset=2859
-records=189575
+records=191279
 _TRACE_CONTROL_DROPPED=0
-witness_offset=2324811
+witness_offset=2337995
 label=KER_CALL:SIGNAL_KILL
-hex16=1a08000084cd8c7412702e0009000000
+hex16=1a08000056069fc310702e0009000000
 od_match=True
 traceprinter_match=True
-t:0x9a748ccd84 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043346 signo:9
+t:0x94c39f0656 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:3043344 signo:9

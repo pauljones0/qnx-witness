@@ -1,15 +1,15 @@
 {
   "approval_spec_hash": "d59e29acb3ddd94ca18e3736dad5481766517874a9965f865d093b7b1acac5ff",
   "boundary": {
-    "call_evidence": "call@0x33c488c84e -> ret@0x33c488c853: call   0x33c486cc50 <MsgReceive@plt>",
-    "call_site": 222340630606,
-    "elapsed_ms": 5624,
+    "call_evidence": "call@0x5ede63184e -> ret@0x5ede631853: call   0x5ede611c50 <MsgReceive@plt>",
+    "call_site": 407457962062,
+    "elapsed_ms": 5201,
     "ev": "boundary",
     "occurrence": 2,
     "pulses_skipped": 1,
     "rcvid": 4612811922629197825,
     "rcvid_hex": "0x4004000100000001",
-    "ret_pc": 222340630611,
+    "ret_pc": 407457962067,
     "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
   },
   "client": "vault_client",
@@ -28,10 +28,10 @@
   },
   "detach": {
     "detach_error": null,
-    "elapsed_ms": 10728,
+    "elapsed_ms": 10269,
     "ev": "detached"
   },
-  "elapsed_ms": 17467,
+  "elapsed_ms": 16219,
   "fault_injection_valid": true,
   "gate": "resmgr-stall",
   "kev": "resmgr_stall1.kev",
@@ -39,17 +39,17 @@
     "the unmodified resource manager reached filtered MsgReplyv and the read completed or timed out"
   ],
   "oracle_verdict": "PASS",
-  "recorded_utc": "2026-12-10T15:47:21Z",
+  "recorded_utc": "2026-12-10T18:20:26Z",
   "reply_callsite": {
     "breakpoints": [
       {
-        "addr": 222340675648,
+        "addr": 407458007104,
         "condition": "(long long)$rdi == 4612811922629197825",
         "function": "MsgReply",
         "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
       },
       {
-        "addr": 222340675744,
+        "addr": 407458007200,
         "condition": "(long long)$rdi == 4612811922629197825",
         "function": "MsgReplyv",
         "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
@@ -62,7 +62,7 @@
   "reply_entry": {
     "ev": "reply_entry",
     "function": "MsgReplyv",
-    "pc": 222340675744,
+    "pc": 407458007200,
     "rcvid": 4612811922629197825,
     "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
   },

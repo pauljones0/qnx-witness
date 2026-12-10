@@ -1,11 +1,11 @@
 capture=resmgr_stall1.kev
-decompressed_sha256=a6ea767c90fcab670d42e9445e05136749076215c88ee45c5064fb8786a4f93a
+decompressed_sha256=fc437b9b57652b16d3e45e7901fcbef0ceeae41e1a30730d9b8e660674670969
 events_offset=2873
-records=297042
+records=292991
 _TRACE_CONTROL_DROPPED=0
-witness_offset=2605065
+witness_offset=2603641
 label=COMM:SND_PULSE_UN
-hex16=071c0000d14301cc0100010014102a00
+hex16=071c0000631ea7050100010014102a00
 od_match=True
 traceprinter_match=True
-t:0x8bcc0143d1 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010001 pid:2756628
+t:0x8705a71e63 CPU:00 COMM            :SND_PULSE_UN       scoid:0x00010001 pid:2756628

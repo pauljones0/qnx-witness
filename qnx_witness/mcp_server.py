@@ -96,6 +96,26 @@ def _guest_upload_path(value: Any) -> str:
     return value
 
 
+def _patch_target(manifest: dict[str, Any]) -> str:
+    target = safe_relative_path(manifest.get("patch_target"), suffixes=(".c",))
+    if "/" in target:
+        raise ValueError("patch target must be a basename")
+    return target
+
+
+def _manifest_text(manifest: dict[str, Any], key: str) -> str:
+    value = manifest.get(key)
+    if not isinstance(value, str) or not value.strip() or len(value) > 2000:
+        raise ValueError(f"manifest {key} must be a non-empty bounded string")
+    return value
+
+
+def _public_error(exc: Exception) -> str:
+    if isinstance(exc, FileNotFoundError):
+        return "required evidence or resource is unavailable"
+    return live.scrub_text(str(exc))[:2000]
+
+
 class WitnessServer:
     def __init__(self, *, run_dir: str | Path | None = None,
                  approval_path: str | Path | None = None,
@@ -117,9 +137,13 @@ class WitnessServer:
         self.current_plan = None
 
     def log(self, direction: str, value: Any) -> None:
-        clean = live.scrub_text(json.dumps(redact(value), sort_keys=True, ensure_ascii=True))
+        try:
+            clean = live.scrub_text(json.dumps(redact(value), sort_keys=True, ensure_ascii=True))
+            message = json.loads(clean)
+        except (RecursionError, TypeError, ValueError):
+            message = {"status": "unloggable content omitted"}
         self.session.write(json.dumps({"utc": _utc(), "direction": direction,
-                                       "message": json.loads(clean)}) + "\n")
+                                       "message": message}) + "\n")
 
     def close(self) -> None:
         if self.guest is not None:
@@ -307,6 +331,7 @@ class WitnessServer:
             if self.build_receipt is None:
                 raise RuntimeError("fresh build receipt is absent")
             record["rebuild_sha256"] = self.build_receipt["sha256"]
+        record = live.sanitize_paths(record)
         write_json(self.run / f"{run}.witness.json", record)
         verification = self._verify_and_compress(record)
         timing = None
@@ -326,18 +351,20 @@ class WitnessServer:
         sandbox.mkdir(parents=True, exist_ok=True)
         source = contained_path(manifest["_directory"], safe_relative_path(manifest.get("patch_source"), suffixes=(".c",)))
         patch = contained_path(manifest["_directory"], safe_relative_path(manifest.get("patch"), suffixes=(".patch",)))
-        output = contained_path(sandbox, "actuator_ctl.c", suffixes=(".c",))
-        dry_output = contained_path(sandbox, "actuator_ctl.dry.c", suffixes=(".c",))
+        target = _patch_target(manifest)
+        output = contained_path(sandbox, target, suffixes=(".c",))
+        dry_output = contained_path(sandbox, f"{Path(target).stem}.dry.c", suffixes=(".c",))
         base = ["patch", "--batch", "--silent"]
         dry = subprocess.run(base + ["--dry-run", "--output=" + str(dry_output), str(source), str(patch)],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              timeout=30, shell=False)
         if dry.returncode != 0:
             raise ValueError("patch dry-run failed: " + dry.stdout[-1000:])
-        actual = subprocess.run(base + ["--output=" + str(output, ), str(source), str(patch)],
+        actual = subprocess.run(base + ["--output=" + str(output), str(source), str(patch)],
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                 timeout=30, shell=False)
-        if actual.returncode != 0 or "ACTUATOR_SAFE" not in output.read_text(encoding="utf-8"):
+        marker = _manifest_text(manifest, "patch_oracle")
+        if actual.returncode != 0 or marker not in output.read_text(encoding="utf-8"):
             raise ValueError("patch application failed: " + actual.stdout[-1000:])
         dry_output.unlink(missing_ok=True)
         receipt = {"schema": "qnx-witness-patch-v1", "sandbox": sandbox_rel,
@@ -350,7 +377,10 @@ class WitnessServer:
     def rebuild_upload(self, arguments: dict[str, Any]) -> dict[str, Any]:
         manifest, experiment, spec_hash = self.authorize(arguments, "rebuild_upload")
         sandbox = contained_path(self.run, safe_relative_path(arguments.get("sandbox")))
-        source = contained_path(sandbox, "actuator_ctl.c", suffixes=(".c",))
+        target = _patch_target(manifest)
+        if not sandbox.is_dir():
+            raise ValueError("apply the reviewed patch in this sandbox before rebuilding")
+        source = contained_path(sandbox, target, suffixes=(".c",))
         if not source.is_file():
             raise ValueError("apply the reviewed patch in this sandbox before rebuilding")
         output_name = manifest.get("rebuild_output")
@@ -380,7 +410,7 @@ class WitnessServer:
         subprocess.run(upload, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        timeout=90, shell=False)
         live.ssh_run([f"chmod 755 {remote}"], timeout_s=20)
-        returned = self.run / "logs" / "uploaded_actuator_ctl"
+        returned = self.run / "logs" / f"uploaded_{output_name}"
         download = upload[:-2] + [f"root@127.0.0.1:{remote}", str(returned)]
         subprocess.run(download, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        timeout=90, shell=False)
@@ -389,7 +419,7 @@ class WitnessServer:
             raise ValueError("uploaded binary SHA-256 differs after download")
         self.uploaded = True
         self.build_receipt = {"schema": "qnx-witness-rebuild-v1", "compiler": "qcc -Vgcc_ntox86_64",
-                              "flags": "-Wall -Wextra -Werror", "source": "actuator_ctl.c",
+                              "flags": "-Wall -Wextra -Werror", "source": target,
                               "output": output_name, "remote": remote, "sha256": host_hash,
                               "scp_upload_verified_by_download": True, "spec_hash": spec_hash,
                               "verdict": "PASS"}
@@ -425,11 +455,15 @@ class WitnessServer:
         same_spec = (crash["spec"] == safe["spec"]
                      and crash.get("approval_spec_hash") == safe.get("approval_spec_hash")
                      and canonical_hash(crash["spec"]) == crash.get("approval_spec_hash"))
+        workload = safe_relative_path(crash["spec"].get("workload"))
+        if safe_relative_path(safe["spec"].get("workload")) != workload:
+            raise ValueError("witness diff requires records from one workload")
+        manifest = load_manifest(contained_path(self.root, f"{workload}/workload.witness.json"))
         diff = {"schema": "qnx-witness-diff-v1", "baseline_run": baseline,
                 "patched_run": repaired, "same_spec": same_spec,
                 "spec_hash": crash.get("approval_spec_hash"),
-                "organic_bug": "MsgSend ESRCH leaves cfg=NULL; ordinary actuator apply dereferences cfg->torque",
-                "reviewed_patch": "safe_stop.patch returns ACTUATOR_SAFE torque=0.0 on ESRCH",
+                "organic_bug": _manifest_text(manifest, "organic_bug"),
+                "reviewed_patch": _manifest_text(manifest, "reviewed_patch"),
                 "baseline": {"verdict": crash["verdict"], "client_verdict": crash["client_verdict"],
                              "core": crash.get("core"), "complete_crash_frame": crash.get("crash_frame")},
                 "patched": {"verdict": safe["verdict"], "client_verdict": safe["client_verdict"]},
@@ -478,6 +512,13 @@ class WitnessServer:
         name = params["name"]
         if name not in TOOLS:
             raise LookupError(name)
+        schema = TOOLS[name]["inputSchema"]
+        known = set(schema["properties"])
+        unknown = set(arguments) - known
+        missing = set(schema.get("required", [])) - set(arguments)
+        if unknown or missing:
+            raise ValueError(f"invalid tool arguments; missing={sorted(missing)} "
+                             f"unknown={sorted(unknown)}")
         handlers = {"witness_probe": lambda: self.probe(),
                     "witness_index": lambda: self.index(arguments),
                     "witness_plan": lambda: self.plan(arguments),
@@ -485,7 +526,7 @@ class WitnessServer:
                     "witness_observe": lambda: self.observe(arguments),
                     "witness_apply_patch": lambda: self.apply_patch(arguments),
                     "witness_rebuild_upload": lambda: self.rebuild_upload(arguments),
-                    "witness_diff": lambda: self.make_diff(**arguments),
+                    "witness_diff": lambda: self.make_diff(arguments["baseline"], arguments["repaired"]),
                     "witness_export": lambda: self.export()}
         return _json_content(handlers[name]())
 
@@ -535,11 +576,14 @@ class WitnessServer:
             if notification:
                 return None
             return {"jsonrpc": "2.0", "id": request_id, "result": result}
-        except LookupError as exc:
+        except LookupError:
             code = -32601 if request.get("method") != "tools/call" else -32602
-            error = {"code": code, "message": f"Unknown method or tool: {exc.args[0]}"}
+            error = {"code": code, "message": "Unknown method or tool"}
         except (ValueError, KeyError, FileNotFoundError, RuntimeError, subprocess.CalledProcessError) as exc:
-            error = {"code": -32602, "message": str(exc)[:2000]}
+            message = _public_error(exc).replace(str(self.run), "<run>")
+            error = {"code": -32602, "message": message}
+        except Exception:
+            error = {"code": -32603, "message": "Internal server error"}
         if notification:
             return None
         return {"jsonrpc": "2.0", "id": request_id, "error": error}
@@ -549,7 +593,7 @@ class WitnessServer:
             for line in sys.stdin:
                 try:
                     request = json.loads(line)
-                except (json.JSONDecodeError, UnicodeDecodeError):
+                except (json.JSONDecodeError, UnicodeDecodeError, RecursionError):
                     response = {"jsonrpc": "2.0", "id": None,
                                 "error": {"code": -32700, "message": "Parse error"}}
                     self.log("response", response)

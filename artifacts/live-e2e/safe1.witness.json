@@ -1,16 +1,16 @@
 {
   "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
   "boundary": {
-    "call_evidence": "call@0x36af9f8bb2 -> ret@0x36af9f8bb7: call   0x36af9f8940 <MsgReceive@plt>",
-    "call_site": 234874702770,
-    "elapsed_ms": 1418,
+    "call_evidence": "call@0x354394fd43 -> ret@0x354394fd48: call   0x354394fa10 <MsgReceive@plt>",
+    "call_site": 228767104323,
+    "elapsed_ms": 1624,
     "ev": "boundary",
     "occurrence": 1,
     "pulses_skipped": 5,
     "rcvid": 4611967497699065859,
     "rcvid_hex": "0x4001000100000003",
-    "ret_pc": 234874702775,
-    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+    "ret_pc": 228767104328,
+    "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
   },
   "client": "actuator_ctl",
   "client_path": "/data/var/tmp/actuator_ctl",
@@ -31,10 +31,10 @@
   },
   "detach": {
     "detach_error": null,
-    "elapsed_ms": 1719,
+    "elapsed_ms": 1928,
     "ev": "detached"
   },
-  "elapsed_ms": 6676,
+  "elapsed_ms": 8019,
   "expectation": "repaired",
   "fault_injection_valid": true,
   "gate": "raw-receive",
@@ -49,17 +49,17 @@
     {
       "n": 1,
       "rcvid": 0,
-      "ret_pc": 234874702775
+      "ret_pc": 228767104328
     },
     {
       "n": 2,
       "rcvid": 0,
-      "ret_pc": 234874702775
+      "ret_pc": 228767104328
     },
     {
       "n": 3,
       "rcvid": 0,
-      "ret_pc": 234874702775
+      "ret_pc": 228767104328
     }
   ],
   "pulse_guard_holds": true,
@@ -79,12 +79,12 @@
       "value": 4098
     }
   ],
-  "rebuild_sha256": "122c6d4eaf0851ba533db406239fdf810839a724f88456de3747ec281f93ca33",
-  "recorded_utc": "2026-12-10T15:47:45Z",
+  "rebuild_sha256": "76d2c312321ae556768e8ce1911cb57092de2d8758d8213b773b8dbd9fb7b8cc",
+  "recorded_utc": "2026-12-10T18:20:54Z",
   "run": "safe1",
   "server_alive_after": false,
   "server_chid": 1,
-  "server_pid": 3481618,
+  "server_pid": 3489808,
   "slay_rc": 1,
   "spec": {
     "actor": "planner_srv",
@@ -98,6 +98,6 @@
     "watchdog_reply_ms": 3000,
     "workload": "workloads/robot-safe-stop"
   },
-  "started_utc": "2026-12-10T15:47:38Z",
+  "started_utc": "2026-12-10T18:20:46Z",
   "verdict": "PASS"
 }

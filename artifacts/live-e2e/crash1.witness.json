@@ -1,16 +1,16 @@
 {
   "approval_spec_hash": "29ecffa7f77ed13c8e4d57546650082df3281526936edae2aa7db7b6b940ee54",
   "boundary": {
-    "call_evidence": "call@0x517d068bb2 -> ret@0x517d068bb7: call   0x517d068940 <MsgReceive@plt>",
-    "call_site": 349989931954,
-    "elapsed_ms": 1714,
+    "call_evidence": "call@0x3ef0cf3d43 -> ret@0x3ef0cf3d48: call   0x3ef0cf3a10 <MsgReceive@plt>",
+    "call_site": 270328085827,
+    "elapsed_ms": 1729,
     "ev": "boundary",
     "occurrence": 1,
     "pulses_skipped": 5,
     "rcvid": 4611967497699065859,
     "rcvid_hex": "0x4001000100000003",
-    "ret_pc": 349989931959,
-    "ret_symbol": "main + 278 in section .text of <scratch>/build/planner_srv"
+    "ret_pc": 270328085832,
+    "ret_symbol": "main + 471 in section .text of <build>/planner_srv"
   },
   "client": "actuator_ctl",
   "client_path": "/proc/boot/actuator_ctl",
@@ -31,10 +31,10 @@
   },
   "core": {
     "bytes": 1658880,
-    "gzip_sha256": "befe8b25c4969b4159d475e3ae55e8242131bc109c79e3a5f60f738eeabc33a0",
+    "gzip_sha256": "46a835ea27bc0d6f29450803be16b006807efa850f89416920805bad665afe34",
     "local": "crash1.core.gz",
     "remote": "/data/var/dumper/actuator_ctl.core",
-    "sha256": "deb152af1a33e74f95a1ff217427fd4fc299b09f3f2c53d5dab2d1c5e2d305bd"
+    "sha256": "4cb946a9df1565da5cfe70491f1b29fe2c963a3889f561d4d5deabdff9f698a2"
   },
   "crash_frame": {
     "addr2line": {
@@ -47,13 +47,13 @@
     "file_main_vma": 2689,
     "file_vma": 3089,
     "gdb_log": "logs/crash1.core.gdb.txt",
-    "load_base": 252294975488,
-    "load_base_hex": "0x3abdf3d000",
+    "load_base": 112427081728,
+    "load_base_hex": "0x1a2d2d2000",
     "main_offset": 400,
     "rax": 0,
-    "runtime_main": 252294978177,
-    "runtime_pc": 252294978577,
-    "runtime_pc_hex": "0x3abdf3dc11",
+    "runtime_main": 112427084417,
+    "runtime_pc": 112427084817,
+    "runtime_pc_hex": "0x1a2d2d2c11",
     "signal": 11,
     "source": "actuator_ctl.c:64",
     "tools": {
@@ -68,7 +68,7 @@
     "elapsed_ms": 2035,
     "ev": "detached"
   },
-  "elapsed_ms": 6968,
+  "elapsed_ms": 7922,
   "expectation": "defective",
   "fault_injection_valid": true,
   "gate": "raw-receive",
@@ -83,17 +83,17 @@
     {
       "n": 1,
       "rcvid": 0,
-      "ret_pc": 349989931959
+      "ret_pc": 270328085832
     },
     {
       "n": 2,
       "rcvid": 0,
-      "ret_pc": 349989931959
+      "ret_pc": 270328085832
     },
     {
       "n": 3,
       "rcvid": 0,
-      "ret_pc": 349989931959
+      "ret_pc": 270328085832
     }
   ],
   "pulse_guard_holds": true,
@@ -113,11 +113,11 @@
       "value": 4098
     }
   ],
-  "recorded_utc": "2026-12-10T15:47:32Z",
+  "recorded_utc": "2026-12-10T18:20:38Z",
   "run": "crash1",
   "server_alive_after": false,
   "server_chid": 1,
-  "server_pid": 3043346,
+  "server_pid": 3043344,
   "slay_rc": 1,
   "spec": {
     "actor": "planner_srv",
@@ -131,6 +131,6 @@
     "watchdog_reply_ms": 3000,
     "workload": "workloads/robot-safe-stop"
   },
-  "started_utc": "2026-12-10T15:47:25Z",
+  "started_utc": "2026-12-10T18:20:30Z",
   "verdict": "FAIL"
 }

@@ -6,60 +6,60 @@
 [CHOREO] gdb: handle SIGTERM nostop noprint pass
 [CHOREO] gdb: file <build>/vault_service
 Loading libc++ pretty-printers.
-[CHOREO] gdb: target qnx 127.0.0.1:48031
+[CHOREO] gdb: target qnx 127.0.0.1:48041
 Remote target is little-endian
 [CHOREO] gdb: attach 2756628
 MsgReceive () at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReceive.S:12
 warning: 12	/builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReceive.S: No such file or directory
-[CHOREO] emit {"ev": "attached", "pid": 2756628, "elapsed_ms": 480}
+[CHOREO] emit {"ev": "attached", "pid": 2756628, "elapsed_ms": 469}
 
 [STOP] after_attach
 [CHOREO] gdb: x/i $pc
-=> 0x33c48976fd <MsgReceive+13>:	ret
+=> 0x5ede63c6fd <MsgReceive+13>:	ret
 [CHOREO] gdb: info symbol $pc
 MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
 $1 = 14
-[CHOREO] emit {"ev": "attach_stop", "pc": 222340675325, "rsp": 129622186200, "ret_site": 222340630611, "pc_symbol": "MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "ret_site_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
-[CHOREO] gdb: x/2i 222340675325
-=> 0x33c48976fd <MsgReceive+13>:	ret
-   0x33c48976fe <MsgReceive+14>:	mov    %rax,%rdi
-[CHOREO] gdb: x/2i 222340630606
-   0x33c488c84e <dispatch_block_chid+142>:	call   0x33c486cc50 <MsgReceive@plt>
-   0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
-[CHOREO] gdb: break *222340630606
-Breakpoint 1 at 0x33c488c84e: file /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h, line 546.
-[CHOREO] emit {"ev": "callsite_armed", "call_site": 222340630606, "ret_site": 222340630611, "evidence": "call@0x33c488c84e -> ret@0x33c488c853: call   0x33c486cc50 <MsgReceive@plt>", "stub_symbol": "MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "ret_site_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "note": "ret_site comes from *(uint64_t *)$rsp at entry; every receive uses that captured address, independent of call encoding"}
-[CHOREO] gdb: tbreak *222340630611
-Temporary breakpoint 2 at 0x33c488c853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
+[CHOREO] emit {"ev": "attach_stop", "pc": 407458006781, "rsp": 120026319272, "ret_site": 407457962067, "pc_symbol": "MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "ret_site_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
+[CHOREO] gdb: x/2i 407458006781
+=> 0x5ede63c6fd <MsgReceive+13>:	ret
+   0x5ede63c6fe <MsgReceive+14>:	mov    %rax,%rdi
+[CHOREO] gdb: x/2i 407457962062
+   0x5ede63184e <dispatch_block_chid+142>:	call   0x5ede611c50 <MsgReceive@plt>
+   0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+[CHOREO] gdb: break *407457962062
+Breakpoint 1 at 0x5ede63184e: file /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h, line 546.
+[CHOREO] emit {"ev": "callsite_armed", "call_site": 407457962062, "ret_site": 407457962067, "evidence": "call@0x5ede63184e -> ret@0x5ede631853: call   0x5ede611c50 <MsgReceive@plt>", "stub_symbol": "MsgReceive + 13 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "ret_site_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "note": "ret_site comes from *(uint64_t *)$rsp at entry; every receive uses that captured address, independent of call encoding"}
+[CHOREO] gdb: tbreak *407457962067
+Temporary breakpoint 2 at 0x5ede631853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
 [CHOREO] gdb: continue
 
-Temporary breakpoint 2, 0x00000033c488c853 in dispatch_block_chid (ctp=0x33c48f5940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
+Temporary breakpoint 2, 0x0000005ede631853 in dispatch_block_chid (ctp=0x5ede69a940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
 warning: 177	/builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c: No such file or directory
 
 [STOP] inflight_receive_return
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
 $2 = 4611686022722355201
-[CHOREO] emit {"ev": "entry_hit", "phase": "control", "ret_site": 222340630611}
+[CHOREO] emit {"ev": "entry_hit", "phase": "control", "ret_site": 407457962067}
 [CHOREO] emit {"ev": "control_receive", "remaining": 2, "rcvid": 4611686022722355201}
 [CHOREO] gdb: continue
 
-Breakpoint 1, 0x00000033c488c84e in MsgReceive (__info=0x33c48f5948 <__main_arena+2504>, __bytes=2088, __msg=0x33c48f59e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
+Breakpoint 1, 0x0000005ede63184e in MsgReceive (__info=0x5ede69a948 <__main_arena+2504>, __bytes=2088, __msg=0x5ede69a9e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
 warning: 546	/builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h: No such file or directory
-[CHOREO] gdb: tbreak *222340630611
-Temporary breakpoint 3 at 0x33c488c853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
+[CHOREO] gdb: tbreak *407457962067
+Temporary breakpoint 3 at 0x5ede631853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
 [CHOREO] gdb: continue
 
-Temporary breakpoint 3, 0x00000033c488c853 in dispatch_block_chid (ctp=0x33c48f5940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
+Temporary breakpoint 3, 0x0000005ede631853 in dispatch_block_chid (ctp=0x5ede69a940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
 warning: 177	/builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c: No such file or directory
 
 [STOP] receive_return
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
@@ -67,18 +67,18 @@ $3 = 4611967497699065857
 [CHOREO] emit {"ev": "control_receive", "remaining": 1, "rcvid": 4611967497699065857}
 [CHOREO] gdb: continue
 
-Breakpoint 1, 0x00000033c488c84e in MsgReceive (__info=0x33c48f5948 <__main_arena+2504>, __bytes=2088, __msg=0x33c48f59e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
+Breakpoint 1, 0x0000005ede63184e in MsgReceive (__info=0x5ede69a948 <__main_arena+2504>, __bytes=2088, __msg=0x5ede69a9e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
 warning: 546	/builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h: No such file or directory
-[CHOREO] gdb: tbreak *222340630611
-Temporary breakpoint 4 at 0x33c488c853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
+[CHOREO] gdb: tbreak *407457962067
+Temporary breakpoint 4 at 0x5ede631853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
 [CHOREO] gdb: continue
 
-Temporary breakpoint 4, 0x00000033c488c853 in dispatch_block_chid (ctp=0x33c48f5940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
+Temporary breakpoint 4, 0x0000005ede631853 in dispatch_block_chid (ctp=0x5ede69a940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
 warning: 177	/builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c: No such file or directory
 
 [STOP] receive_return
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
@@ -86,19 +86,19 @@ $4 = 4612248972675776513
 [CHOREO] emit {"ev": "control_receive", "remaining": 0, "rcvid": 4612248972675776513}
 [CHOREO] gdb: continue
 
-Breakpoint 1, 0x00000033c488c84e in MsgReceive (__info=0x33c48f5948 <__main_arena+2504>, __bytes=2088, __msg=0x33c48f59e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
+Breakpoint 1, 0x0000005ede63184e in MsgReceive (__info=0x5ede69a948 <__main_arena+2504>, __bytes=2088, __msg=0x5ede69a9e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
 warning: 546	/builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h: No such file or directory
 [CHOREO] emit {"ev": "phase_switched", "phase": "experiment"}
-[CHOREO] gdb: tbreak *222340630611
-Temporary breakpoint 5 at 0x33c488c853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
+[CHOREO] gdb: tbreak *407457962067
+Temporary breakpoint 5 at 0x5ede631853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
 [CHOREO] gdb: continue
 
-Temporary breakpoint 5, 0x00000033c488c853 in dispatch_block_chid (ctp=0x33c48f5940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
+Temporary breakpoint 5, 0x0000005ede631853 in dispatch_block_chid (ctp=0x5ede69a940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
 warning: 177	/builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c: No such file or directory
 
 [STOP] receive_return
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
@@ -106,79 +106,79 @@ $5 = 0
 
 [STOP] pulse_skip_1
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
 $6 = 0
-[CHOREO] emit {"ev": "pulse_skip", "n": 1, "rcvid": 0, "ret_pc": 222340630611}
+[CHOREO] emit {"ev": "pulse_skip", "n": 1, "rcvid": 0, "ret_pc": 407457962067}
 [CHOREO] gdb: continue
 
-Breakpoint 1, 0x00000033c488c84e in MsgReceive (__info=0x33c48f5948 <__main_arena+2504>, __bytes=2088, __msg=0x33c48f59e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
+Breakpoint 1, 0x0000005ede63184e in MsgReceive (__info=0x5ede69a948 <__main_arena+2504>, __bytes=2088, __msg=0x5ede69a9e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
 warning: 546	/builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h: No such file or directory
-[CHOREO] gdb: tbreak *222340630611
-Temporary breakpoint 6 at 0x33c488c853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
+[CHOREO] gdb: tbreak *407457962067
+Temporary breakpoint 6 at 0x5ede631853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
 [CHOREO] gdb: continue
 
-Temporary breakpoint 6, 0x00000033c488c853 in dispatch_block_chid (ctp=0x33c48f5940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
+Temporary breakpoint 6, 0x0000005ede631853 in dispatch_block_chid (ctp=0x5ede69a940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
 warning: 177	/builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c: No such file or directory
 
 [STOP] receive_return
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
 $7 = 4612530447652487169
-[CHOREO] emit {"ev": "receive_return", "occurrence": 1, "rcvid": 4612530447652487169, "ret_pc": 222340630611, "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
+[CHOREO] emit {"ev": "receive_return", "occurrence": 1, "rcvid": 4612530447652487169, "ret_pc": 407457962067, "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
 [CHOREO] gdb: continue
 
-Breakpoint 1, 0x00000033c488c84e in MsgReceive (__info=0x33c48f5948 <__main_arena+2504>, __bytes=2088, __msg=0x33c48f59e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
+Breakpoint 1, 0x0000005ede63184e in MsgReceive (__info=0x5ede69a948 <__main_arena+2504>, __bytes=2088, __msg=0x5ede69a9e8 <__main_arena+2664>, __chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
 warning: 546	/builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h: No such file or directory
-[CHOREO] gdb: tbreak *222340630611
-Temporary breakpoint 7 at 0x33c488c853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
+[CHOREO] gdb: tbreak *407457962067
+Temporary breakpoint 7 at 0x5ede631853: file /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c, line 177.
 [CHOREO] gdb: continue
 
-Temporary breakpoint 7, 0x00000033c488c853 in dispatch_block_chid (ctp=0x33c48f5940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
+Temporary breakpoint 7, 0x0000005ede631853 in dispatch_block_chid (ctp=0x5ede69a940 <__main_arena+2496>, chid=1) at /builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c:177
 warning: 177	/builds/workspace/qnxos_be-800/code/lib/c/dispatch/dispatch.c: No such file or directory
 
 [STOP] receive_return
 [CHOREO] gdb: x/i $pc
-=> 0x33c488c853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
+=> 0x5ede631853 <dispatch_block_chid+147>:	mov    %rax,(%rbx)
 [CHOREO] gdb: info symbol $pc
 dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
 $8 = 4612811922629197825
-[CHOREO] emit {"ev": "receive_return", "occurrence": 2, "rcvid": 4612811922629197825, "ret_pc": 222340630611, "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
+[CHOREO] emit {"ev": "receive_return", "occurrence": 2, "rcvid": 4612811922629197825, "ret_pc": 407457962067, "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
 
 ===== WITNESS:receive-return rcvid=4612811922629197825 occurrence=2 =====
-[CHOREO] emit {"ev": "boundary", "occurrence": 2, "rcvid": 4612811922629197825, "ret_pc": 222340630611, "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "call_site": 222340630606, "call_evidence": "call@0x33c488c84e -> ret@0x33c488c853: call   0x33c486cc50 <MsgReceive@plt>", "elapsed_ms": 5624, "pulses_skipped": 1}
-Breakpoint 8 at 0x33c4897840: file /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReply.S, line 8.
-[CHOREO] gdb: x/2i 222340675648
-   0x33c4897840 <MsgReply>:	mov    %rcx,%r10
-   0x33c4897843 <MsgReply+3>:	neg    %r10
-Breakpoint 9 at 0x33c48978a0: file /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReplyv.S, line 8.
-[CHOREO] gdb: x/2i 222340675744
-   0x33c48978a0 <MsgReplyv>:	mov    %rcx,%r10
-   0x33c48978a3 <MsgReplyv+3>:	mov    $0xf,%eax
+[CHOREO] emit {"ev": "boundary", "occurrence": 2, "rcvid": 4612811922629197825, "ret_pc": 407457962067, "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "call_site": 407457962062, "call_evidence": "call@0x5ede63184e -> ret@0x5ede631853: call   0x5ede611c50 <MsgReceive@plt>", "elapsed_ms": 5201, "pulses_skipped": 1}
+Breakpoint 8 at 0x5ede63c840: file /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReply.S, line 8.
+[CHOREO] gdb: x/2i 407458007104
+   0x5ede63c840 <MsgReply>:	mov    %rcx,%r10
+   0x5ede63c843 <MsgReply+3>:	neg    %r10
+Breakpoint 9 at 0x5ede63c8a0: file /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReplyv.S, line 8.
+[CHOREO] gdb: x/2i 407458007200
+   0x5ede63c8a0 <MsgReplyv>:	mov    %rcx,%r10
+   0x5ede63c8a3 <MsgReplyv+3>:	mov    $0xf,%eax
 [CHOREO] gdb: info breakpoints
 Num     Type           Disp Enb Address            What
-1       breakpoint     keep y   0x00000033c488c84e in MsgReceive at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
+1       breakpoint     keep y   0x0000005ede63184e in MsgReceive at /builds/workspace/qnxos_be-800/code/lib/c/../../services/system/public/sys/neutrino_chk.h:546
 	breakpoint already hit 5 times
-8       breakpoint     keep y   0x00000033c4897840 in MsgReply at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReply.S:8
+8       breakpoint     keep y   0x0000005ede63c840 in MsgReply at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReply.S:8
 	stop only if (long long)$rdi == 4612811922629197825
-9       breakpoint     keep y   0x00000033c48978a0 in MsgReplyv at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReplyv.S:8
+9       breakpoint     keep y   0x0000005ede63c8a0 in MsgReplyv at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReplyv.S:8
 	stop only if (long long)$rdi == 4612811922629197825
-[CHOREO] emit {"ev": "reply_callsite_armed", "captured_rcvid": 4612811922629197825, "breakpoints": [{"function": "MsgReply", "addr": 222340675648, "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "condition": "(long long)$rdi == 4612811922629197825"}, {"function": "MsgReplyv", "addr": 222340675744, "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "condition": "(long long)$rdi == 4612811922629197825"}], "evidence": "libc MsgReply and MsgReplyv entry breakpoints; SysV AMD64 rcvid is (long long)$rdi"}
+[CHOREO] emit {"ev": "reply_callsite_armed", "captured_rcvid": 4612811922629197825, "breakpoints": [{"function": "MsgReply", "addr": 407458007104, "symbol": "MsgReply in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "condition": "(long long)$rdi == 4612811922629197825"}, {"function": "MsgReplyv", "addr": 407458007200, "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6", "condition": "(long long)$rdi == 4612811922629197825"}], "evidence": "libc MsgReply and MsgReplyv entry breakpoints; SysV AMD64 rcvid is (long long)$rdi"}
 [CHOREO] gdb: continue
 
 Breakpoint 9, MsgReplyv () at /builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReplyv.S:8
 warning: 8	/builds/workspace/qnxos_be-800/code/lib/c/kercalls/x86_64/MsgReplyv.S: No such file or directory
-[CHOREO] emit {"ev": "reply_entry", "pc": 222340675744, "rcvid": 4612811922629197825, "function": "MsgReplyv", "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
+[CHOREO] emit {"ev": "reply_entry", "pc": 407458007200, "rcvid": 4612811922629197825, "function": "MsgReplyv", "symbol": "MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"}
 
 [STOP] libc_reply_entry_stall_hold
 [CHOREO] gdb: x/i $pc
-=> 0x33c48978a0 <MsgReplyv>:	mov    %rcx,%r10
+=> 0x5ede63c8a0 <MsgReplyv>:	mov    %rcx,%r10
 [CHOREO] gdb: info symbol $pc
 MsgReplyv in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6
 [CHOREO] gdb: p (long long)$rax
@@ -188,8 +188,8 @@ $9 = 11
 [CHOREO] gdb: delete
 [CHOREO] gdb: detach
 [Inferior 1 (pid 2756628) detached]
-[CHOREO] emit {"ev": "detached", "detach_error": null, "elapsed_ms": 10728}
-[CHOREO] emit {"ev": "done", "pulses_skipped": 1, "occurrences": 2, "recv_errors": 0, "total_elapsed_ms": 10734}
+[CHOREO] emit {"ev": "detached", "detach_error": null, "elapsed_ms": 10269}
+[CHOREO] emit {"ev": "done", "pulses_skipped": 1, "occurrences": 2, "recv_errors": 0, "total_elapsed_ms": 10269}
 Exception ignored in: <_io.TextIOWrapper mode='rw' encoding='UTF-8'>
 Traceback (most recent call last):
   File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
@@ -202,7 +202,7 @@ Exception ignored in: <_io.BufferedWriter name=10>
 Traceback (most recent call last):
   File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
 AttributeError: 'NoneType' object has no attribute 'RawIOBase'
-Exception ignored in: <socket.SocketIO object at 0x7f9f766b84c0>
+Exception ignored in: <socket.SocketIO object at 0x7f2a519b4550>
 Traceback (most recent call last):
   File "/home/paul/qnx800/host/linux/x86_64/usr/lib/python3.13/socket.py", line 788, in close
 AttributeError: 'NoneType' object has no attribute 'RawIOBase'

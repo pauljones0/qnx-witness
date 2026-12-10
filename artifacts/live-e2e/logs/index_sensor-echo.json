@@ -25,7 +25,7 @@
   "receive_sites": [
     {
       "function": "MsgReceivev",
-      "line": 37,
+      "line": 40,
       "path": "sensor_echo.c",
       "source": "const int rcvid = MsgReceivev(attachment->chid, NULL, 0, &info);"
     }
@@ -33,7 +33,7 @@
   "reply_sites": [
     {
       "function": "MsgReplyv",
-      "line": 50,
+      "line": 53,
       "path": "sensor_echo.c",
       "source": "if (MsgReplyv(rcvid, EOK, &reply_iov, 1) == -1) {"
     }

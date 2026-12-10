@@ -14,13 +14,13 @@ bin/qnx-witness replay artifacts/live-e2e
 (cd artifacts/live-e2e && sha256sum -c SHA256SUMS)
 ```
 
-`replay` deterministically reevaluates all twelve application records and their raw witness offsets. The bundle includes five raw receive kills, one raw reply stall, three unmodified `dispatch_block` kills, one resource-manager `MsgReplyv` stall, the organic `crash1` failure, and the reviewed `safe1` repair.
+`replay` deterministically reevaluates all twelve application records and their raw witness offsets, then renders the retained SVG again with `/usr/bin/rsvg-convert` and requires byte-for-byte equality with the retained PNG. The bundle includes five raw receive kills, one raw reply stall, three unmodified `dispatch_block` kills, one resource-manager `MsgReplyv` stall, the organic `crash1` failure, and the reviewed `safe1` repair.
 
 ## Architecture
 
 - `qnx_witness/spec.py`, `approval.py`, `index.py`, `planner.py`: canonical specs, scoped CSPRNG approvals, generic C indexing, and non-mutating plans.
 - `qnx_witness/qemu_guest.py`, `gdb_choreo.py`: QEMU/SSH/qconn/pdebug lifecycle and natural receive-return choreography. The return site is read as `*(uint64_t *)$rsp`; no fixed call-instruction width is assumed.
-- `qnx_witness/kev.py`, `core_cite.py`, `oracle.py`: strict `.kev` parsing, independent `traceprinter`/`od` checks, PIE-aware GDB/`addr2line` citation, and deterministic outcomes.
+- `qnx_witness/kev.py`, `core_cite.py`, `oracle.py`: strict `.kev` and `.kev.gz` parsing, independent `traceprinter`/`od` checks on decompressed bytes, PIE-aware GDB/`addr2line` citation, and deterministic outcomes.
 - `qnx_witness/pcapng.py`, `card.py`, `bundle.py`: PCAPNG 1.0, SVG/PNG cards, complete SHA256SUMS coverage, verification, and replay.
 - `qnx_witness/mcp_server.py`, `cli.py`: the nine-tool stdio MCP server and complete command-line interface.
 - `workloads/`: the raw robot IPC workload and unmodified resource manager. `examples/sensor_echo/` is a separate workspace used for generic indexing and secure-policy fallback.
@@ -39,7 +39,7 @@ bin/qnx-witness replay artifacts/live-e2e
 | `witness_diff` | Identical-spec baseline/repair comparison with the complete crash frame |
 | `witness_export` | Verified PCAPNG 1.0 and bit-identically rendered SVG/PNG |
 
-The server implements `initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `shutdown`, and `exit` using newline-delimited JSON-RPC 2.0 on stdio.
+The server implements `initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `shutdown`, and `exit` using newline-delimited JSON-RPC 2.0 on stdio. Every tool rejects unknown or missing argument keys with `-32602`; unexpected handler exceptions return `-32603` without terminating the process, and error responses omit host workspace paths.
 
 ## Build and execute live
 
@@ -56,7 +56,7 @@ scripts/build_qemu_image.sh "$scratch" "$scratch/ssh/id_ed25519.pub"
   --ssh-port 2231 --qconn-port 8031 --pdebug-port 48031
 ```
 
-The live driver rebuilds both target architectures, creates a fresh `mkqnximage --secpol=no` disposable image, boots with `-accel tcg,thread=single -cpu max -smp 1 -m 512`, executes the full matrix through MCP, and exports `artifacts/live-e2e/`. Fast traces are stopped with `slay -s INT tracelogger` after the verdict.
+The live driver rebuilds both target architectures, creates a fresh `mkqnximage --secpol=no` disposable image, boots with `-accel tcg,thread=single -cpu max -smp 1 -m 512`, executes the full matrix through MCP, and exports `artifacts/live-e2e/`. The image builder restricts `PATH` to the QNX host tools plus `/usr/bin:/bin`. The planner configures and verifies `SCHED_SPORADIC` before accepting messages. Fast traces are stopped with `slay -s INT tracelogger` after the verdict.
 
 ## Approval and failure boundaries
 
@@ -75,6 +75,7 @@ probe  index  plan  approve  run  observe  diff  export  verify  replay  card  m
 Examples:
 
 ```bash
+bin/qnx-witness index examples/sensor_echo --secpol=secure
 bin/qnx-witness index --workspace examples/sensor_echo --secpol=secure
 bin/qnx-witness plan --manifest workloads/robot-safe-stop/workload.witness.json --run crash1
 bin/qnx-witness observe --run-dir artifacts/live-e2e --run crash1 --limit 1
@@ -84,11 +85,11 @@ bin/qnx-witness diff --run-dir artifacts/live-e2e
 ## Tests and audit
 
 ```bash
-/usr/bin/python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -m unittest discover -s tests -v
 scripts/preflight_check.py
 ```
 
-The tests cover canonical hashing, approval expiry/forgery/tamper/reuse, generic indexing, PIE arithmetic, corrupt trace and packet inputs, malformed JSON-RPC, traversal/injection negatives, long card text, PCAPNG byte identity, and offline bundle replay.
+The 106 tests cover canonical hashing, approval expiry/forgery/tamper/reuse, generic indexing, PIE arithmetic, raw and gzip capture verification, corrupt trace and packet inputs, every MCP tool's unknown-key handling over live stdio, malformed and deeply nested JSON-RPC, traversal/injection negatives, repair error paths, SVG/PNG identity, and offline bundle replay.
 
 ## Wireshark® interoperability
 

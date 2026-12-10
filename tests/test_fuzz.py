@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
 import random
+import select
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,10 +12,12 @@ from pathlib import Path
 from qnx_witness.approval import redact
 from qnx_witness.card import wrap_text
 from qnx_witness.kev import parse_header, scan_bytes
-from qnx_witness.mcp_server import WitnessServer
+from qnx_witness.mcp_server import TOOLS, WitnessServer
 from qnx_witness.oracle import evaluate_oracle
 from qnx_witness.pcapng import parse_pcapng
 from qnx_witness.spec import canonical_hash, safe_relative_path, validate_run_name, validate_spec
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def sample_spec():
@@ -128,6 +133,125 @@ class InputFuzzTests(unittest.TestCase):
         second = evaluate_oracle(record)
         self.assertEqual(first, second)
         self.assertEqual(first["verdict"], "PASS")
+
+
+class StdioServerFuzzTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        env = os.environ.copy()
+        env.pop("LD_LIBRARY_PATH", None)
+        env.update({"PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1",
+                    "WIT_RUN": str(Path(self.temp.name) / "run")})
+        self.proc = subprocess.Popen(["/usr/bin/python3", "-B", "-m", "qnx_witness.mcp_server"],
+                                     cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, text=True, bufsize=1)
+        self.next_id = 1
+
+    def tearDown(self):
+        if self.proc.poll() is None:
+            try:
+                self.request("shutdown")
+                self.send_raw('{"jsonrpc":"2.0","method":"exit"}\n')
+                self.proc.stdin.close()
+                self.proc.wait(timeout=10)
+            except (OSError, subprocess.TimeoutExpired):
+                self.proc.kill()
+                self.proc.wait(timeout=10)
+        for stream in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
+            if stream is not None and not stream.closed:
+                stream.close()
+        self.temp.cleanup()
+
+    def send_raw(self, value):
+        self.proc.stdin.write(value)
+        self.proc.stdin.flush()
+
+    def read(self, request_id):
+        ready, _, _ = select.select([self.proc.stdout], [], [], 10)
+        self.assertTrue(ready, f"stdio server did not respond; exit={self.proc.poll()}")
+        line = self.proc.stdout.readline()
+        self.assertTrue(line, f"stdio server closed; exit={self.proc.poll()}")
+        response = json.loads(line)
+        self.assertEqual(response.get("id"), request_id)
+        return response
+
+    def request(self, method, params=None):
+        request_id = self.next_id
+        self.next_id += 1
+        message = {"jsonrpc": "2.0", "id": request_id, "method": method}
+        if params is not None:
+            message["params"] = params
+        self.send_raw(json.dumps(message) + "\n")
+        return self.read(request_id)
+
+    def tool(self, name, arguments):
+        return self.request("tools/call", {"name": name, "arguments": arguments})
+
+    def assert_alive(self):
+        response = self.request("tools/list")
+        self.assertEqual(len(response["result"]["tools"]), 9)
+        self.assertIsNone(self.proc.poll())
+
+    def test_unknown_keys_on_all_nine_tools_keep_server_alive(self):
+        for name in TOOLS:
+            with self.subTest(name=name):
+                response = self.tool(name, {"patched": "safe1"})
+                self.assertEqual(response["error"]["code"], -32602)
+                self.assert_alive()
+
+    def test_missing_required_arguments_keep_server_alive(self):
+        for name, definition in TOOLS.items():
+            if not definition["inputSchema"].get("required"):
+                continue
+            with self.subTest(name=name):
+                response = self.tool(name, {})
+                self.assertEqual(response["error"]["code"], -32602)
+                self.assert_alive()
+
+    def test_parse_error_then_valid_request(self):
+        self.send_raw("{not json}\n")
+        self.assertEqual(self.read(None)["error"]["code"], -32700)
+        self.assert_alive()
+
+    def test_deep_nesting_then_valid_request(self):
+        request_id = self.next_id
+        self.next_id += 1
+        raw = (f'{{"jsonrpc":"2.0","id":{request_id},"method":"tools/list","params":'
+               + "[" * 2000 + "0" + "]" * 2000 + "}\n")
+        self.send_raw(raw)
+        response = self.read(request_id)
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assert_alive()
+
+    def test_random_json_rpc_envelopes_never_close_server(self):
+        rng = random.Random(202603)
+        for _ in range(60):
+            method = rng.choice(["absent", "tools/list", "initialize", None, 3, []])
+            params = rng.choice([None, {}, [], "bad", {"unexpected": True}])
+            response = self.request(method, params)
+            self.assertEqual(response["jsonrpc"], "2.0")
+            self.assertTrue("result" in response or "error" in response)
+        self.assert_alive()
+
+    def test_unknown_key_value_types_on_all_tools(self):
+        values = [None, True, 0, 1.5, [], {}, {"nested": [1, 2, 3]}]
+        for name, value in zip(TOOLS, values * 2):
+            with self.subTest(name=name, value=value):
+                response = self.tool(name, {"unknown": value})
+                self.assertEqual(response["error"]["code"], -32602)
+        self.assert_alive()
+
+    def test_error_notifications_are_silent_and_server_survives(self):
+        self.send_raw(json.dumps({"jsonrpc": "2.0", "method": "tools/call",
+                                  "params": {"name": "witness_diff",
+                                             "arguments": {"baseline": "crash1", "patched": "safe1"}}}) + "\n")
+        self.assert_alive()
+
+    def test_repeated_witness_diff_bad_key_never_kills_process(self):
+        for _ in range(25):
+            response = self.tool("witness_diff", {"baseline": "../x", "patched": "safe1"})
+            self.assertEqual(response["error"]["code"], -32602)
+        self.assert_alive()
 
 
 if __name__ == "__main__":

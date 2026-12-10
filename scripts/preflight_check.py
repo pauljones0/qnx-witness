@@ -7,7 +7,9 @@ Wireshark® is a registered trademark of the Wireshark Foundation. QNX Witness i
 from __future__ import annotations
 
 import gzip
+import html
 import json
+import os
 import re
 import struct
 import subprocess
@@ -89,10 +91,19 @@ def main() -> int:
         if not (REPO / name).is_file() or (REPO / name).stat().st_size < 100:
             failures.append(f"missing documentation: {name}")
     planner_source = (REPO / "workloads/robot-safe-stop/planner_srv.c").read_text(encoding="utf-8")
-    if "_Static_assert(sizeof(struct _pulse) == 24" not in planner_source:
-        failures.append("24-byte pulse static assertion absent")
-    if "SCHED_SPORADIC" not in planner_source:
-        failures.append("scheduler check absent")
+    pulse_sources = ["workloads/robot-safe-stop/planner_srv.c", "workloads/vault-resmgr/vault_service.c",
+                     "examples/sensor_echo/sensor_echo.c", "examples/sensor_echo/sensor_client.c"]
+    for name in pulse_sources:
+        if "_Static_assert(sizeof(struct _pulse) == 24" not in (REPO / name).read_text(encoding="utf-8"):
+            failures.append(f"24-byte pulse static assertion absent: {name}")
+    for required in ("sched_setscheduler(0, SCHED_SPORADIC, &param)", "sched_getscheduler(0)",
+                     "if (scheduler != SCHED_SPORADIC)", "PLANNER_SCHED policy=%d sporadic=1",
+                     "param.sched_ss_low_priority", "param.sched_ss_max_repl",
+                     "param.sched_ss_repl_period", "param.sched_ss_init_budget"):
+        if required not in planner_source:
+            failures.append(f"real sporadic scheduler setup absent: {required}")
+    if planner_source.index("sched_setscheduler(0, SCHED_SPORADIC") > planner_source.index("name_attach("):
+        failures.append("planner attaches its name before configuring sporadic scheduling")
     vault_client = (REPO / "workloads/vault-resmgr/vault_client.c").read_text(encoding="utf-8")
     timeout = vault_client.index("TimerTimeout")
     read = vault_client.index("read(fd", timeout)
@@ -138,6 +149,19 @@ def main() -> int:
     timing = load(ARTIFACTS / "demo_timing.json")
     if not 0 < timing["end_to_end_seconds"] < 15.0 or timing.get("dropped_events") != 0:
         failures.append("timed bundle budget/drop failure")
+    console = (ARTIFACTS / "logs/qemu_console_mcp.log").read_text(encoding="utf-8")
+    scheduler_lines = re.findall(r"PLANNER_SCHED policy=(\d+) sporadic=(\d+)", console)
+    if not scheduler_lines or any(policy != "4" or sporadic != "1" for policy, sporadic in scheduler_lines):
+        failures.append("live planner did not consistently verify SCHED_SPORADIC")
+    if "PLANNER_SCHED_REFUSED" in console:
+        failures.append("live planner recorded a scheduler refusal")
+    resource = load(ARTIFACTS / "resmgr_stall1.witness.json")
+    resource_find = next(item for item in report["finds"] if item["run"] == "resmgr_stall1")
+    word = struct.unpack("<I", bytes.fromhex(resource_find["hex16"])[:4])[0]
+    if (resource_find["label"] != "COMM:SND_PULSE_UN" or (word >> 10) & 31 != 7
+            or word & 1023 != 7 or resource_find["server_pid"] != resource["server_pid"]
+            or resource["spec"]["actor"] != "vault_service"):
+        failures.append("resource-manager COMM:SND_PULSE_UN/7 does not target vault_service")
     for name in RUNS:
         if not (ARTIFACTS / f"{name}.kev.gz").is_file():
             failures.append(f"missing compressed capture: {name}")
@@ -183,9 +207,19 @@ def main() -> int:
     for prohibited in ("n/a", "+0.0s"):
         if prohibited in svg:
             failures.append(f"unpopulated card marker: {prohibited}")
-    for required in ("Control rcvid", "Fault rcvid", "Runtime PC", "PIE file VMA", "MsgReply STALL", "MsgReplyv STALL"):
+    for required in ("Control rcvid", "Fault rcvid", "Runtime PC", "PIE file VMA", "MsgReply STALL",
+                     "MsgReplyv STALL", "ret_site", "COMM:SND_PULSE_UN/7"):
         if required not in svg:
             failures.append(f"card panel absent: {required}")
+    raw = load(ARTIFACTS / "rawrecv1.witness.json")
+    if html.escape(raw["boundary"]["ret_symbol"]) not in svg:
+        failures.append("card return-site symbol is absent")
+    image_log = (ARTIFACTS / "logs/image_build.txt").read_text(encoding="utf-8")
+    allowed_path = {"/usr/bin", "/bin", "/usr/local/bin", "/usr/local/sbin"}
+    leaked_path = [entry for entry in os.environ.get("PATH", "").split(":")
+                   if entry and entry not in allowed_path and entry in image_log]
+    if leaked_path:
+        failures.append("image build log contains unrelated host PATH entries")
     validate_pcapng(ARTIFACTS / "witness.pcapng", report["finds"], ARTIFACTS)
     try:
         verified = verify_bundle(ARTIFACTS)
@@ -193,12 +227,17 @@ def main() -> int:
     except Exception as exc:
         failures.append(f"offline verification/replay: {exc}")
         verified, replayed = {}, {}
-    tests = subprocess.run(["/usr/bin/python3", "-m", "unittest", "discover", "-s", "tests"],
-                           cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    test_env = os.environ.copy()
+    test_env["PYTHONDONTWRITEBYTECODE"] = "1"
+    tests = subprocess.run(["/usr/bin/python3", "-B", "-m", "unittest", "discover", "-s", "tests"],
+                           cwd=REPO, env=test_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            text=True, timeout=300, shell=False)
-    if tests.returncode != 0 or "skipped" in tests.stdout.lower():
-        failures.append("unit/fuzz regression failed or reported a skip")
+    count = re.search(r"Ran (\d+) tests", tests.stdout)
+    if tests.returncode != 0 or "skipped" in tests.stdout.lower() or count is None or int(count.group(1)) < 85:
+        failures.append("unit/fuzz regression failed, reported a skip, or ran fewer than 85 tests")
         print(tests.stdout)
+    if not replayed.get("png_identity", {}).get("byte_identical"):
+        failures.append("offline replay did not prove byte-identical PNG rendering")
 
     if failures:
         for failure in failures:

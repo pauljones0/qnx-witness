@@ -5,6 +5,9 @@
 #include <sys/neutrino.h>
 #include <sys/netmgr.h>
 
+_Static_assert(sizeof(struct _pulse) == 24,
+               "QNX 8.0 struct _pulse must be 24 bytes");
+
 typedef struct {
     uint32_t sequence;
     uint32_t reading;

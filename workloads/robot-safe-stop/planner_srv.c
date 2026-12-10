@@ -42,20 +42,38 @@ typedef struct {
 
 int main(void)
 {
+    struct sched_param param;
+    memset(&param, 0, sizeof param);
+    param.sched_priority = 20;
+    param.sched_ss_low_priority = 10;
+    param.sched_ss_max_repl = 8;
+    param.sched_ss_repl_period.tv_sec = 1;
+    param.sched_ss_repl_period.tv_nsec = 0;
+    param.sched_ss_init_budget.tv_sec = 0;
+    param.sched_ss_init_budget.tv_nsec = 100000000;
+    if (sched_setscheduler(0, SCHED_SPORADIC, &param) == -1) {
+        perror("sched_setscheduler(SCHED_SPORADIC)");
+        return EXIT_FAILURE;
+    }
+    const int scheduler = sched_getscheduler(0);
+    if (scheduler != SCHED_SPORADIC) {
+        if (scheduler == -1) {
+            perror("sched_getscheduler");
+        } else {
+            fprintf(stderr, "PLANNER_SCHED_REFUSED policy=%d expected=%d\n",
+                    scheduler, SCHED_SPORADIC);
+        }
+        return EXIT_FAILURE;
+    }
+
     name_attach_t *att = name_attach(NULL, WNAME, 0);
     if (att == NULL) {
         perror("name_attach");
         return EXIT_FAILURE;
     }
 
-    const int scheduler = sched_getscheduler(getpid());
-    if (scheduler == -1) {
-        perror("sched_getscheduler");
-        return EXIT_FAILURE;
-    }
     printf("WREADY name=%s pid=%d chid=%d\n", WNAME, getpid(), att->chid);
-    printf("PLANNER_SCHED policy=%d sporadic=%d\n",
-           scheduler, scheduler == SCHED_SPORADIC);
+    printf("PLANNER_SCHED policy=%d sporadic=1\n", scheduler);
     fflush(stdout);
 
     for (;;) {

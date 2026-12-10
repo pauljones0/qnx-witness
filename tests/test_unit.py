@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import contextlib
 import gzip
 import hashlib
+import io
 import json
 import os
 import stat
@@ -11,10 +13,12 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 from qnx_witness import approval, bundle, card, core_cite, index, kev, oracle, pcapng, planner, spec
 from qnx_witness.cli import build_parser, main as cli_main
 from qnx_witness.mcp_server import TOOLS, WitnessServer
+from scripts.run_live_e2e import sanitize_file
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = bundle.EXPECTED_RUNS
@@ -332,6 +336,9 @@ class PacketCardBundleTests(unittest.TestCase):
             self.assertIn("Control rcvid  41", svg)
             self.assertIn("Fault rcvid  42", svg)
             self.assertIn("PIE file VMA  0x1048", svg)
+            self.assertIn("ret_site  0x70123456", svg)
+            self.assertIn("dispatch_block_chid + 147 in libc.so.6", svg)
+            self.assertIn("COMM:SND_PULSE_UN/7", svg)
             self.assertTrue((root / "witness_card.png").read_bytes().startswith(b"\x89PNG"))
             verified = bundle.verify_bundle(root)
             self.assertEqual(verified["captures"], 12)
@@ -403,6 +410,459 @@ class McpCliTests(unittest.TestCase):
             parser.parse_args(["approve", "--spec", "x", "--out", "y", "--scope", "run:crash1"])
         self.assertEqual(cli_main(["approve", "--spec", "/dev/null", "--spec-hash", "0" * 64,
                                    "--out", str(Path(self.temp.name) / "a.json"), "--scope", "run:crash1"]), 2)
+
+
+class SchedulerAbiTests(unittest.TestCase):
+    def setUp(self):
+        self.planner = (ROOT / "workloads/robot-safe-stop/planner_srv.c").read_text(encoding="utf-8")
+
+    def test_scheduler_is_configured_before_name_attachment(self):
+        self.assertLess(self.planner.index("sched_setscheduler(0, SCHED_SPORADIC"),
+                        self.planner.index("name_attach("))
+
+    def test_scheduler_targets_current_process(self):
+        self.assertIn("sched_setscheduler(0, SCHED_SPORADIC, &param)", self.planner)
+        self.assertIn("sched_getscheduler(0)", self.planner)
+
+    def test_sporadic_parameters_are_complete(self):
+        for field in ("sched_priority", "sched_ss_low_priority", "sched_ss_max_repl",
+                      "sched_ss_repl_period.tv_sec", "sched_ss_repl_period.tv_nsec",
+                      "sched_ss_init_budget.tv_sec", "sched_ss_init_budget.tv_nsec"):
+            with self.subTest(field=field):
+                self.assertIn(f"param.{field}", self.planner)
+
+    def test_effective_policy_mismatch_fails_closed(self):
+        check = self.planner.index("if (scheduler != SCHED_SPORADIC)")
+        self.assertIn("return EXIT_FAILURE;", self.planner[check:check + 500])
+
+    def test_success_log_means_verified_sporadic(self):
+        self.assertIn("PLANNER_SCHED policy=%d sporadic=1", self.planner)
+        self.assertNotIn("sporadic=%d", self.planner)
+
+    def test_pulse_assertions_cover_robot_and_vault(self):
+        for name in ("workloads/robot-safe-stop/planner_srv.c",
+                     "workloads/vault-resmgr/vault_service.c"):
+            with self.subTest(name=name):
+                self.assertIn("_Static_assert(sizeof(struct _pulse) == 24",
+                              (ROOT / name).read_text(encoding="utf-8"))
+
+    def test_pulse_assertions_cover_sensor_pair(self):
+        for name in ("examples/sensor_echo/sensor_echo.c",
+                     "examples/sensor_echo/sensor_client.c"):
+            with self.subTest(name=name):
+                self.assertIn("_Static_assert(sizeof(struct _pulse) == 24",
+                              (ROOT / name).read_text(encoding="utf-8"))
+
+    def test_image_builder_uses_clean_qnx_system_path(self):
+        source = (ROOT / "scripts/build_qemu_image.sh").read_text(encoding="utf-8")
+        assignment = 'export PATH="$qnx_root/host/common/bin:$qnx_root/host/linux/x86_64/usr/bin:/usr/bin:/bin"'
+        self.assertIn(assignment, source)
+        self.assertLess(source.index(assignment), source.index("mkqnximage --clean"))
+
+
+class SpecEdgeTests(unittest.TestCase):
+    def test_spec_rejects_non_object(self):
+        for value in (None, [], "spec", 1):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    spec.validate_spec(value)
+
+    def test_spec_rejects_boolean_version(self):
+        with self.assertRaises(ValueError):
+            spec.validate_spec(base_spec(version=True))
+
+    def test_spec_rejects_unknown_boundary(self):
+        with self.assertRaises(ValueError):
+            spec.validate_spec(base_spec(boundary="MsgSend"))
+
+    def test_stall_requires_positive_delay(self):
+        with self.assertRaises(ValueError):
+            spec.validate_spec(base_spec(operation="stall_before_reply"))
+
+    def test_kill_rejects_stall_delay(self):
+        with self.assertRaises(ValueError):
+            spec.validate_spec(base_spec(stall_ms=100))
+
+    def test_dispatch_rejects_kernel_actor(self):
+        with self.assertRaises(ValueError):
+            spec.validate_spec(base_spec(boundary="dispatch_block", actor="procnto"))
+
+    def test_canonical_json_rejects_nan(self):
+        with self.assertRaises(ValueError):
+            spec.canonical_json({"value": float("nan")})
+
+    def test_safe_path_suffix_is_enforced(self):
+        self.assertEqual(spec.safe_relative_path("manifest.json", suffixes=(".json",)), "manifest.json")
+        with self.assertRaises(ValueError):
+            spec.safe_relative_path("manifest.txt", suffixes=(".json",))
+
+    def test_run_name_canonical_alphabet(self):
+        self.assertEqual(spec.validate_run_name("run_1"), "run_1")
+        with self.assertRaises(ValueError):
+            spec.validate_run_name("Run_1")
+
+    def test_absent_experiment_is_clean_error(self):
+        manifest = spec.load_manifest(ROOT / "workloads/robot-safe-stop/workload.witness.json")
+        with self.assertRaisesRegex(ValueError, "absent"):
+            spec.experiment_from_manifest(manifest, "absent")
+
+
+class ApprovalEdgeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.store = approval.ApprovalStore(Path(self.temp.name) / "approval.json")
+        self.value = base_spec()
+        self.digest = spec.canonical_hash(self.value)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_tokens_are_unique(self):
+        first = self.store.issue(self.value, self.digest, now=100)
+        second = self.store.issue(self.value, self.digest, now=100)
+        self.assertNotEqual(first["approval_token"], second["approval_token"])
+        self.assertNotEqual(first["receipt_id"], second["receipt_id"])
+
+    def test_ttl_bounds_are_enforced(self):
+        for ttl in (0, -1, 3601, True, 1.5):
+            with self.subTest(ttl=ttl):
+                with self.assertRaises(ValueError):
+                    self.store.issue(self.value, self.digest, ttl_seconds=ttl)
+
+    def test_empty_scope_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.store.issue(self.value, self.digest, scopes=[])
+
+    def test_invalid_scope_is_rejected(self):
+        for scope in ("run:", "run:UPPER", "export", "", None):
+            with self.subTest(scope=scope):
+                with self.assertRaises(ValueError):
+                    approval.validate_scope(scope)
+
+    def test_consume_at_expiry_is_rejected(self):
+        issued = self.store.issue(self.value, self.digest, scopes=["run:crash1"], now=100, ttl_seconds=1)
+        with self.assertRaisesRegex(ValueError, "REFUSED"):
+            self.store.consume(self.value, self.digest, issued["approval_token"], "run:crash1", now=101)
+
+    def test_receipt_file_contains_only_token_digest(self):
+        issued = self.store.issue(self.value, self.digest)
+        stored = self.store.path.read_text(encoding="utf-8")
+        self.assertNotIn(issued["approval_token"], stored)
+        self.assertIn(hashlib.sha256(issued["approval_token"].encode("ascii")).hexdigest(), stored)
+
+
+class KevEdgeTests(unittest.TestCase):
+    def test_verify_gzip_capture_uses_decompressed_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            raw = capture_bytes()
+            path = Path(temp) / "sample.kev.gz"
+            path.write_bytes(gzip.compress(raw, mtime=0))
+            record = {"run": "sample", "spec": base_spec(), "server_pid": 1234}
+
+            def traceprinter(trace_path, *args):
+                self.assertEqual(Path(trace_path).read_bytes(), raw)
+                self.assertEqual(Path(trace_path).suffix, ".kev")
+                return ["SIGNAL_KILL/26 pid:1234 signo:9"]
+
+            result = kev.verify_capture(path, record, sdp_env="unused", traceprinter=traceprinter)
+            self.assertEqual(result["file"], "sample.kev")
+            self.assertEqual(result["capture_file"], "sample.kev.gz")
+            self.assertTrue(result["od_match"])
+
+    def test_verify_raw_capture_preserves_file_name(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "plain.kev"
+            path.write_bytes(capture_bytes())
+            record = {"run": "plain", "spec": base_spec(), "server_pid": 1234}
+            result = kev.verify_capture(path, record, sdp_env="unused",
+                                        traceprinter=lambda *args: ["SIGNAL_KILL/26 pid:1234 signo:9"])
+            self.assertEqual(result["file"], "plain.kev")
+            self.assertEqual(result["capture_file"], "plain.kev")
+
+    def test_verify_rejects_dropped_capture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "dropped.kev"
+            path.write_bytes(capture_bytes(dropped=True))
+            record = {"run": "dropped", "spec": base_spec(), "server_pid": 1234}
+            with self.assertRaisesRegex(ValueError, "DROPPED"):
+                kev.verify_capture(path, record, sdp_env="unused", traceprinter=lambda *args: ["unused"])
+
+    def test_verify_rejects_missing_traceprinter_line(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "missing.kev"
+            path.write_bytes(capture_bytes())
+            record = {"run": "missing", "spec": base_spec(), "server_pid": 1234}
+            with self.assertRaisesRegex(ValueError, "traceprinter=False"):
+                kev.verify_capture(path, record, sdp_env="unused", traceprinter=lambda *args: [])
+
+    def test_big_endian_header_is_explicit(self):
+        raw = (b"TRACE_HEADER_BEGIN::\nTRACE_SYSPAGE_LEN::0\n"
+               b"TRACE_CYCLES_PER_SEC::1000000000\nTRACE_LITTLE_ENDIAN::FALSE\n"
+               b"TRACE_HEADER_END::" + bytes(16))
+        self.assertFalse(kev.parse_header(raw)["little_endian"])
+
+    def test_trailing_bytes_are_reported(self):
+        parsed = kev.scan_bytes(capture_bytes() + b"abc")
+        self.assertEqual(parsed["trailing_bytes"], 3)
+
+    def test_wrong_server_pid_has_no_witness(self):
+        parsed = kev.scan_bytes(capture_bytes())
+        with self.assertRaisesRegex(ValueError, "no witness"):
+            kev.select_witness(parsed["records"], "kill_after_receive", 9999)
+
+    def test_deterministic_gzip_repeat(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "sample.kev"
+            source.write_bytes(capture_bytes())
+            first = kev.gzip_deterministic(source, Path(temp) / "one.gz")
+            second = kev.gzip_deterministic(source, Path(temp) / "two.gz")
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+
+
+class PacketEdgeTests(unittest.TestCase):
+    def record(self):
+        raw = bytes(range(16))
+        return {"run": "sample", "hex16": raw.hex(), "record_sha256": hashlib.sha256(raw).hexdigest(),
+                "traceprinter_match": True, "od_match": True}
+
+    def test_empty_witness_export_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaises(ValueError):
+                pcapng.write_pcapng([], Path(temp) / "empty.pcapng")
+
+    def test_unverified_witness_export_is_rejected(self):
+        record = self.record()
+        record["od_match"] = False
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "independently verified"):
+                pcapng.write_pcapng([record], Path(temp) / "bad.pcapng")
+
+    def test_invalid_witness_digest_is_rejected(self):
+        record = self.record()
+        record["record_sha256"] = "0" * 64
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "digest"):
+                pcapng.write_pcapng([record], Path(temp) / "bad.pcapng")
+
+    def test_unaligned_block_is_rejected(self):
+        with self.assertRaises(ValueError):
+            pcapng.block(pcapng.EPB, b"x")
+
+    def test_empty_packet_input_is_rejected(self):
+        with self.assertRaises(ValueError):
+            pcapng.parse_pcapng(b"")
+
+
+class McpRobustnessTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.server = WitnessServer(run_dir=Path(self.temp.name) / "run")
+        self.manifest_path = "workloads/robot-safe-stop/workload.witness.json"
+        self.manifest = spec.load_manifest(ROOT / self.manifest_path)
+        self.value = self.manifest["experiments"]["crash1"]["spec"]
+        self.digest = spec.canonical_hash(self.value)
+
+    def tearDown(self):
+        self.server.close()
+        self.temp.cleanup()
+
+    def request(self, name, arguments):
+        return {"jsonrpc": "2.0", "id": 7, "method": "tools/call",
+                "params": {"name": name, "arguments": arguments}}
+
+    def mutation(self, scope, sandbox=None):
+        issued = self.server.approvals.issue(self.value, self.digest, scopes=[scope])
+        value = {"manifest": self.manifest_path, "run": "crash1", "spec": self.value,
+                 "spec_hash": self.digest, "approval_token": issued["approval_token"]}
+        if sandbox is not None:
+            value["sandbox"] = sandbox
+        return value
+
+    def test_unknown_keys_rejected_for_every_tool(self):
+        for name in TOOLS:
+            with self.subTest(name=name):
+                response = self.server.response_for(self.request(name, {"patched": "safe1"}))
+                self.assertEqual(response["error"]["code"], -32602)
+                self.assertIn("unknown", response["error"]["message"])
+
+    def test_missing_required_keys_are_rejected_before_dispatch(self):
+        for name, definition in TOOLS.items():
+            if not definition["inputSchema"].get("required"):
+                continue
+            with self.subTest(name=name):
+                response = self.server.response_for(self.request(name, {}))
+                self.assertEqual(response["error"]["code"], -32602)
+                self.assertIn("missing", response["error"]["message"])
+
+    def test_non_object_arguments_are_rejected(self):
+        response = self.server.response_for(self.request("witness_diff", []))
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_unknown_tool_is_invalid_params(self):
+        response = self.server.response_for(self.request("witness_absent", {}))
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_diff_type_confusion_is_clean_error(self):
+        response = self.server.response_for(self.request("witness_diff", {"baseline": [], "repaired": "safe1"}))
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_internal_exception_returns_internal_error(self):
+        with mock.patch.object(self.server, "probe", side_effect=TypeError(str(Path(self.temp.name) / "secret"))):
+            response = self.server.response_for(self.request("witness_probe", {}))
+        self.assertEqual(response["error"]["code"], -32603)
+        self.assertEqual(response["error"]["message"], "Internal server error")
+        self.assertNotIn(self.temp.name, response["error"]["message"])
+
+    def test_observe_missing_report_hides_absolute_path(self):
+        response = self.server.response_for(self.request("witness_observe", {}))
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assertNotIn(self.temp.name, response["error"]["message"])
+
+    def test_observe_rejects_boolean_cursor(self):
+        response = self.server.response_for(self.request("witness_observe", {"cursor": True}))
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_observe_rejects_limit_above_maximum(self):
+        response = self.server.response_for(self.request("witness_observe", {"limit": 101}))
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_apply_patch_rejects_traversal_sandbox(self):
+        response = self.server.response_for(self.request(
+            "witness_apply_patch", self.mutation("apply_patch", "../escape")))
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_rebuild_requires_patched_source(self):
+        response = self.server.response_for(self.request(
+            "witness_rebuild_upload", self.mutation("rebuild_upload", "empty")))
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assertIn("apply the reviewed patch", response["error"]["message"])
+
+    def test_diff_missing_records_hides_paths(self):
+        response = self.server.response_for(self.request(
+            "witness_diff", {"baseline": "crash1", "repaired": "safe1"}))
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assertNotIn(self.temp.name, response["error"]["message"])
+
+    def test_unknown_resource_hides_requested_input(self):
+        response = self.server.response_for({"jsonrpc": "2.0", "id": 8, "method": "resources/read",
+                                             "params": {"uri": "witness://absent/private"}})
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assertNotIn("private", response["error"]["message"])
+
+    def test_patch_dry_run_failure_is_clean_and_redacted(self):
+        arguments = self.mutation("apply_patch", "work/repair")
+        failure = subprocess.CompletedProcess([], 1, stdout=f"failed at {self.server.run}")
+        with mock.patch("qnx_witness.mcp_server.subprocess.run", return_value=failure):
+            response = self.server.response_for(self.request("witness_apply_patch", arguments))
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assertNotIn(str(self.server.run), response["error"]["message"])
+        self.assertIn("<run>", response["error"]["message"])
+
+    def test_patch_uses_manifest_target_and_oracle(self):
+        source = ROOT / "workloads/robot-safe-stop/actuator_ctl.c"
+        before = hashlib.sha256(source.read_bytes()).hexdigest()
+        result = self.server.apply_patch(self.mutation("apply_patch", "work/repair"))
+        output = self.server.run / "work/repair" / self.manifest["patch_target"]
+        self.assertEqual(result["verdict"], "PASS")
+        self.assertIn(self.manifest["patch_oracle"], output.read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), before)
+
+    def test_diff_rejects_mismatched_spec(self):
+        make_bundle(self.server.run)
+        safe_path = self.server.run / "safe1.witness.json"
+        safe = bundle.load_json(safe_path)
+        safe["spec"]["occurrence"] = 2
+        bundle.write_json(safe_path, safe)
+        bundle.write_json(self.server.run / "logs/mcp_rebuild_upload.json", {"verdict": "PASS"})
+        with self.assertRaisesRegex(ValueError, "identical-spec"):
+            self.server.make_diff("crash1", "safe1")
+
+    def test_diff_reads_manifest_explanations(self):
+        make_bundle(self.server.run)
+        bundle.write_json(self.server.run / "logs/mcp_rebuild_upload.json", {"verdict": "PASS"})
+        result = self.server.make_diff("crash1", "safe1")
+        self.assertEqual(result["organic_bug"], self.manifest["organic_bug"])
+        self.assertEqual(result["reviewed_patch"], self.manifest["reviewed_patch"])
+
+    def test_invalid_call_does_not_stop_subsequent_list(self):
+        rejected = self.server.response_for(self.request("witness_diff", {"baseline": "crash1", "patched": "safe1"}))
+        self.assertEqual(rejected["error"]["code"], -32602)
+        response = self.server.response_for({"jsonrpc": "2.0", "id": 9, "method": "tools/list"})
+        self.assertEqual(len(response["result"]["tools"]), 9)
+
+
+class CliWorkspaceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def invoke(self, arguments):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with mock.patch.dict(os.environ, {"WIT_RUN": str(Path(self.temp.name) / "run")}):
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                status = cli_main(arguments)
+        return status, stdout.getvalue(), stderr.getvalue()
+
+    def test_index_accepts_positional_workspace(self):
+        status, output, _ = self.invoke(["index", "examples/sensor_echo", "--secpol=secure"])
+        self.assertEqual(status, 0)
+        self.assertEqual(json.loads(output)["mode"], "STRUCTURAL")
+
+    def test_index_accepts_workspace_option(self):
+        status, output, _ = self.invoke(["index", "--workspace", "examples/sensor_echo", "--secpol=secure"])
+        self.assertEqual(status, 0)
+        self.assertEqual(json.loads(output)["mode"], "STRUCTURAL")
+
+    def test_index_requires_workspace(self):
+        status, _, error = self.invoke(["index"])
+        self.assertEqual(status, 2)
+        self.assertIn("requires", error)
+
+    def test_index_rejects_conflicting_workspace_forms(self):
+        status, _, error = self.invoke(["index", "examples/sensor_echo", "--workspace",
+                                        "workloads/robot-safe-stop"])
+        self.assertEqual(status, 2)
+        self.assertIn("twice", error)
+
+
+class PackagingSanitizeTests(unittest.TestCase):
+    def test_svg_path_scrubbing_preserves_xml(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            svg = root / "card.svg"
+            svg.write_text(f'<svg xmlns="http://www.w3.org/2000/svg"><text>{root}/build/server</text></svg>',
+                           encoding="utf-8")
+            sanitize_file(svg, root)
+            ET.fromstring(svg.read_text(encoding="utf-8"))
+            self.assertIn("&lt;scratch&gt;/build/server", svg.read_text(encoding="utf-8"))
+            self.assertNotIn(str(root), svg.read_text(encoding="utf-8"))
+
+
+class ReplayIdentityTests(unittest.TestCase):
+    def test_replay_renders_existing_svg_without_changing_bundle(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            make_bundle(root)
+            before = bundle.sha256_file(root / "SHA256SUMS")
+            result = bundle.replay_bundle(root)
+            self.assertTrue(result["png_identity"]["byte_identical"])
+            self.assertEqual(bundle.sha256_file(root / "SHA256SUMS"), before)
+            self.assertEqual(bundle.verify_manifest(root)["uncovered"], [])
+
+    def test_replay_detects_changed_png_despite_new_manifest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            make_bundle(root)
+            png = root / "witness_card.png"
+            damaged = bytearray(png.read_bytes())
+            damaged[-1] ^= 1
+            png.write_bytes(damaged)
+            bundle.create_manifest(root)
+            self.assertEqual(bundle.verify_bundle(root)["verdict"], "PASS")
+            with self.assertRaisesRegex(ValueError, "byte-identical"):
+                bundle.replay_bundle(root)
 
 
 if __name__ == "__main__":

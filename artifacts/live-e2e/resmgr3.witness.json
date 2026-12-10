@@ -1,15 +1,15 @@
 {
   "approval_spec_hash": "eda19b5b6556583793d2d59d3743c33f851ac443fed9a08f85a360cb5d583a2e",
   "boundary": {
-    "call_evidence": "call@0x5b9f4b584e -> ret@0x5b9f4b5853: call   0x5b9f495c50 <MsgReceive@plt>",
-    "call_site": 393514539086,
-    "elapsed_ms": 5510,
+    "call_evidence": "call@0x463f10a84e -> ret@0x463f10a853: call   0x463f0eac50 <MsgReceive@plt>",
+    "call_site": 301705766990,
+    "elapsed_ms": 5158,
     "ev": "boundary",
     "occurrence": 1,
     "pulses_skipped": 1,
     "rcvid": 4612530447652487169,
     "rcvid_hex": "0x4003000100000001",
-    "ret_pc": 393514539091,
+    "ret_pc": 301705766995,
     "ret_symbol": "dispatch_block_chid + 147 in section .text of /home/paul/qnx800/target/qnx/x86_64/lib/libc.so.6"
   },
   "client": "vault_client",
@@ -25,10 +25,10 @@
   },
   "detach": {
     "detach_error": null,
-    "elapsed_ms": 5816,
+    "elapsed_ms": 5437,
     "ev": "detached"
   },
-  "elapsed_ms": 11028,
+  "elapsed_ms": 10347,
   "fault_injection_valid": true,
   "gate": "resmgr",
   "kev": "resmgr3.kev",
@@ -37,11 +37,11 @@
     "the unmodified resource manager died in libc and open observed ESRCH=3"
   ],
   "oracle_verdict": "PASS",
-  "recorded_utc": "2026-12-10T15:47:01Z",
+  "recorded_utc": "2026-12-10T18:20:08Z",
   "ret_pc_in_libc": true,
   "run": "resmgr3",
   "server_alive_after": false,
-  "server_pid": 2543636,
+  "server_pid": 2547732,
   "slay_rc": 1,
   "spec": {
     "actor": "vault_service",

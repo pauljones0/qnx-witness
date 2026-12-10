@@ -9,6 +9,7 @@ import os
 import re
 import struct
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any, Callable
 
@@ -178,18 +179,24 @@ def verify_capture(path: str | Path, witness_record: dict[str, Any], *,
     if parsed["control_dropped"] != 0:
         raise ValueError("capture contains _TRACE_CONTROL_DROPPED events")
     offset = witness["offset"]
-    od = subprocess.run(["od", "-An", "-v", "-j", str(offset), "-N", "16", "-t", "x1",
-                         str(capture_path)], check=True, stdout=subprocess.PIPE,
+    od = subprocess.run(["od", "-An", "-v", "-j", str(offset), "-N", "16", "-t", "x1"],
+                        input=data, check=True, stdout=subprocess.PIPE,
                         stderr=subprocess.PIPE, timeout=30, shell=False)
     od_text = od.stdout.decode("ascii", "strict")
     od_bytes = bytes.fromhex(" ".join(re.findall(r"(?<![0-9a-f])[0-9a-f]{2}(?![0-9a-f])",
                                                  od_text.lower()))[:47])
     od_match = od_bytes == data[offset:offset + 16]
-    tp = (traceprinter or _traceprinter)(capture_path, witness, server_pid, sdp_env)
+    trace_path = capture_path
+    with tempfile.TemporaryDirectory(prefix="qnx-witness-kev-") as temporary:
+        if capture_path.suffix == ".gz":
+            trace_path = Path(temporary) / capture_path.name[:-3]
+            trace_path.write_bytes(data)
+        tp = (traceprinter or _traceprinter)(trace_path, witness, server_pid, sdp_env)
     if not tp or not od_match:
         raise ValueError(f"independent verification failed: traceprinter={bool(tp)} od={od_match}")
+    raw_name = capture_path.name[:-3] if capture_path.suffix == ".gz" else capture_path.name
     result = {
-        "run": witness_record["run"], "file": capture_path.with_suffix("").name + ".kev",
+        "run": witness_record["run"], "file": raw_name,
         "capture_file": capture_path.name, "size": parsed["size"],
         "records": len(parsed["records"]), "control_dropped": 0,
         "sha256": hashlib.sha256(data).hexdigest(), "offset": offset,

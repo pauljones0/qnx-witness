@@ -54,6 +54,13 @@ def generate_svg(run_dir: str | Path, output: str | Path) -> Path:
                 report.get("finds", [None])[0])
     if find is None:
         raise ValueError("no verified kernel witness is available")
+    resource_find = next((item for item in report.get("finds", [])
+                          if item.get("run") == "resmgr_stall1"), None)
+    if resource_find is None:
+        raise ValueError("no resource-manager kernel witness is available")
+    ret_symbol = raw["boundary"].get("ret_symbol")
+    if not isinstance(ret_symbol, str) or not ret_symbol:
+        raise ValueError("raw receive boundary lacks its return-site symbol")
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" font-family="DejaVu Sans Mono, monospace">',
@@ -91,7 +98,8 @@ def generate_svg(run_dir: str | Path, output: str | Path) -> Path:
     text(66, 254, f"Reply status={control['status']}  torque={control['torque']:.1f}", 16, max_chars=84)
     text(66, 296, "The control request completes under the debugger before the experiment phase.", 15, "#9ba9bf", max_chars=88)
     text(66, 370, "CONTROL SERVED  /  SAME RECEIVE PATH", 17, "#55d6be", "bold")
-    text(66, 410, f"Captured return site  0x{boundary['ret_pc']:x}", 14, "#9ba9bf")
+    text(66, 402, f"ret_site  0x{boundary['ret_pc']:x}  /  {ret_symbol}",
+         13, "#9ba9bf", max_chars=104, max_lines=2)
 
     heading(946, 148, "02  SELECTED FAULT", "#ff7b72")
     text(946, 185, f"Fault rcvid  {boundary['rcvid']}  /  server PID {raw['server_pid']}", 18, "#f3f7ff", "bold")
@@ -141,9 +149,12 @@ def generate_svg(run_dir: str | Path, output: str | Path) -> Path:
     resource_reply = resource["reply_entry"]
     resource_client = resource["client_verdict"]
     text(946, 843, f"libc {resource_reply['function']} entry  /  $rdi == {resource_reply['rcvid']}", 15, max_chars=86)
-    text(946, 878, f"dispatch_block_chid + 147  /  hold {resource['stall']['hold_ms']} ms", 15, max_chars=86)
-    text(946, 913, resource_client["line"], 14, "#9ba9bf", max_chars=89)
-    text(946, 951, f"Target server PID {resource['server_pid']}  /  source unchanged=true", 13, "#9ba9bf", max_chars=91)
+    text(946, 875, f"dispatch_block_chid + 147  /  hold {resource['stall']['hold_ms']} ms", 14, max_chars=90)
+    text(946, 905, f"Witness COMM:SND_PULSE_UN/7  /  server PID {resource['server_pid']}",
+         13, "#55d6be", "bold", max_chars=91)
+    text(946, 934, resource_client["line"], 13, "#9ba9bf", max_chars=94)
+    text(946, 962, f"offset {resource_find['offset']}  /  source unchanged=true",
+         12, "#9ba9bf", max_chars=100)
 
     rect(40, 1000, 1720, 270)
     heading(66, 1038, "06  ORGANIC FAILURE  →  PATCH  →  FRESH BUILD  →  VERIFIED UPLOAD  →  SAFE STATE", "#f3f7ff")
@@ -174,13 +185,15 @@ def generate_svg(run_dir: str | Path, output: str | Path) -> Path:
 
 def render_png(svg: str | Path, png: str | Path, *, verify_identity: bool = True) -> dict[str, Any]:
     source, target = Path(svg), Path(png)
-    subprocess.run(["/usr/bin/rsvg-convert", "-o", str(target), str(source)],
+    subprocess.run(["/usr/bin/env", "-u", "LD_LIBRARY_PATH", "/usr/bin/rsvg-convert",
+                    "-o", str(target), str(source)],
                    check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                    timeout=30, shell=False)
     identity = None
     if verify_identity:
         temporary = target.with_name(target.name + ".verify")
-        subprocess.run(["/usr/bin/rsvg-convert", "-o", str(temporary), str(source)],
+        subprocess.run(["/usr/bin/env", "-u", "LD_LIBRARY_PATH", "/usr/bin/rsvg-convert",
+                        "-o", str(temporary), str(source)],
                        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        timeout=30, shell=False)
         identity = target.read_bytes() == temporary.read_bytes()

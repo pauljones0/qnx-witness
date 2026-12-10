@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -164,6 +165,12 @@ def verify_bundle(run_dir: str | Path, *, require_matrix: bool = True) -> dict[s
 def replay_bundle(run_dir: str | Path) -> dict[str, Any]:
     verification = verify_bundle(run_dir)
     root = Path(run_dir)
+    with tempfile.TemporaryDirectory(prefix="qnx-witness-replay-") as temporary:
+        replay_png = Path(temporary) / "witness_card.png"
+        render_png(root / "witness_card.svg", replay_png, verify_identity=False)
+        png_identical = replay_png.read_bytes() == (root / "witness_card.png").read_bytes()
+    if not png_identical:
+        raise ValueError("replayed witness card PNG is not byte-identical")
     report = load_json(root / "kev_scan_report.json")
     events = []
     for run in EXPECTED_RUNS:
@@ -179,4 +186,6 @@ def replay_bundle(run_dir: str | Path) -> dict[str, Any]:
                            "file": witness["file"], "offset": witness["offset"],
                            "hex16": witness["hex16"], "label": witness["label"]}})
     return {"schema": "qnx-witness-replay-v1", "verdict": "PASS", "events": events,
-            "verification": verification, "qemu_required": False}
+            "verification": verification, "qemu_required": False,
+            "png_identity": {"renderer": "/usr/bin/rsvg-convert", "byte_identical": True,
+                             "sha256": sha256_file(root / "witness_card.png")}}

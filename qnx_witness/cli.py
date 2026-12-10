@@ -34,7 +34,8 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("probe", help="probe the configured QNX guest")
     index = commands.add_parser("index", help="index a C workspace")
-    index.add_argument("--workspace", required=True)
+    index.add_argument("workspace_path", nargs="?")
+    index.add_argument("--workspace")
     index.add_argument("--secpol", choices=("no", "secure"), default="no")
     index.add_argument("--capability-proof")
     plan = commands.add_parser("plan", help="plan a manifest experiment without executing")
@@ -104,6 +105,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "mcp-serve":
             WitnessServer().serve()
             return 0
+        if args.command == "index":
+            if args.workspace and args.workspace_path and args.workspace != args.workspace_path:
+                raise ValueError("index workspace was supplied twice with different values")
+            args.workspace = args.workspace or args.workspace_path
+            if not args.workspace:
+                raise ValueError("index requires a positional workspace or --workspace")
         run_dir = Path(getattr(args, "run_dir", os.environ.get("WIT_RUN", ".run"))).resolve()
         server = WitnessServer(run_dir=run_dir)
         try:

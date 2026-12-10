@@ -1,3 +1,6 @@
+QNX_HOST=/home/paul/qnx800/host/linux/x86_64
+QNX_TARGET=/home/paul/qnx800/target/qnx
+MAKEFLAGS=-I/home/paul/qnx800/target/qnx/usr/include
 WORKLOAD workloads/robot-safe-stop
 make: Entering directory '<repository>/workloads/robot-safe-stop'
 mkdir -p "<scratch>/build"

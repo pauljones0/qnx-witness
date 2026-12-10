@@ -1,8 +1,10 @@
 {
-  "bundle_seconds": 9.002138362,
+  "bundle_seconds": 11.1283824,
   "captures": 12,
   "crash_exit": 139,
-  "mcp_successful_tool_calls": 35,
+  "mcp_intentional_refusals": 1,
+  "mcp_successful_tool_calls": 34,
+  "mcp_tool_calls": 35,
   "mcp_tools": [
     "witness_apply_patch",
     "witness_diff",

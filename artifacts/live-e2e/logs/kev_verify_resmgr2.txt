@@ -1,11 +1,11 @@
 capture=resmgr2.kev
-decompressed_sha256=3116f5b337216249f6e68252aaa6374538208e3044d11b25df560e3d977cd1ae
+decompressed_sha256=119c9f42fe57b3db4f8af948baf7eaf32c847dba6bd53ebeacb758b5c1cffb55
 events_offset=2861
-records=171351
+records=173144
 _TRACE_CONTROL_DROPPED=0
-witness_offset=2212013
+witness_offset=2253853
 label=KER_CALL:SIGNAL_KILL
-hex16=1a080000885c292614a0230009000000
+hex16=1a0800003b51ea5d14b0230009000000
 od_match=True
 traceprinter_match=True
-t:0x7026295c88 CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2334740 signo:9
+t:0x6b5dea513b CPU:00 KER_CALL        :SIGNAL_KILL/26     pid:2338836 signo:9

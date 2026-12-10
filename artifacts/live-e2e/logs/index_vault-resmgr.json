@@ -22,7 +22,7 @@
   "receive_sites": [
     {
       "function": "dispatch_block",
-      "line": 82,
+      "line": 86,
       "path": "vault_service.c",
       "source": "context = dispatch_block(context);"
     }

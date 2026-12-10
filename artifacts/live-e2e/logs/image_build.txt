@@ -1,7 +1,7 @@
 QNX_HOST=/home/paul/qnx800/host/linux/x86_64
 QNX_TARGET=/home/paul/qnx800/target/qnx
 MAKEFLAGS=-I/home/paul/qnx800/target/qnx/usr/include
-which: no ifconfig in (/home/paul/qnx800/host/linux/x86_64/../../common/mkqnximage:/home/paul/qnx800/host/linux/x86_64/usr/bin:/home/paul/qnx800/host/common/bin:/home/paul/.local/share/t3-desktop/tools/kimi-code/2.10.0/npm/bin:/home/paul/.elan/bin:/home/paul/.local/state/omarchy/agent-accounts/bin:/home/paul/.local/share/mise/installs/http-kiro-cli/3.9.0/bin:/home/paul/.local/share/mise/installs/node/26.13.1/bin:/home/paul/.local/share/mise/shims:/usr/share/omarchy/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/paul/.local/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl)
+which: no ifconfig in (/home/paul/qnx800/host/linux/x86_64/../../common/mkqnximage:/home/paul/qnx800/host/common/bin:/home/paul/qnx800/host/linux/x86_64/usr/bin:/usr/bin:/bin)
 Generating output/build/mount_fs.sh
 Generating output/build/expandfs.sh
 Generating output/build/post_startup.sh

@@ -6,7 +6,7 @@
     "failures": [],
     "idb": 1,
     "linktype": 147,
-    "sha256": "803a67b6bc5c617657c7c037afaa731cdaa05386629a45dc459b16a4025f37ec",
+    "sha256": "44d1e356999c2dfb3d03baa6751505003516078a4e49290c0848429b733d6b1a",
     "shb": 1,
     "snaplen": 16,
     "verdict": "PASS",
@@ -16,7 +16,7 @@
     "bit_identical_second_render": true,
     "png": "witness_card.png",
     "renderer": "/usr/bin/rsvg-convert",
-    "sha256": "9a66285a3f55c69bf44ac47a5fddf5160e1081fce54434c7127e8156eea13381"
+    "sha256": "8ca05d4c4f2705dc3a515dda0f161950d75d2e011e19816b11cc8fc8ea2ec622"
   },
   "schema": "qnx-witness-export-v1",
   "verdict": "PASS",
