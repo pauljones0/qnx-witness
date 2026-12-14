@@ -77,7 +77,7 @@ scripts/preflight_check.py
 
 `README.md` documents the architecture, all nine tools, and the three MCP prompts. `skills/qnx-witness/SKILL.md` and `.mcp.json` make it a drop-in agent skill. `codelab/qnx-witness.md` is the QNX Codelabs-format tutorial; `CODELAB.md` provides the full image-build, live-MCP, packet, card, and offline replay procedure. `artifacts/live-e2e/` includes the compressed captures and core, complete MCP transcript, debugger logs, raw verification logs, build logs, repair receipt, diff, cards, packets, timing, and final manifest.
 
-No video file is included. The demonstration record is the executable live matrix, MCP transcript, visual card, and replayable evidence bundle.
+The 2:09 demonstration video (YouTube link on the submission form; English captions in `assets/qnx-witness-demo.vtt`) is built from a fresh live run of the same matrix on QNX 8.0 under QEMU: real MCP requests, console output, the crash frame, the rebuild receipt, kernel bytes, and offline verify/replay. Timings in the video come from that run; the table above describes the checked-in bundle.
 
 ## What was learned
 

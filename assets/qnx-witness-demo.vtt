@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.279
+On QNX, programs talk by passing messages.
+
+00:00:03.279 --> 00:00:06.541
+So here is the question every robot team should ask:
+
+00:00:06.541 --> 00:00:10.560
+what happens if the server dies right after it accepts a command?
+
+00:00:11.550 --> 00:00:15.997
+QNX Witness answers it with a real experiment on a real QNX 8 target,
+
+00:00:15.997 --> 00:00:18.678
+and gives you a receipt for every claim.
+
+00:00:20.017 --> 00:00:22.697
+An AI coding agent connects over MCP.
+
+00:00:22.697 --> 00:00:28.321
+It scans the C code and finds every place a server receives a message and replies.
+
+00:00:29.317 --> 00:00:31.271
+It plans one precise experiment:
+
+00:00:31.271 --> 00:00:34.257
+kill the planner the instant it receives a command.
+
+00:00:34.257 --> 00:00:37.189
+The plan gets a fingerprint, and nothing runs yet.
+
+00:00:38.183 --> 00:00:41.278
+Only a human can approve it. The agent asks,
+
+00:00:41.278 --> 00:00:44.759
+and a forged or reused approval is simply refused.
+
+00:00:45.750 --> 00:00:48.545
+Approved. A disposable QNX 8 guest boots,
+
+00:00:48.545 --> 00:00:51.278
+the debugger waits at the exact receive,
+
+00:00:51.278 --> 00:00:53.886
+and the kernel trace starts recording.
+
+00:00:54.883 --> 00:00:58.211
+The planner dies. And the actuator controller crashes too,
+
+00:00:58.211 --> 00:01:01.915
+because it never checked the failed send and read a null pointer.
+
+00:01:02.917 --> 00:01:06.388
+QNX's own crash dump is pulled back and decoded offline,
+
+00:01:06.388 --> 00:01:09.397
+straight to the exact line of code that faulted.
+
+00:01:10.750 --> 00:01:14.650
+Now the fix. The agent applies a reviewed patch in a sandbox,
+
+00:01:14.650 --> 00:01:17.230
+after a dry run, with its own approval.
+
+00:01:18.217 --> 00:01:21.529
+It rebuilds with the QNX compiler, warnings as errors,
+
+00:01:21.529 --> 00:01:23.071
+uploads the new binary,
+
+00:01:23.071 --> 00:01:26.041
+and downloads it again to prove the bytes match.
+
+00:01:27.050 --> 00:01:29.291
+Same experiment, same fingerprint.
+
+00:01:29.291 --> 00:01:33.242
+This time the controller cuts torque to zero and exits cleanly.
+
+00:01:33.242 --> 00:01:36.722
+Fail becomes pass, well inside a fifteen second budget.
+
+00:01:38.083 --> 00:01:42.078
+Every verdict points to the exact sixteen bytes in the kernel trace,
+
+00:01:42.078 --> 00:01:44.131
+checked by two independent tools.
+
+00:01:45.117 --> 00:01:48.638
+Twelve live captures, zero dropped events, one witness card,
+
+00:01:48.638 --> 00:01:51.885
+and a packet capture you can open in your own analyzer.
+
+00:01:52.883 --> 00:01:54.742
+Then turn the target off.
+
+00:01:54.742 --> 00:01:59.099
+Verify and replay re-check every hash and every verdict offline.
+
+00:02:00.083 --> 00:02:02.807
+Drop in the agent skill, follow the codelab,
+
+00:02:02.807 --> 00:02:06.155
+and ask your own server the hard question. QNX Witness.
