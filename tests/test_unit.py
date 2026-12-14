@@ -791,6 +791,70 @@ class McpRobustnessTests(unittest.TestCase):
         self.assertEqual(len(response["result"]["tools"]), 9)
 
 
+class McpPromptTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.server = WitnessServer(run_dir=Path(self.temp.name) / "run")
+
+    def tearDown(self):
+        self.server.close()
+        self.temp.cleanup()
+
+    def call(self, method, params):
+        return self.server.response_for({"jsonrpc": "2.0", "id": 3, "method": method, "params": params})
+
+    def test_initialize_advertises_prompts(self):
+        result = self.server.dispatch({"method": "initialize"})
+        self.assertIn("prompts", result["capabilities"])
+
+    def test_prompts_list(self):
+        prompts = self.server.dispatch({"method": "prompts/list"})["prompts"]
+        self.assertEqual({p["name"] for p in prompts},
+                         {"audit_ipc_boundary", "repair_ipc_crash", "assess_secpol_structural"})
+        for prompt in prompts:
+            self.assertTrue(all(arg["required"] for arg in prompt["arguments"]))
+
+    def test_prompt_get_renders_and_references_real_tools(self):
+        response = self.call("prompts/get", {"name": "repair_ipc_crash", "arguments": {
+            "manifest": "workloads/robot-safe-stop/workload.witness.json",
+            "baseline": "crash1", "repaired": "safe1"}})
+        text = response["result"]["messages"][0]["content"]["text"]
+        self.assertIn("crash1", text)
+        for tool in ("witness_run", "witness_apply_patch", "witness_rebuild_upload", "witness_diff"):
+            self.assertIn(tool, text)
+            self.assertIn(tool, TOOLS)
+
+    def test_prompt_rejects_injection_and_unknown(self):
+        bad = [("audit_ipc_boundary", {"workspace": "../x", "run": "crash1"}),
+               ("audit_ipc_boundary", {"workspace": "a", "run": "x;rm"}),
+               ("audit_ipc_boundary", {"workspace": "a"}),
+               ("assess_secpol_structural", {"workspace": "a", "extra": 1}),
+               ("absent", {})]
+        for name, arguments in bad:
+            with self.subTest(name=name, arguments=arguments):
+                self.assertEqual(self.call("prompts/get", {"name": name, "arguments": arguments})
+                                 ["error"]["code"], -32602)
+
+
+class AgentPackagingTests(unittest.TestCase):
+    def test_skill_frontmatter(self):
+        text = (ROOT / "skills/qnx-witness/SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("---\nname: qnx-witness\ndescription: "))
+        description = text.split("description: ", 1)[1].split("\n", 1)[0]
+        self.assertLess(len(description), 1024)
+        self.assertLess(len(text.splitlines()), 500)
+
+    def test_mcp_json_points_at_wrapper(self):
+        config = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+        command = config["mcpServers"]["qnx-witness"]["command"]
+        self.assertTrue((ROOT / command).is_file())
+
+    def test_codelab_metadata_header(self):
+        lines = (ROOT / "codelab/qnx-witness.md").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[0], "id: qnx-witness")
+        self.assertIn("tags: advanced", lines[:12])
+
+
 class CliWorkspaceTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

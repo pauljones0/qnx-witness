@@ -34,7 +34,7 @@ The packaged run used QNX 8.0.0 x86_64 on QEMU with `-accel tcg,thread=single -c
 | Required timing budget | **< 15.0 s** |
 | SHA256SUMS coverage | **92/92 files, 0 failed, 0 uncovered** |
 | Offline replay | PASS, 12 events, fresh PNG byte identity, no QEMU |
-| Unit + fuzz tests | 106 passed, 0 skipped |
+| Unit + fuzz tests | 113 passed, 0 skipped |
 
 The ten boundary experiments pass their transport oracles. The application verdicts intentionally differ for the crash/repair pair: the original client fails, while the reviewed source repair reaches its safe state.
 
@@ -75,7 +75,7 @@ PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -m unittest discover -s tests -v
 scripts/preflight_check.py
 ```
 
-`README.md` documents the architecture and all nine tools. `CODELAB.md` provides the full image-build, live-MCP, packet, card, and offline replay procedure. `artifacts/live-e2e/` includes the compressed captures and core, complete MCP transcript, debugger logs, raw verification logs, build logs, repair receipt, diff, cards, packets, timing, and final manifest.
+`README.md` documents the architecture, all nine tools, and the three MCP prompts. `skills/qnx-witness/SKILL.md` and `.mcp.json` make it a drop-in agent skill. `codelab/qnx-witness.md` is the QNX Codelabs-format tutorial; `CODELAB.md` provides the full image-build, live-MCP, packet, card, and offline replay procedure. `artifacts/live-e2e/` includes the compressed captures and core, complete MCP transcript, debugger logs, raw verification logs, build logs, repair receipt, diff, cards, packets, timing, and final manifest.
 
 No video file is included. The demonstration record is the executable live matrix, MCP transcript, visual card, and replayable evidence bundle.
 

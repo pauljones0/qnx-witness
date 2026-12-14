@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qnx-witness": {
+      "command": "bin/qnx-witness-mcp",
+      "args": []
+    }
+  }
+}

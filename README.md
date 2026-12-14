@@ -39,7 +39,11 @@ bin/qnx-witness replay artifacts/live-e2e
 | `witness_diff` | Identical-spec baseline/repair comparison with the complete crash frame |
 | `witness_export` | Verified PCAPNG 1.0 and bit-identically rendered SVG/PNG |
 
-The server implements `initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `shutdown`, and `exit` using newline-delimited JSON-RPC 2.0 on stdio. Every tool rejects unknown or missing argument keys with `-32602`; unexpected handler exceptions return `-32603` without terminating the process, and error responses omit host workspace paths.
+The server implements `initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`, `shutdown`, and `exit` using newline-delimited JSON-RPC 2.0 on stdio. Every tool rejects unknown or missing argument keys with `-32602`; unexpected handler exceptions return `-32603` without terminating the process, and error responses omit host workspace paths.
+
+## Agent skill and MCP prompts
+
+`skills/qnx-witness/SKILL.md` is an Agent Skills package (also reachable through `.claude/skills`, `.codex/skills`, and `.agents/skills`), `.mcp.json` registers the stdio server, and `AGENTS.md`/`CLAUDE.md` give coding agents the approval rules. Three MCP prompts guide common paths: `audit_ipc_boundary`, `repair_ipc_crash`, and `assess_secpol_structural`. Prompt arguments pass the same path and run-name validation as tools. A QNX Codelabs-format tutorial is in `codelab/qnx-witness.md`.
 
 ## Build and execute live
 
@@ -89,7 +93,7 @@ PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B -m unittest discover -s tests -v
 scripts/preflight_check.py
 ```
 
-The 106 tests cover canonical hashing, approval expiry/forgery/tamper/reuse, generic indexing, PIE arithmetic, raw and gzip capture verification, corrupt trace and packet inputs, every MCP tool's unknown-key handling over live stdio, malformed and deeply nested JSON-RPC, traversal/injection negatives, repair error paths, SVG/PNG identity, and offline bundle replay.
+The 113 tests cover canonical hashing, approval expiry/forgery/tamper/reuse, generic indexing, PIE arithmetic, raw and gzip capture verification, corrupt trace and packet inputs, MCP prompt rendering and validation, every MCP tool's unknown-key handling over live stdio, malformed and deeply nested JSON-RPC, traversal/injection negatives, repair error paths, SVG/PNG identity, and offline bundle replay.
 
 ## Wireshark® interoperability
 

@@ -76,6 +76,67 @@ TOOLS = {
 }
 
 
+PROMPTS = {
+    "audit_ipc_boundary": {
+        "description": "Index a C workspace, plan one receive-boundary experiment, and stop for human approval.",
+        "arguments": [{"name": "workspace", "description": "Repository-relative workload directory", "required": True},
+                      {"name": "run", "description": "Manifest experiment name", "required": True}],
+        "template": ("Use QNX Witness on workspace `{workspace}`. 1) Call witness_index with this workspace. "
+                     "If the mode is STRUCTURAL or UNSUPPORTED, report the cited reason and stop. "
+                     "2) Call witness_plan with manifest `{workspace}/workload.witness.json` and run `{run}`. "
+                     "3) Show the canonical spec, spec_hash, and choreography to the human and ask them to run "
+                     "`bin/qnx-witness approve` for that exact hash. Never invent, guess, or reuse an approval token. "
+                     "4) Only after a token is supplied, call witness_run and witness_observe, and report only "
+                     "verdicts, byte offsets, and record hashes returned by the tools.")},
+    "repair_ipc_crash": {
+        "description": "Drive the approved crash -> patch -> qcc rebuild -> rerun -> diff loop for a workload manifest.",
+        "arguments": [{"name": "manifest", "description": "Repository-relative workload.witness.json", "required": True},
+                      {"name": "baseline", "description": "Defective run name", "required": True},
+                      {"name": "repaired", "description": "Repaired run name", "required": True}],
+        "template": ("Repair the defect described by `{manifest}`. Each mutating step needs its own human-issued, "
+                     "single-scope approval token. 1) witness_run `{baseline}` and confirm FAIL plus the offline "
+                     "crash frame from witness_observe. 2) witness_apply_patch into a named sandbox (dry-run is "
+                     "automatic). 3) witness_rebuild_upload from the same sandbox and confirm the download SHA-256 "
+                     "match. 4) witness_run `{repaired}`. 5) witness_diff baseline `{baseline}` repaired `{repaired}` "
+                     "and report the verdict flip only if same_spec is true. Then call witness_export.")},
+    "assess_secpol_structural": {
+        "description": "Explain why a secure-policy target is STRUCTURAL and what ability proof would unlock it.",
+        "arguments": [{"name": "workspace", "description": "Repository-relative workspace", "required": True}],
+        "template": ("Call witness_index on `{workspace}` with secpol `secure`. Report the receive and reply sites, "
+                     "the required abilities with their numeric values and sys/procmgr.h citations, and the fact "
+                     "that execution_permitted is false. Do not claim runtime or safety evidence for a STRUCTURAL "
+                     "result. Describe the capability_proof JSON a human must supply to change the gate.")},
+}
+
+
+def _get_prompt(params: dict[str, Any]) -> dict[str, Any]:
+    name = params.get("name")
+    if not isinstance(name, str) or name not in PROMPTS:
+        raise ValueError("unknown prompt")
+    arguments = params.get("arguments", {})
+    if not isinstance(arguments, dict):
+        raise ValueError("prompt arguments must be an object")
+    definition = PROMPTS[name]
+    declared = {item["name"] for item in definition["arguments"]}
+    unknown = set(arguments) - declared
+    missing = {item["name"] for item in definition["arguments"] if item["required"]} - set(arguments)
+    if unknown or missing:
+        raise ValueError(f"invalid prompt arguments; missing={sorted(missing)} unknown={sorted(unknown)}")
+    values = {}
+    for key, value in arguments.items():
+        if key in ("baseline", "repaired"):
+            values[key] = validate_run_name(value)
+        elif key == "run":
+            values[key] = validate_run_name(value)
+        elif key == "manifest":
+            values[key] = safe_relative_path(value, suffixes=(".json",))
+        else:
+            values[key] = safe_relative_path(value)
+    return {"description": definition["description"],
+            "messages": [{"role": "user", "content": {"type": "text",
+                                                       "text": definition["template"].format(**values)}}]}
+
+
 def _utc() -> str:
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -537,10 +598,16 @@ class WitnessServer:
             raise ValueError("method params must be an object")
         if method == "initialize":
             return {"protocolVersion": PROTOCOL_VERSION,
-                    "capabilities": {"tools": {"listChanged": False}, "resources": {}},
+                    "capabilities": {"tools": {"listChanged": False}, "resources": {},
+                                     "prompts": {"listChanged": False}},
                     "serverInfo": {"name": "qnx-witness", "version": "1.0.0"}}
         if method == "tools/list":
             return {"tools": [{"name": name, **definition} for name, definition in TOOLS.items()]}
+        if method == "prompts/list":
+            return {"prompts": [{"name": name, "description": item["description"],
+                                 "arguments": item["arguments"]} for name, item in PROMPTS.items()]}
+        if method == "prompts/get":
+            return _get_prompt(params)
         if method == "resources/list":
             return {"resources": [{"uri": "witness://experiments/current", "name": "Current experiment plan",
                                    "mimeType": "application/json"},
