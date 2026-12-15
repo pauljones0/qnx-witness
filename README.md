@@ -2,6 +2,11 @@
 
 QNX Witness executes human-approved QNX IPC experiments at a selected receive boundary and packages deterministic application outcomes, raw kernel records, an offline core citation, a Witness Card, PCAPNG, and a hash-locked replay bundle.
 
+<!-- TODO: replace the href below with the public YouTube URL after upload -->
+<a href="./assets/qnx-witness-demo.mp4"><img src="./assets/youtube-thumbnail.png" width="490" alt="Demo film thumbnail: the server dies mid-request, FAIL becomes PASS. Watch the 2:09 film."></a>
+
+[Watch the 2:09 demo film](./assets/qnx-witness-demo.mp4) · [Read the codelab](codelab/qnx-witness.md) · [Verify the evidence](#quickstart-verify-the-included-evidence)
+
 The question is precise: **what happens if this server exits immediately after receiving a selected client message, or stalls immediately before its reply?** The answer comes from process exits, console markers, GDB, the stock dumper, and `tracelogger`; generated prose is never an oracle.
 
 ## Quickstart: verify the included evidence

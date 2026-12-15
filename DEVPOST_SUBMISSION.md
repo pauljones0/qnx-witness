@@ -77,7 +77,15 @@ scripts/preflight_check.py
 
 `README.md` documents the architecture, all nine tools, and the three MCP prompts. `skills/qnx-witness/SKILL.md` and `.mcp.json` make it a drop-in agent skill. `codelab/qnx-witness.md` is the QNX Codelabs-format tutorial; `CODELAB.md` provides the full image-build, live-MCP, packet, card, and offline replay procedure. `artifacts/live-e2e/` includes the compressed captures and core, complete MCP transcript, debugger logs, raw verification logs, build logs, repair receipt, diff, cards, packets, timing, and final manifest.
 
-The 2:09 demonstration video (YouTube link on the submission form; English captions in `assets/qnx-witness-demo.vtt`) is built from a fresh live run of the same matrix on QNX 8.0 under QEMU: real MCP requests, console output, the crash frame, the rebuild receipt, kernel bytes, and offline verify/replay. Timings in the video come from that run; the table above describes the checked-in bundle.
+The 2:09 demonstration video is built from a fresh live run of the same matrix on QNX 8.0 under QEMU: real MCP requests, console output, the crash frame, the rebuild receipt, kernel bytes, and offline verify/replay. Timings in the video come from that run; the table above describes the checked-in bundle.
+
+## Submission package
+
+- `SUBMISSION_ANSWERS.md` — the field-by-field Devpost answer sheet: name, pitch, About, 25 tags, gallery captions, all Step 3 answers, and the pre-submit checklist.
+- `YOUTUBE_COPY.md` — title options, description with the §4.6(i) scope paragraph, chapter timestamps, tags, and launch posts.
+- `assets/qnx-witness-demo.mp4`, `assets/qnx-witness-demo.vtt`, `assets/qnx-witness-demo.srt` — the film and its captions.
+- `assets/youtube-thumbnail.png` (1280 × 720) and `assets/devpost-thumbnail.png` (1500 × 1000).
+- `assets/gallery/` — seven 1920 × 1080 stills for the Devpost gallery. They are renders of the retained recorded evidence in `artifacts/live-e2e/`, not new captures, and every number in them comes from the checked-in `demo_timing.json`, `live_summary.json`, and `kev_verify_crash1.txt`.
 
 ## What was learned
 
