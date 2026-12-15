@@ -1,11 +1,50 @@
+<a id="top"></a>
+<div align="center">
+
 # QNX Witness
 
-QNX Witness executes human-approved QNX IPC experiments at a selected receive boundary and packages deterministic application outcomes, raw kernel records, an offline core citation, a Witness Card, PCAPNG, and a hash-locked replay bundle.
+**If this server dies right after it receives a message, what does the client do?**
+
+<a href="./codelab/qnx-witness.md"><img alt="QNX Codelab" src="https://img.shields.io/badge/QNX-Codelab-68A9FF?style=for-the-badge&amp;labelColor=0A0B0D"></a>
+<a href="./artifacts/live-e2e"><img alt="Verified Evidence" src="https://img.shields.io/badge/Evidence-12%20runs-2DD4BF?style=for-the-badge&amp;labelColor=0A0B0D"></a>
+<a href="https://github.com/pauljones0/qnx-witness"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Source-AAB9D1?style=for-the-badge&amp;labelColor=0A0B0D"></a>
+<a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-F2BC69?style=for-the-badge&amp;labelColor=0A0B0D"></a>
+
+<p><a href="#quickstart-verify-the-included-evidence">Quickstart</a> · <a href="#architecture">Architecture</a> · <a href="#nine-mcp-tools">MCP tools</a> · <a href="#build-and-execute-live">Build live</a> · <a href="#tests-and-audit">Tests</a></p>
 
 <!-- TODO: replace the href below with the public YouTube URL after upload -->
 <a href="./assets/qnx-witness-demo.mp4"><img src="./assets/youtube-thumbnail.png" width="490" alt="Demo film thumbnail: the server dies mid-request, FAIL becomes PASS. Watch the 2:09 film."></a>
 
-[Watch the 2:09 demo film](./assets/qnx-witness-demo.mp4) · [Read the codelab](codelab/qnx-witness.md) · [Verify the evidence](#quickstart-verify-the-included-evidence)
+<img src="./assets/qnx-witness-demo.gif" width="320" alt="Animated loop: the server dies mid-request, the controller crashes with exit 139, the reviewed patch lands, and the same experiment returns PASS with ACTUATOR_SAFE torque=0.0.">
+
+[Watch the 2:09 demo film](./assets/qnx-witness-demo.mp4) · [English captions](./assets/qnx-witness-demo.vtt) · [Read the codelab](codelab/qnx-witness.md) · [Verify the evidence](#quickstart-verify-the-included-evidence)
+
+</div>
+
+| Human-approved plans | Raw kernel records | Dropped kernel events | Crash → repair | QNX §4.6(i) benchmarks |
+| :---: | :---: | :---: | :---: | :---: |
+| **12** | **2,355,740** | **0** | `exit 139` → `exit 0` | **0** |
+
+QNX Witness executes human-approved QNX IPC experiments at a selected receive boundary and packages deterministic application outcomes, raw kernel records, an offline core citation, a Witness Card, PCAPNG, and a hash-locked replay bundle. Every verdict is derived from process exits, console markers, GDB, the stock dumper, and `tracelogger`; generated prose is never an oracle.
+
+### Verified QNX 8.0 evidence
+
+| Boundary | Experiment | Runs | Observed outcome |
+| --- | --- | ---: | --- |
+| `MsgReceive` return | Kill `planner_srv` immediately after it receives a client message | 5 | `exit 0` with client `errno 3`; each run re-derivable from its own witness offset |
+| `MsgReply` entry | Stall `planner_srv` immediately before it replies | 1 | Client timeout `errno 260` |
+| `dispatch_block` return | Kill the unmodified resource manager after dispatch | 3 | Deterministic kill of the `resmgr_attach` / `secpol_resmgr_attach` path |
+| `MsgReplyv` entry | Stall the resource manager before replying, second occurrence | 1 | `exit 0` along the client timeout path |
+| Organic failure | Unpatched controller under a dead planner | 1 | `exit 139` SIGSEGV at `actuator_ctl.c:64`, `$rax=0x0` |
+| Reviewed repair | Same spec hash after the reviewed patch | 1 | `exit 0`, `ACTUATOR_SAFE torque=0.0` |
+
+The whole matrix runs in one `--secpol=no` disposable image on a QNX 8.0.0 x86_64 QEMU target. Reported outcomes are scenario evidence for this configuration only. [Capture manifest](./artifacts/live-e2e/SHA256SUMS)
+
+### Screenshots and submission media
+
+[Devpost 3:2 thumbnail](./assets/devpost-thumbnail.png) · [YouTube 16:9 thumbnail](./assets/youtube-thumbnail.png) · [Complete Devpost answers](./SUBMISSION_ANSWERS.md) · [Devpost submission text](./DEVPOST_SUBMISSION.md)
+
+Gallery: [01 Witness Card](./assets/gallery/01-hero-witness-card.png) · [02 Agent plans, human approves](./assets/gallery/02-agent-plans-human-approves.png) · [03 Live QEMU crash](./assets/gallery/03-live-qemu-crash.png) · [04 Kernel bytes citation](./assets/gallery/04-kernel-bytes-citation.png) · [05 Patch, rebuild, upload](./assets/gallery/05-patch-rebuild-upload.png) · [06 Offline replay](./assets/gallery/06-offline-replay.png) · [07 Codelab](./assets/gallery/07-codelab.png)
 
 The question is precise: **what happens if this server exits immediately after receiving a selected client message, or stalls immediately before its reply?** The answer comes from process exits, console markers, GDB, the stock dumper, and `tracelogger`; generated prose is never an oracle.
 
@@ -106,8 +145,17 @@ The 113 tests cover canonical hashing, approval expiry/forgery/tamper/reuse, gen
 
 Wireshark® is a registered trademark of the Wireshark Foundation. QNX Witness is an independent project and is not affiliated with or endorsed by the Wireshark Foundation.
 
+## Author
+
+<table><tr>
+<td><img src="https://github.com/pauljones0.png?size=128" width="72" alt="Paul Jones"></td>
+<td><strong>Paul Jones</strong><br>Creator · <a href="https://github.com/pauljones0">@pauljones0</a></td>
+</tr></table>
+
 ## Claim scope and license
 
 All runtime results and timings are scoped to the included QNX 8.0 x86_64 QEMU TCG configuration. This project makes no cross-operating-system comparisons or benchmark claims, in accordance with QNX §4.6(i). The ARM build is a compile check; runtime evidence is x86_64.
 
 New source is MIT licensed. See `LICENSE`, `CODELAB.md`, and `DEVPOST_SUBMISSION.md`.
+
+<div align="center"><a href="#top">↑ Back to top</a></div>
